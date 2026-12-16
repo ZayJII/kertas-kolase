@@ -35,7 +35,7 @@ export const BarChart: React.FC<{ title: string; bars: Bar[]; max: number; unit?
                 <div style={{ width: "100%", height: h, background: b.color ?? (b.highlight ? CP.coral : CP.ink), clipPath: "polygon(0 2%,100% 0,98% 100%,2% 100%)", boxShadow: "none" }} />
                 {b.highlight && p > 0.9 && (
                   <svg width={barW + 80} height={h + 150} style={{ position: "absolute", bottom: -20, left: -40, overflow: "visible" }}>
-                    <ellipse cx={(barW + 80) / 2} cy={(h + 150) / 2} rx={(barW + 60) / 2} ry={(h + 110) / 2} fill="none" stroke={"#dcbd62"} strokeWidth={9} strokeDasharray="2200" strokeDashoffset={interpolate(sf, [bs + 16, bs + 30], [2200, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} transform={`rotate(-4 ${(barW + 80) / 2} ${(h + 150) / 2})`} />
+                    <ellipse cx={(barW + 80) / 2} cy={(h + 150) / 2} rx={(barW + 60) / 2} ry={(h + 110) / 2} fill="none" stroke={CP.mustard} strokeWidth={9} strokeDasharray="2200" strokeDashoffset={interpolate(sf, [bs + 16, bs + 30], [2200, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} transform={`rotate(-4 ${(barW + 80) / 2} ${(h + 150) / 2})`} />
                   </svg>
                 )}
               </div>

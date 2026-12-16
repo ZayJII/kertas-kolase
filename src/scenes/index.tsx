@@ -23,13 +23,17 @@ const Region: React.FC<{ children: React.ReactNode; top?: number; bottom?: numbe
   <div style={{ position: "absolute", left: 0, right: 0, top, bottom, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: align }}>{children}</div>
 );
 const US_CENTER = { lat: 39.5, lon: -98.35 };
+/** Bottom edge (px from the frame bottom) that stacked cards keep clear, so the caption chips never touch them. */
+const CAPTION_CLEAR = 660;
+/** Cue word for line i: props.cues[i] if given, else the first word of the line. */
+const lineCue = (p: Record<string, any>, l: string, i: number) => p.cues?.[i] ?? l.split(" ")[0].replace(/[^a-z0-9]/gi, "");
 
 const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
   const frame = useCurrentFrame();
   const kick = fall(frame, fps, 2);
   const w = wobble(frame, fps, 3, 1, 3);
   const lines: string[] = p.lines ?? [];
-  const cue = cueFrame(timing.words, p.accentCue ?? "okay", fps, 2);
+  const cue = cueFrame(timing.words, p.accentCue, fps, 2);
   return (
     <Region top={SAFE.top + 40} bottom={640}>
       <div style={{ background: CP.coral, color: C.white, fontFamily: fonts.condensed, fontWeight: 700, fontSize: 64, letterSpacing: 6, padding: "10px 34px", transform: `translateY(${(1 - kick) * -500}px) rotate(${-3 + w.rotate}deg)`, marginBottom: 40, boxShadow: CP_SHADOW_SMALL }}>{p.kicker}</div>
@@ -64,9 +68,11 @@ const WorldScene: React.FC<Ctx> = ({ p, timing, dur, fps }) => {
   const pins: Place[] = (p.pins ?? []).map((x: any, i: number) => ({ ...x, at: cueFrame(timing.words, x.cue ?? x.label, fps, 1 + i), side: x.side ?? "r" }));
   const scatterAt = cueFrame(timing.words, p.scatterCue, fps, 3);
   const camAt = cueFrame(timing.words, p.camCue, fps, 3.5);
+  // no camTo: the camera holds the whole world (it used to push to Boston, a leftover from the OK demo)
+  const camFrom = p.camFrom ?? { lat: 20, lon: 10, zoom: 1 };
   return (
     <Region top={SAFE.top} bottom={640}>
-      <MapZoom region="world" dark camFrom={p.camFrom ?? { lat: 20, lon: 10, zoom: 1 }} camTo={p.camTo ?? { lat: 42.3, lon: -71, zoom: 3 }} camFrames={[camAt, dur - 4]}
+      <MapZoom region="world" dark camFrom={camFrom} camTo={p.camTo ?? camFrom} camFrames={[camAt, dur - 4]}
         pins={pins} scatter={p.scatter ?? []} scatterAt={scatterAt} />
     </Region>
   );
@@ -75,7 +81,7 @@ const WorldScene: React.FC<Ctx> = ({ p, timing, dur, fps }) => {
 const ClippingScene: React.FC<Ctx> = ({ p, timing, fps }) => (
   <Region top={SAFE.top} bottom={600}>
     <Clipping source={p.source} date={p.date} headline={p.headline} body={p.body} highlight={p.highlight} stamp={p.stamp} note={p.note}
-      highlightAt={cueFrame(timing.words, p.highlightCue ?? "oll", fps, 3)} stampAt={cueFrame(timing.words, p.stampCue ?? "correct", fps, 5)} />
+      highlightAt={cueFrame(timing.words, p.highlightCue ?? p.highlight, fps, 3)} stampAt={cueFrame(timing.words, p.stampCue ?? (p.stamp ?? "").split(" ").pop(), fps, 5)} />
   </Region>
 );
 
@@ -84,8 +90,8 @@ const ListScene: React.FC<Ctx> = ({ p, timing, fps }) => {
   const items: any[] = p.items;
   const fates = items.map((it, i) => cueFrame(timing.words, it.fateCue, fps, 3) + (it.winner ? 0 : i * 5));
   return (
-    <Region top={SAFE.top + 20} bottom={560}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 34, alignItems: "stretch", width: 900 }}>
+    <Region top={SAFE.top} bottom={CAPTION_CLEAR}>
+      <div style={{ display: "flex", flexDirection: "column", gap: p.gap ?? 28, alignItems: "stretch", width: 900 }}>
         {items.map((it, i) => {
           const at = cueFrame(timing.words, it.cue ?? it.big, fps, 0.6 + i * 1.5);
           const t = fall(frame, fps, at);
@@ -94,7 +100,7 @@ const ListScene: React.FC<Ctx> = ({ p, timing, fps }) => {
           const strike = interpolate(frame, [fates[i], fates[i] + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <div key={i} style={{ transform: `translateY(${(1 - t) * -1500}px) rotate(${i % 2 ? 2 : -2.5}deg) scale(${winnerOn ? 1.06 : 1})`, opacity: t > 0.01 ? 1 : 0 }}>
-              <CutCard seed={40 + i} bg={winnerOn ? ("#dcbd62") : C.white} padding={30} rotate={i % 2 ? 1 : -1}>
+              <CutCard seed={40 + i} bg={winnerOn ? CP.mustard : C.white} padding={30} rotate={i % 2 ? 1 : -1}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", position: "relative", opacity: died ? 0.5 : 1 }}>
                   <span style={{ fontFamily: fonts.display, fontSize: p.bigSize ?? 150, color: C.ink, position: "relative" }}>
                     {it.big}
@@ -126,7 +132,7 @@ const TextScene: React.FC<Ctx> = ({ p, timing, fps }) => {
   return (
     <Region top={SAFE.top + 60} bottom={600}>
       {lines.map((l, i) => {
-        const at = cueFrame(timing.words, l.split(" ")[0].replace(/[^a-z]/gi, ""), fps, 0.5 + i * 1.5);
+        const at = cueFrame(timing.words, lineCue(p, l, i), fps, 0.5 + i * 1.5);
         return <div key={i} style={{ marginBottom: 30 }}><KineticText words={l.split(" ")} start={at} every={6} size={170} /></div>;
       })}
       {p.footer && <div style={{ marginTop: 40, fontFamily: fonts.typewriter, fontSize: 46, background: C.ink, color: C.white, padding: "8px 26px", transform: `rotate(-2deg) translateY(${(1 - fall(frame, fps, 60)) * 800}px)` }}>{p.footer}</div>}
@@ -151,14 +157,14 @@ const CutoutScene: React.FC<Ctx> = ({ p, timing, fps }) => {
             at={f.cue ? cueFrame(timing.words, f.cue, fps, 1 + i) : (f.at ?? 4 + i * 6)} />
         ))}
         {p.stamp && (
-          <div style={{ position: "absolute", left: p.stamp.x ?? 160, top: p.stamp.y ?? 1100, fontFamily: fonts.display, fontSize: 118, whiteSpace: "nowrap", color: stampCol, border: `14px solid ${stampCol}`, padding: "4px 30px", borderRadius: 16, background: "rgba(255,255,255,.12)",
-            transform: `rotate(-12deg) scale(${2.2 - 1.2 * st})`, opacity: st > 0.02 ? 0.95 : 0, mixBlendMode: "multiply" }}>{p.stamp.text}</div>
+          <div style={{ position: "absolute", left: p.stamp.x ?? 160, top: p.stamp.y ?? 1100, fontFamily: fonts.display, fontSize: p.stamp.size ?? 118, whiteSpace: "nowrap", color: stampCol, border: `${Math.round((p.stamp.size ?? 118) / 8.4)}px solid ${stampCol}`, padding: "4px 30px", borderRadius: 16, background: "rgba(255,255,255,.12)",
+            transform: `rotate(${p.stamp.rot ?? -12}deg) scale(${2.2 - 1.2 * st})`, opacity: st > 0.02 ? 0.95 : 0, mixBlendMode: "multiply" }}>{p.stamp.text}</div>
         )}
       </div>
       <Region top={SAFE.top + 20} bottom={1000}>
         {lines.map((l, i) => {
-          const at = cueFrame(timing.words, l.split(" ")[0].replace(/[^a-z]/gi, ""), fps, 0.4 + i * 1.4);
-          return <div key={i} style={{ marginBottom: 18 }}><KineticText words={l.split(" ")} start={at} every={6} size={p.size ?? 140} accent={p.accent ?? []} chips={[C.ink, C.white]} /></div>;
+          const at = cueFrame(timing.words, lineCue(p, l, i), fps, 0.4 + i * 1.4);
+          return <div key={i} style={{ marginBottom: 18 }}><KineticText words={l.split(" ")} start={at} every={6} size={p.size ?? 140} accent={p.accent ?? []} /></div>;
         })}
       </Region>
       {p.stamp && <Sfx name="thud" at={stampAt} volume={0.75} />}

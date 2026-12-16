@@ -10,7 +10,8 @@ import { CP } from "../cutpaper/CutPaper";
 /**
  * Archival newspaper clipping: falls in, body text is typed out (typewriter + key sounds), one phrase gets a marker
  * highlight once it has been typed, and an optional red stamp slams down with a thud and a small shake.
- * Use real quotes verbatim or label the piece as a recreation.
+ * Use real quotes verbatim or label the piece as a recreation. The note sits in the left part of the bottom line so the stamp,
+ * which hangs over the lower right edge of the sheet, never covers it.
  */
 export const Clipping: React.FC<{
   source: string; date: string; headline: string; body: string; highlight?: string; highlightAt: number; stamp?: string; stampAt?: number;
@@ -45,12 +46,12 @@ export const Clipping: React.FC<{
           {chars(post, hi >= 0 ? hi + mid.length : 0)}
           <span style={{ opacity: caret ? 1 : 0, color: CP.coral }}>▌</span>
         </div>
-        {note && <div style={{ position: "relative", fontFamily: fonts.typewriter, fontSize: 28, color: "#6b5f45", marginTop: 18 }}>{note}</div>}
+        {note && <div style={{ position: "relative", fontFamily: fonts.typewriter, fontSize: 28, lineHeight: 1.3, color: "#6b5f45", marginTop: 18, maxWidth: stamp ? "56%" : "100%" }}>{note}</div>}
       </CutCard>
       {stamp && (
         <div
           style={{
-            position: "absolute", right: 10, bottom: -60, fontFamily: fonts.display, fontSize: 64, color: stampCol, border: `10px solid ${stampCol}`, padding: "6px 24px", borderRadius: 10,
+            position: "absolute", right: 6, bottom: -34, fontFamily: fonts.display, fontSize: 64, color: stampCol, border: `10px solid ${stampCol}`, padding: "6px 24px", borderRadius: 10,
             transform: `rotate(-9deg) scale(${1.9 - 0.9 * st})`, opacity: st > 0.02 ? 0.92 : 0, mixBlendMode: "multiply", textTransform: "uppercase",
           }}
         >

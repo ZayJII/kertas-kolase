@@ -10,14 +10,9 @@ export const fonts = {
   condensed: loadCondensed("normal", { weights: ["600", "700"] }).fontFamily,
 };
 
+/** Text ink and the "white" card marker. A card with bg C.white is drawn as cream paper (CutCard). Paper colours live in CP (src/cutpaper/CutPaper.tsx). */
 export const C = {
-  paper: "#efe6d2",
-  paperDark: "#d8cbaa",
   ink: "#151311",
-  red: "#d7261e",
-  yellow: "#ffd93b",
-  blue: "#2a5bd7",
-  green: "#2f8f5b",
   white: "#fbf7ee",
 };
 

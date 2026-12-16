@@ -18,6 +18,10 @@ export const CP = {
   tealMid: "#5b7a7c",
   coral: "#c9573c",
   ink: "#1d2a33",
+  /** list winner card, map tag, chart circle */
+  mustard: "#dcbd62",
+  /** marker highlight swipe on clippings */
+  marker: "#e2c25e",
 };
 export const CP_FIBRE = "url(" + staticFile("textures/cutpaper-fibre.png") + ")";
 export const CP_BG = "url(" + staticFile("textures/cutpaper-blue.png") + ")";

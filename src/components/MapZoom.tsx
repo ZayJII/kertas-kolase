@@ -13,6 +13,8 @@ export type Place = { label?: string; lat: number; lon: number; year?: string; a
 export type Cam = { lat: number; lon: number; zoom: number };
 
 const W = 1080, H = 1000;
+/** Labels and the tag stay this far from the map edge: the scene camera pushes in up to 7% and can crop the frame edge. */
+const EDGE = 70;
 const us = (() => {
   const proj = geoAlbersUsa().scale(1350).translate([W / 2, H / 2]);
   const fc: any = feature(statesTopo as any, (statesTopo as any).objects.states);
@@ -68,7 +70,11 @@ export const MapZoom: React.FC<{
           })}
           {pins.map((pl, i) => {
             const p = P(pl); const k = fall(frame, fps, pl.at ?? 0, 20); const big = i === pins.length - 1 || pins.length === 1;
-            const side = pl.side ?? "r";
+            // keep the label on screen: flip a side label when it would run past the frame edge where the camera ends up.
+            // Decided once from the final camera, so a label never jumps sides mid-move.
+            const sx = p[0] * camTo.zoom + (W / 2 - bEnd[0] * camTo.zoom), room = labelW(pl.label ?? "") + 40 + 30;
+            const want = pl.side ?? "r";
+            const side = want === "l" && sx - room < 0 ? "r" : want === "r" && sx + room > W ? "l" : want;
             return (
               <g key={i} transform={`translate(${p[0]} ${p[1]}) scale(${inv})`} opacity={k > 0.02 ? 1 : 0}>
                 <g transform={`translate(0 ${(1 - k) * -300})`}>
@@ -87,7 +93,7 @@ export const MapZoom: React.FC<{
         </g>
       </svg>
       {<div style={{ position: "absolute", inset: 0, backgroundImage: CP_FIBRE, backgroundSize: "1024px", mixBlendMode: "overlay", opacity: 0.55, pointerEvents: "none" }} />}
-      {tag && <div style={{ position: "absolute", left: 24, bottom: 24, background: "#dcbd62", color: C.ink, fontFamily: fonts.display, fontWeight: undefined, fontSize: 40, padding: "8px 20px", transform: "rotate(-2deg)", opacity: frame >= tagAt ? 1 : 0 }}>{tag}</div>}
+      {tag && <div style={{ position: "absolute", left: EDGE, bottom: 30, background: CP.mustard, color: C.ink, fontFamily: fonts.display, fontWeight: undefined, fontSize: 40, padding: "8px 20px", transform: "rotate(-2deg)", opacity: frame >= tagAt ? 1 : 0 }}>{tag}</div>}
       {pins.map((pl, i) => <Sfx key={i} name="pop" at={(pl.at ?? 0) + 3} volume={0.5} />)}
       {scatter.length > 0 && <Sfx name="tick" at={scatterAt} volume={0.35} />}
     </div>

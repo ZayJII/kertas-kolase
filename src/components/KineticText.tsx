@@ -1,14 +1,14 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { fall, hashStr, rng } from "../lib/motion";
-import { C, fonts } from "../lib/theme";
+import { fonts } from "../lib/theme";
 import { CP, CP_SHADOW_SMALL, cpRect, CpFibre } from "../cutpaper/CutPaper";
 
 /** Words drop in one at a time as scissor-cut construction-paper chips (stop-motion, not smooth). */
 export const KineticText: React.FC<{
   words: string[]; start?: number; every?: number; size?: number; accent?: string[]; align?: "center" | "flex-start";
-  style?: React.CSSProperties; chips?: string[];
-}> = ({ words, start = 0, every = 5, size = 150, accent = [], align = "center", style, chips = [C.white, C.ink, C.yellow] }) => {
+  style?: React.CSSProperties;
+}> = ({ words, start = 0, every = 5, size = 150, accent = [], align = "center", style }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
