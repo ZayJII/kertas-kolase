@@ -44,6 +44,7 @@ How the cut-paper version is made:
 - **Faces (portrait mode, `scripts/cutpaper_portrait.py`)**: when `cutout-photo.py` finds a face (YuNet detector, OpenCV), the picture is not posterized. It is rebuilt from paper: a slate teal coat, light cream shirt and collar, ink cravat, light grey hair and whiskers from the bright tones round the head, a skin-paper face and crown with a darker skin shadow side, and cut features placed on the detected landmarks (brows, ink-dot eyes, nose shade and nostrils, a lip strip). The face reads like the hand-made gentleman, and it is still that person's head shape, hair and clothes. `--portrait off` skips it.
 - **Everything else** goes through `stylize_generic`: colour clusters matched to the nearest house paper, or brightness bands for black-and-white pictures. Good for objects, bad for faces, which is why faces get portrait mode.
 - Crop a portrait to head and shoulders (`--crop 0,0,1,0.55`). Keep the downloaded original in `assets/originals/` so the sticker can be cut again.
+- `npm run stickers` re-cuts only drawings; stickers made by `cutout-photo.py` are skipped (re-run `cutout-photo.py` with the original from `assets/originals/`).
 - Always look at the still before using a new face in a scene. If the face is not clearly readable, do not use it.
 
 Example: `vanburen_brady` (Martin Van Buren, Mathew Brady studio, c. 1855-58, public domain, Wikimedia Commons), cut in portrait mode from `assets/originals/vanburen_brady.jpg`. Used in ok2 scene `lost`.

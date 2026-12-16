@@ -386,5 +386,13 @@ if __name__ == "__main__":
     if "--out" in args: out = os.path.abspath(os.path.join(os.path.dirname(HERE), args[args.index("--out") + 1])); args = [a for a in args if a not in ("--out", out)]
     names = [a for a in args if not a.startswith("--") and not os.path.isabs(a) and "/" not in a] or [f[:-4] for f in sorted(os.listdir(os.path.join(ROOT, "cutouts"))) if f.endswith(".png")]
     os.makedirs(out, exist_ok=True)
+    # stickers made from pictures by cutout-photo.py (portrait cuts) are re-cut by that script, not here; skip them unless named
+    import json
+    reg_path = os.path.join(os.path.dirname(ROOT), "assets", "cutouts.json")
+    reg = json.load(open(reg_path)) if os.path.exists(reg_path) else {}
+    named = [a for a in args if not a.startswith("--")]
+    for n in [n for n in names if n not in named and str(reg.get(n, {}).get("made", "")).startswith("scripts/cutout-photo.py")]:
+        print(n, "skipped: made by scripts/cutout-photo.py, re-cut it with that script (docs/ASSETS.md)")
+    names = [n for n in names if n in named or not str(reg.get(n, {}).get("made", "")).startswith("scripts/cutout-photo.py")]
     for n in names:
         build_sticker(n, generic).save(os.path.join(out, f"{n}.png")); print(n, "generic" if generic or n not in HAND else "hand-tuned")

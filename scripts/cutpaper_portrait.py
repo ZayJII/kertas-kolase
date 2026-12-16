@@ -4,7 +4,7 @@
 Used by scripts/cutout-photo.py when a face is found (YuNet face detector, OpenCV, model in models/, MIT licence).
 Layers, back to front, each one a construction-paper piece with a cut rim, fibre and a soft shadow:
   cream sticker backing > coat (slate teal) > shirt and collar (light cream) > cravat (ink)
-  > hair and whiskers (grey paper, from the bright tones around the face) > face (skin paper, its shadow side darker)
+  > hair and whiskers (grey paper, from the bright tones around the face) > face (skin paper, the cheek on its shadow side darker)
   > cut features placed on the detected landmarks: brows, eyes, nose shade and nostrils, mouth.
 The features are drawn shapes, not photo pixels, so the face reads like the hand-made gentleman sticker.
 """
@@ -87,8 +87,10 @@ def stylize_portrait(A, face, outline=16):
     # face: skin paper on the face shape (only where the person is), shadow side a darker skin
     skin = face_shape
     cv.piece(skin, CP["skin"])
-    shade = smooth(skin & (Ln < 0.30), 9) & ndimage.binary_erosion(skin, iterations=8)
-    cv.piece(big(shade, 120), SKIN_SHADE, rim=False)
+    # shadow side: only the cheek on the darker side, above the mouth line (a shadow on the jaw reads as a beard)
+    upper = yy < (my1 + my2) / 2 - eye_d * 0.05
+    shade = smooth(skin & upper & (Ln < 0.30), 9) & ndimage.binary_erosion(skin, iterations=10)
+    cv.piece(big(shade, 400), SKIN_SHADE, rim=False)
     # features, cut on the landmarks
     def feat(draw_fn, color, soft=0.6):
         m = shape(H, W, draw_fn); cv.piece(m, color, shadow=False, rim=False, soft=soft)
