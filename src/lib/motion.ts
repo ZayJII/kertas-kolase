@@ -1,4 +1,5 @@
 import { spring } from "remotion";
+import { SCENE_LEAD } from "./durations";
 
 /** Stop-motion: hold each pose for (fps / stepFps) frames. */
 export const stepFrame = (frame: number, fps = 30, stepFps = 10) => {
@@ -30,7 +31,7 @@ export const fall = (frame: number, fps: number, delay: number, stepFps = 15) =>
   spring({ frame: stepFrame(Math.max(0, frame - delay), fps, stepFps), fps, config: { damping: 11, stiffness: 140, mass: 0.7 } });
 
 /** Frame (relative to the scene) when a spoken word matching `match` starts. */
-export const cueFrame = (words: { w: string; start: number }[], match: string | undefined, fps: number, fallbackSec = 0.5, lead = 0.2) => {
+export const cueFrame = (words: { w: string; start: number }[], match: string | undefined, fps: number, fallbackSec = 0.5, lead = SCENE_LEAD) => {
   if (!match) return Math.round((fallbackSec + lead) * fps);
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const m = norm(match);
@@ -38,7 +39,4 @@ export const cueFrame = (words: { w: string; start: number }[], match: string | 
   return Math.round(((hit ? hit.start : fallbackSec) + lead) * fps);
 };
 
-export const SCENE_LEAD = 0.2;
-export const SCENE_TAIL = 0.25;
-export const MIN_SCENE = 1.8;
-export const sceneFrames = (voEnd: number, fps: number) => Math.ceil(Math.max(MIN_SCENE, SCENE_LEAD + voEnd + SCENE_TAIL) * fps);
+export { SCENE_LEAD, SCENE_TAIL, MIN_SCENE, sceneFrames } from "./durations";

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Lints a script JSON: structure + humanizer slop score.
+// Lints a script JSON: structure, humanizer slop score and dashes, reel.json freshness, timeline length (55 to 70 s),
+// cue words that the narration never says, and sticker files plus their licence record (docs/SCRIPT.md, docs/ASSETS.md).
 import fs from "node:fs";
 import path from "node:path";
 import { analyzeScript, formatReport, loadReelFor } from "./humanize.mjs";
+import { reelSeconds, REEL_MIN, REEL_MAX } from "../src/lib/durations.ts";
 
 const slug = process.argv[2];
 if (!slug) { console.error("usage: validate-script.mjs <slug>"); process.exit(1); }
@@ -34,6 +36,52 @@ if (reel) for (const rs of reel.scenes || []) {
   if (ss && JSON.stringify(ss.props ?? null) !== JSON.stringify(rs.props ?? null)) errs.push(rs.id + ": reel.json props differ from script.json (reel.json is stale)");
   if (ss && rs.vo !== ss.vo) errs.push(rs.id + ": reel.json vo differs from script.json (stale; re-run npm run tts -- " + slug + ")");
 }
+// ---- timeline length: the 55 to 70 second rule, measured like the renderer does (src/lib/durations.ts) ----
+const archived = s.status === "archived" || s.status === "test";
+const lengthIssue = archived ? warns : errs;
+if (archived) console.log("status " + s.status + ": " + (s.statusNote ?? "kept for reference, not for publishing") + " (render needs --allow-archived)");
+if (reel && reel.scenes?.length === s.scenes.length && reel.scenes.every((x) => x.timing)) {
+  const fps = reel.format?.fps ?? 30;
+  const secs = reelSeconds(reel.scenes.map((x) => x.timing.voEnd), fps);
+  const est = reel.scenes.some((x) => !x.timing.audio);
+  console.log("timeline " + secs.toFixed(2) + " s" + (est ? " (silent estimate, the real voice will differ)" : "") + "  rule " + REEL_MIN + " to " + REEL_MAX + " s");
+  if (secs < REEL_MIN) lengthIssue.push("timeline " + secs.toFixed(2) + " s is under " + REEL_MIN + " s: add a beat or a scene (docs/SCRIPT.md)");
+  if (secs > REEL_MAX) lengthIssue.push("timeline " + secs.toFixed(2) + " s is over " + REEL_MAX + " s: cut a line or a scene (docs/SCRIPT.md)");
+} else warns.push("no timing for every scene yet, so the 55 to 70 s rule is not checked. Run: npm run tts -- " + slug + " (or --silent for an estimate)");
+
+// ---- cue words: a visual that waits for a word the narration never says falls back to a fixed time ----
+const norm = (x) => String(x ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+for (const sc of s.scenes) {
+  const said = (sc.vo ?? "").split(/\s+/).map(norm).filter(Boolean);
+  const hears = (c) => { const m = norm(c); return !m || said.some((w) => w.includes(m)); };
+  const p = sc.props ?? {};
+  const cues = [];
+  if (sc.type === "hook" && p.accentCue) cues.push(["accentCue", p.accentCue]);
+  if (sc.type === "map") cues.push(["pinCue", p.pinCue ?? (p.focus?.label ?? "").split(",")[0].replace(/\s/g, "")]);
+  if (sc.type === "world") { (p.pins ?? []).forEach((x, i) => cues.push(["pins[" + i + "].cue", x.cue ?? x.label])); if (p.scatterCue) cues.push(["scatterCue", p.scatterCue]); if (p.camCue) cues.push(["camCue", p.camCue]); }
+  if (sc.type === "clipping") { cues.push(["highlightCue", p.highlightCue ?? p.highlight]); if (p.stamp) cues.push(["stampCue", p.stampCue ?? String(p.stamp).split(" ").pop()]); }
+  if (sc.type === "list") (p.items ?? []).forEach((x, i) => { cues.push(["items[" + i + "].cue", x.cue ?? x.big]); if (x.fate) cues.push(["items[" + i + "].fateCue", x.fateCue]); });
+  if (sc.type === "text" || sc.type === "cutout") (p.lines ?? []).forEach((l, i) => cues.push(["line " + (i + 1) + " cue", p.cues?.[i] ?? l.split(" ")[0]]));
+  if (sc.type === "cutout" && p.stamp) cues.push(["stamp.cue", p.stamp.cue]);
+  for (const [k, c] of cues) if (c === undefined) warns.push(sc.id + ": " + k + " is not set, so it fires at a fixed time"); else if (!hears(c)) warns.push(sc.id + ": " + k + " \"" + c + "\" is never said in the narration, so it fires at a fixed time");
+  if (sc.type === "clipping" && !/recreation|illustration|paraphrase/i.test([p.source, p.note].join(" "))) warns.push(sc.id + ": clipping is not labelled as a recreation. Only use it unlabelled for a verbatim quote you checked (docs/SOURCES.md)");
+}
+
+// ---- stickers: the cut-paper file must exist and have a licence record (docs/ASSETS.md) ----
+const root = path.resolve(import.meta.dirname, "..");
+const regPath = path.join(root, "assets", "cutouts.json");
+const reg = fs.existsSync(regPath) ? JSON.parse(fs.readFileSync(regPath, "utf8")) : {};
+const LICENCES = ["own", "public-domain", "cc0", "cc-by", "cc-by-sa", "permission"];
+for (const sc of s.scenes) for (const c of [...(sc.props?.cutouts ?? []), ...(sc.props?.figures ?? [])]) {
+  const src = String(c.src ?? "");
+  const file = src.startsWith("cutouts/") ? src.replace("cutouts/", "cutouts-cutpaper-art/") : src;
+  if (!fs.existsSync(path.join(root, "public", file))) errs.push(sc.id + ": sticker " + src + " has no cut-paper file public/" + file + " (scripts/make-cutpaper-stickers.py or scripts/cutout-photo.py)");
+  const name = path.basename(src, ".png");
+  const rec = reg[name];
+  if (!rec) errs.push(sc.id + ": sticker " + name + " has no licence record in assets/cutouts.json (docs/ASSETS.md)");
+  else if (!LICENCES.includes(rec.license)) errs.push(sc.id + ": sticker " + name + " licence " + rec.license + " is not allowed (docs/ASSETS.md)");
+}
+
 if (report.dashErrors.length) errs.push("dash punctuation left in narration or on-screen text. Use a comma or a period (docs/HUMANIZER.md).");
 if (report.level === "refuse") errs.push(`slop score ${report.score}/100 is above the refuse line (20). Run: node scripts/humanize.mjs ${slug} --fix, then rewrite leftover lines (docs/HUMANIZER.md).`);
 warns.forEach((w) => console.warn("warn:", w));

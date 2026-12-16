@@ -1,6 +1,6 @@
 {
   "name": "kertas-kolase",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Script-driven cut-paper collage 9:16 explainer reels in Remotion",
   "scripts": {
@@ -13,7 +13,10 @@
     "lint:selftest": "node scripts/humanize.mjs --self-test",
     "pronounce:test": "python3 scripts/pronounce.py --self-test",
     "humanize": "node scripts/humanize.mjs",
-    "demo:backdrops": "remotion render src/index.ts BackdropTour out/backdrop-tour.mp4 --concurrency=1"
+    "demo:backdrops": "remotion render src/index.ts BackdropTour out/backdrop-tour.mp4 --concurrency=1",
+    "storyboard": "node scripts/storyboard.mjs",
+    "setup:cutout": "bash scripts/setup-cutout.sh",
+    "stickers": "python3 scripts/make-cutpaper-stickers.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",
@@ -33,5 +36,6 @@
     "@types/react": "^19.3.3",
     "@types/topojson-client": "^3.1.5",
     "typescript": "^7.0.2"
-  }
+  },
+  "type": "module"
 }
