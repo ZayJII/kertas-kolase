@@ -21,9 +21,9 @@
     "cutouts": [
      {
       "src": "cutouts/newspaper.png",
-      "x": 700,
-      "y": 70,
-      "w": 380,
+      "x": 600,
+      "y": 60,
+      "w": 360,
       "rot": 12,
       "depth": 0.7,
       "blur": 2,
