@@ -3,14 +3,14 @@
 papercutdrop has exactly one look. There is no style field, no variant and no automatic style pick.
 
 ## What it looks like
-- Background: dusty blue matte construction paper (`textures/cutpaper-blue.png`) with fine fibre grain.
-- Depth: stacked cut-paper moon, stars, clouds and hills behind the content (`src/cutpaper/CutPaper.tsx`). No foreground scraps.
+- Background: adaptive. Each scene gets one of six cut-paper backdrops (night, city, desk, hills, interior, map) picked from the scene and the topic. Rules and pieces: docs/BACKDROPS.md. The moon and clouds are only the night backdrop.
+- Depth: every backdrop is a stack of cut-paper pieces with shadows that grow with depth, settle-in, parallax and a tiny hand-moved jitter (`src/cutpaper/Backdrops.tsx`). No foreground scraps.
 - Paper pieces: slightly irregular scissor-cut edges, a thin lighter cut rim, soft drop shadows onto the sheet below, fibre grain on every face.
 - Text pieces: cream construction paper; title lines sit on a cream cut-paper strip; word chips are scissor-cut.
 - Stickers: flat cut-paper versions in `public/cutouts-cutpaper-art/` (same file names as `public/cutouts/`, which are the source drawings). Make them again with `python3 scripts/make-cutpaper-stickers.py`.
 - Maps: cut-paper sheets, slate teal ocean, cream land, cream border, fibre.
 - Accents: stamps, pins, map years and routes, list strikes and "gone" labels are coral #C9573C. The list winner card, map tag, chart circle and marker highlights are mustard. The caption chip stays yellow.
-- Transitions: two cut-paper sheets (cream, then slate teal) slide off upward between scenes.
+- Transitions: two cut-paper sheets (cream, then one in the previous backdrop's base colour) slide off upward between scenes.
 - Motion: stop-motion (quantised to 12 or 15 fps), falling and bouncing pieces, small wobble.
 
 ## Palette

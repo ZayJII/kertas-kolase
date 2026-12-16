@@ -38,18 +38,6 @@ export const cueFrame = (words: { w: string; start: number }[], match: string | 
   return Math.round(((hit ? hit.start : fallbackSec) + lead) * fps);
 };
 
-/** Torn paper edge as a CSS clip-path polygon (percent coords, seeded). */
-export const tornClip = (seed: number, steps = 26, amp = 1.1) => {
-  const r = rng(seed);
-  const pts: string[] = [];
-  const j = () => (r() - 0.5) * 2 * amp;
-  for (let i = 0; i <= steps; i++) pts.push(`${(i / steps) * 100 + j() * 0.3}% ${Math.max(0, j() + amp)}%`);
-  for (let i = 1; i <= steps; i++) pts.push(`${100 - j() - amp}% ${(i / steps) * 100}%`);
-  for (let i = steps - 1; i >= 0; i--) pts.push(`${(i / steps) * 100 + j() * 0.3}% ${100 - Math.max(0, j() + amp)}%`);
-  for (let i = steps - 1; i >= 1; i--) pts.push(`${Math.max(0, j() + amp)}% ${(i / steps) * 100}%`);
-  return `polygon(${pts.join(",")})`;
-};
-
 export const SCENE_LEAD = 0.2;
 export const SCENE_TAIL = 0.25;
 export const MIN_SCENE = 1.8;

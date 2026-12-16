@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { fall, stepFrame } from "../lib/motion";
 import { C, fonts } from "../lib/theme";
-import { Torn } from "./Torn";
+import { CutCard } from "./CutCard";
 import { CP, CP_FIBRE } from "../cutpaper/CutPaper";
 
 export type Bar = { label: string; value: number; color?: string; highlight?: boolean };
@@ -18,7 +18,7 @@ export const BarChart: React.FC<{ title: string; bars: Bar[]; max: number; unit?
   const barW = Math.min(230, (width - 120) / bars.length - 30);
   return (
     <div style={{ width, transform: `translateY(${(1 - tIn) * -900}px)` }}>
-      <Torn seed={5} bg={C.white} rotate={-1.2} padding={44} width={width}>
+      <CutCard seed={5} bg={C.white} rotate={-1.2} padding={44} width={width}>
         <div style={{ fontFamily: fonts.display, fontSize: 56, color: C.ink, marginBottom: 20 }}>{title}</div>
         <div style={{ position: "relative", height, display: "flex", alignItems: "flex-end", justifyContent: "space-around", borderBottom: `8px solid ${C.ink}` }}>
           {[0.25, 0.5, 0.75, 1].map((g) => (
@@ -48,7 +48,7 @@ export const BarChart: React.FC<{ title: string; bars: Bar[]; max: number; unit?
           ))}
         </div>
         {note && <div style={{ fontFamily: fonts.typewriter, fontSize: 28, color: "#555", marginTop: 16, textAlign: "right" }}>{note}{unit ? ` · ${unit}` : ""}</div>}
-      </Torn>
+      </CutCard>
     </div>
   );
 };

@@ -15,7 +15,7 @@ export const Highlight: React.FC<{ start: number; dur?: number; color?: string; 
       <span
         style={{
           position: "absolute", left: "-3%", right: "-3%", top: "12%", bottom: "-2%", background: color === C.yellow ? "#e2c25e" : color, zIndex: -1,
-          transformOrigin: "left center", transform: `scaleX(\${t}) skewX(-4deg) rotate(-0.8deg)`, mixBlendMode: "normal",
+          transformOrigin: "left center", transform: `scaleX(${t}) skewX(-4deg) rotate(-0.8deg)`, mixBlendMode: "normal",
           borderRadius: 0, clipPath: "polygon(0 6%,100% 0,98% 94%,2% 100%)",
         }}
       />

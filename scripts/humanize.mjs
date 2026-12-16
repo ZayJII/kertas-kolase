@@ -325,7 +325,7 @@ const dashMsg = (text) => {
 };
 
 // On-screen text: every string under scene.props, except asset paths, cue words (matched against the VO, not drawn) and style keys.
-const NON_TEXT_KEYS = new Set(["src", "cue", "color", "side", "tone", "fate", "diagram", "variant", "name", "kind", "font", "shape", "key", "dir", "align", "fit"]);
+const NON_TEXT_KEYS = new Set(["src", "cue", "color", "side", "tone", "backdrop", "fate", "diagram", "variant", "name", "kind", "font", "shape", "key", "dir", "align", "fit"]);
 export function onscreenStrings(props, prefix = "props") {
   const out = [];
   const walk = (o, p, k) => {

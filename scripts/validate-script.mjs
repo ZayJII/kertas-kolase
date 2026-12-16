@@ -17,6 +17,11 @@ for (const sc of s.scenes) {
   if (!sc.vo) errs.push(`${sc.id}: missing vo`);
 }
 console.log("style  cut-paper collage (the only look in papercutdrop)");
+// adaptive backdrop per scene (src/lib/backdrop.ts, docs/BACKDROPS.md)
+const { pickBackdrops, isBackdrop, BACKDROPS } = await import("../src/lib/backdrop.ts");
+if (s.backdrop !== undefined && !isBackdrop(s.backdrop)) errs.push("backdrop must be one of " + BACKDROPS.join(", ") + ": got " + s.backdrop);
+for (const sc of s.scenes) if (sc.props?.backdrop !== undefined && !isBackdrop(sc.props.backdrop)) errs.push(sc.id + ": props.backdrop must be one of " + BACKDROPS.join(", ") + ": got " + sc.props.backdrop);
+console.log("backdrops " + pickBackdrops(s).map((p) => p.id + "=" + p.backdrop).join("  "));
 if (s.voice?.provider && s.voice.provider !== "kokoro") errs.push("voice.provider must be kokoro (the only narrator): got " + s.voice.provider);
 const reel = loadReelFor(scriptPath);
 const report = analyzeScript(s, { reel });

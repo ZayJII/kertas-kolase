@@ -2,9 +2,8 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { fall, rng } from "../lib/motion";
 import { C, fonts } from "../lib/theme";
-import { Torn } from "./Torn";
+import { CutCard } from "./CutCard";
 import { Highlight } from "./Highlight";
-import { Halftone } from "./Paper";
 import { Sfx } from "./Sfx";
 import { CP } from "../cutpaper/CutPaper";
 
@@ -35,8 +34,7 @@ export const Clipping: React.FC<{
   const caret = typed < body.length + 6 && frame >= typeAt && Math.floor(frame / 8) % 2 === 0;
   return (
     <div style={{ position: "relative", width, transform: `translate(${(r() - 0.5) * 14 * shake}px, ${(1 - t) * -1300 + (r() - 0.5) * 14 * shake}px) rotate(${(1 - t) * 8}deg)` }}>
-      <Torn seed={seed} rotate={rotate} bg="#e8dcc0" padding={46} width={width} style={{ position: "relative" }}>
-        <div style={{ position: "absolute", inset: 0, opacity: 0.35 }}><Halftone opacity={0.5} /></div>
+      <CutCard seed={seed} rotate={rotate} bg="#e8dcc0" padding={46} width={width} style={{ position: "relative" }}>
         <div style={{ position: "relative", fontFamily: fonts.typewriter, color: C.ink, fontSize: 36, display: "flex", justifyContent: "space-between", borderBottom: `4px double ${C.ink}`, paddingBottom: 10 }}>
           <span>{source}</span><span>{date}</span>
         </div>
@@ -48,7 +46,7 @@ export const Clipping: React.FC<{
           <span style={{ opacity: caret ? 1 : 0, color: CP.coral }}>▌</span>
         </div>
         {note && <div style={{ position: "relative", fontFamily: fonts.typewriter, fontSize: 28, color: "#6b5f45", marginTop: 18 }}>{note}</div>}
-      </Torn>
+      </CutCard>
       {stamp && (
         <div
           style={{

@@ -24,7 +24,7 @@ bash scripts/setup-tts.sh # one-time: local TTS venv + Kokoro weights (~350 MB, 
 
 **Kokoro is the only narrator.** It is free, local and CPU only, so no API key or account is needed. Pick the voice per reel in `script.json`: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.1}}`.
 
-**Small machines (about 1.5 CPU, 6 GB RAM):** rendering uses one worker (`VOX_CONCURRENCY=n` raises it on a bigger machine) and alignment uses `VOX_THREADS` (default 2) threads. Run `npm run tts` and `render.mjs` one after the other, never together.
+**Small machines (about 1.5 CPU, 6 GB RAM):** rendering uses one worker (`PCD_CONCURRENCY=n` raises it on a bigger machine; 3 workers ran Chrome out of memory on a 16 GB box with other jobs running) and alignment uses `PCD_THREADS` (default 2) threads. The old `VOX_THREADS` name still works. Run `npm run tts` and `render.mjs` one after the other, never together.
 
 ## Workflow
 
@@ -37,6 +37,7 @@ npm run tts -- ok2                              # VO + word timings, Kokoro only
 node scripts/render.mjs ok2 --stills=clipping   # preview still in out/
 node scripts/render.mjs ok2 --draft             # half-res video
 node scripts/render.mjs ok2                     # final 1080x1920, out/ok2.mp4
+npm run demo:backdrops                          # all six backdrops in turn, out/backdrop-tour.mp4
 npm run studio                                  # live Remotion preview
 ```
 
@@ -59,7 +60,7 @@ Narration, on-screen text and captions must not use long dashes or dashes used a
 | `text` | kinetic words on scissor-cut paper chips |
 | `cutout` | flat cut-paper stickers with parallax depth, optional coral stamp |
 
-Every scene also gets the stacked cut-paper moon, stars, clouds and hills, a slow camera push, captions synced to the VO, light grain, a cut-paper sheet transition, and a ducked music bed. Full prop lists are in `docs/WORKFLOW.md`. The look is described in `docs/STYLES.md`.
+Every scene also gets an adaptive cut-paper backdrop (night, city, desk, hills, interior or map, picked from the scene; see `docs/BACKDROPS.md`), a slow camera push, captions synced to the VO, light grain, a cut-paper sheet transition, and a ducked music bed. Full prop lists are in `docs/WORKFLOW.md`. The look is described in `docs/STYLES.md`.
 
 ## Credits and licenses
 

@@ -1,6 +1,6 @@
 {
   "name": "papercutdrop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Script-driven cut-paper collage 9:16 explainer reels in Remotion",
   "scripts": {
@@ -11,7 +11,8 @@
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
     "lint:selftest": "node scripts/humanize.mjs --self-test",
-    "humanize": "node scripts/humanize.mjs"
+    "humanize": "node scripts/humanize.mjs",
+    "demo:backdrops": "remotion render src/index.ts BackdropTour out/backdrop-tour.mp4 --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

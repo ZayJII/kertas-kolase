@@ -4,22 +4,22 @@ import { Audio } from "@remotion/media";
 import type { SceneDef, SceneTiming } from "../lib/types";
 import { cueFrame, fall, rng, SCENE_LEAD, stepFrame, wobble } from "../lib/motion";
 import { C, fonts, SAFE } from "../lib/theme";
-import { Grain, Paper } from "../components/Paper";
-import { Scraps, Vignette } from "../components/Scraps";
-import { TearWipe } from "../components/TearWipe";
+import { Grain, Vignette } from "../components/Paper";
+import { SheetWipe } from "../components/SheetWipe";
 import { Captions } from "../components/Captions";
 import { KineticText } from "../components/KineticText";
 import { Highlight } from "../components/Highlight";
 import { Clipping } from "../components/Clipping";
 import { BarChart } from "../components/BarChart";
 import { MapZoom, Place } from "../components/MapZoom";
-import { Torn } from "../components/Torn";
+import { CutCard } from "../components/CutCard";
 import { Cutout } from "../components/Cutout";
 import { Sfx } from "../components/Sfx";
-import { CP, CP_SHADOW_SMALL, CpFibre, CpTitleBacking } from "../cutpaper/CutPaper";
+import { CP, CP_SHADOW_SMALL, CpTitleBacking } from "../cutpaper/CutPaper";
+import { Backdrop, BASE } from "../cutpaper/Backdrops";
+import type { BackdropName } from "../lib/backdrop";
 
 type Ctx = { p: Record<string, any>; timing: SceneTiming; dur: number; fps: number };
-type Tone = "cream" | "ink" | "red" | "blue" | "yellow";
 const Region: React.FC<{ children: React.ReactNode; top?: number; bottom?: number; align?: string }> = ({ children, top = SAFE.top, bottom = 560, align = "center" }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top, bottom, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: align }}>{children}</div>
 );
@@ -95,7 +95,7 @@ const ListScene: React.FC<Ctx> = ({ p, timing, fps }) => {
           const strike = interpolate(frame, [fates[i], fates[i] + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <div key={i} style={{ transform: `translateY(${(1 - t) * -1500}px) rotate(${i % 2 ? 2 : -2.5}deg) scale(${winnerOn ? 1.06 : 1})`, opacity: t > 0.01 ? 1 : 0 }}>
-              <Torn seed={40 + i} bg={winnerOn ? ("#dcbd62") : C.white} padding={30} rotate={i % 2 ? 1 : -1}>
+              <CutCard seed={40 + i} bg={winnerOn ? ("#dcbd62") : C.white} padding={30} rotate={i % 2 ? 1 : -1}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", position: "relative", opacity: died ? 0.5 : 1 }}>
                   <span style={{ fontFamily: fonts.display, fontSize: p.bigSize ?? 150, color: C.ink, position: "relative" }}>
                     {it.big}
@@ -104,7 +104,7 @@ const ListScene: React.FC<Ctx> = ({ p, timing, fps }) => {
                   <span style={{ fontFamily: fonts.typewriter, fontSize: 48, color: C.ink }}>{it.small}</span>
                 </div>
                 {((died || winnerOn) && it.fate) && <div style={{ fontFamily: fonts.condensed, fontWeight: 700, fontSize: 40, letterSpacing: 4, color: died ? (CP.coral) : C.ink, textTransform: "uppercase", marginTop: 4 }}>{it.fate}</div>}
-              </Torn>
+              </CutCard>
               <Sfx name="slap" at={at + 2} volume={0.45} />
               {(died || winnerOn) && it.fate && <Sfx name={it.winner ? "pop" : "tick"} at={fates[i]} volume={0.5} />}
             </div>
@@ -167,22 +167,19 @@ const CutoutScene: React.FC<Ctx> = ({ p, timing, fps }) => {
   );
 };
 
-const registry: Record<string, { C: React.FC<Ctx>; tone: Tone }> = {
-  hook: { C: Hook, tone: "cream" }, map: { C: MapScene, tone: "cream" }, world: { C: WorldScene, tone: "ink" }, clipping: { C: ClippingScene, tone: "blue" },
-  list: { C: ListScene, tone: "red" }, chart: { C: ChartScene, tone: "cream" }, text: { C: TextScene, tone: "cream" }, cutout: { C: CutoutScene, tone: "yellow" },
+const registry: Record<string, React.FC<Ctx>> = {
+  hook: Hook, map: MapScene, world: WorldScene, clipping: ClippingScene, list: ListScene, chart: ChartScene, text: TextScene, cutout: CutoutScene,
 };
-export const toneOf = (d?: SceneDef): Tone => (d ? ((d.props.tone as Tone) ?? registry[d.type].tone) : "cream");
-const wipeColor: Record<Tone, string> = { cream: "#d9c7a0", ink: "#1b1815", red: "#c4271f", blue: "#2a5bd7", yellow: "#ffd93b" };
 
 /**
- * One scene = camera(paper bg + back scraps + stickers + content + front scraps) + vignette + captions + grain + tear wipe + audio.
+ * One scene = camera(adaptive cut-paper backdrop + stickers + content) + vignette + captions + grain + sheet wipe + audio.
+ * The backdrop is picked per scene in Root (src/lib/backdrop.ts) and passed in.
  * Camera: slow push-in with a tiny drift, quantised to 15 fps so it ticks like stop-motion.
  */
-export const Scene: React.FC<{ def: SceneDef; timing: SceneTiming; dur: number; index: number; prev?: SceneDef }> = ({ def, timing, dur, index, prev }) => {
+export const Scene: React.FC<{ def: SceneDef; timing: SceneTiming; dur: number; index: number; backdrop: BackdropName; prevBackdrop?: BackdropName }> = ({ def, timing, dur, index, backdrop, prevBackdrop }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const R = registry[def.type];
-  const tone = toneOf(def);
+  const Content = registry[def.type];
   const sf = stepFrame(frame, fps, 15);
   const k = sf / dur;
   const r = rng(index * 7 + 3);
@@ -196,17 +193,15 @@ export const Scene: React.FC<{ def: SceneDef; timing: SceneTiming; dur: number; 
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: cam, transformOrigin: origin }}>
-        <Paper tone={tone} />
-        <Scraps seed={index + 1} tone={tone} layer="back" />
+        <Backdrop name={backdrop} seed={index + 1} progress={k} />
         {cutouts.filter((c) => (c.depth ?? 1) <= 1).map(renderCut)}
-        <R.C p={def.props} timing={timing} dur={dur} fps={fps} />
+        <Content p={def.props} timing={timing} dur={dur} fps={fps} />
         {cutouts.filter((c) => (c.depth ?? 1) > 1).map(renderCut)}
-        <Scraps seed={index + 1} tone={tone} layer="front" />
       </AbsoluteFill>
       <Vignette />
       <Captions words={timing.words} />
       <Grain />
-      {index > 0 && <TearWipe color={wipeColor[toneOf(prev)]} seed={index} />}
+      {index > 0 && <SheetWipe back={BASE[prevBackdrop ?? backdrop]} seed={index} />}
       {timing.audio && <Sequence from={Math.round(SCENE_LEAD * fps)} layout="none"><Audio src={staticFile(timing.audio)} volume={1} /></Sequence>}
       {(def.props.sfx ?? []).map((s: { name: string; at: number }, i: number) => <Sfx key={i} name={s.name} at={s.at * fps} />)}
     </AbsoluteFill>

@@ -5,6 +5,9 @@ export type SceneTiming = { audio: string | null; voEnd: number; words: Word[] }
 export type ReelProps = {
   slug: string;
   title: string;
+  topic?: string;
+  /** optional: one backdrop for every scene without props.backdrop (docs/BACKDROPS.md) */
+  backdrop?: string;
   format: { width: number; height: number; fps: number };
   scenes: (SceneDef & { timing: SceneTiming })[];
 };
