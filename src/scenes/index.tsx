@@ -8,7 +8,6 @@ import { Grain, Vignette } from "../components/Paper";
 import { SheetWipe } from "../components/SheetWipe";
 import { Captions } from "../components/Captions";
 import { KineticText } from "../components/KineticText";
-import { Highlight } from "../components/Highlight";
 import { Clipping } from "../components/Clipping";
 import { BarChart } from "../components/BarChart";
 import { MapZoom, Place } from "../components/MapZoom";
@@ -33,11 +32,11 @@ const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
   const cue = cueFrame(timing.words, p.accentCue ?? "okay", fps, 2);
   return (
     <Region top={SAFE.top + 40} bottom={640}>
-      <div style={{ background: CP.ink, color: C.white, fontFamily: fonts.condensed, fontWeight: 700, fontSize: 64, letterSpacing: 6, padding: "10px 34px", transform: `translateY(${(1 - kick) * -500}px) rotate(${-3 + w.rotate}deg)`, marginBottom: 40, boxShadow: CP_SHADOW_SMALL }}>{p.kicker}</div>
+      <div style={{ background: CP.coral, color: C.white, fontFamily: fonts.condensed, fontWeight: 700, fontSize: 64, letterSpacing: 6, padding: "10px 34px", transform: `translateY(${(1 - kick) * -500}px) rotate(${-3 + w.rotate}deg)`, marginBottom: 40, boxShadow: CP_SHADOW_SMALL }}>{p.kicker}</div>
       {lines.map((l, i) => (
-        <div key={i} style={{ position: "relative", isolation: "isolate", fontFamily: fonts.display, fontSize: p.size ?? 330, lineHeight: 1, color: C.ink, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
+        <div key={i} style={{ position: "relative", isolation: "isolate", fontFamily: fonts.display, fontSize: (p.size ?? 330) * 1.12, lineHeight: 1, color: CP.creamLight, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
           <CpTitleBacking seed={i + 3} />
-          <Highlight start={cue} dur={10}>{l}</Highlight>
+          <span style={{ display: "inline-block", padding: "0 20px" }}>{l}</span>
         </div>
       ))}
       {p.sub && <div style={{ fontFamily: fonts.typewriter, fontSize: 52, marginTop: 50, background: CP.cream, padding: "8px 24px", boxShadow: CP_SHADOW_SMALL, transform: `rotate(2deg) translateY(${(1 - fall(frame, fps, 30)) * 800}px)` }}>{p.sub}</div>}

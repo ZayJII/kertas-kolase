@@ -52,10 +52,12 @@ export const cpRect = (seed: number, amp = 0.9) => {
 
 /**
  * Hook title letters are dark ink; on the dusty blue sheet they need a light paper backing.
- * A cream cut-paper strip is laid behind each title line (behind the hook title).
+ * Poster condensed (chosen 16 Dec 2026): a slate teal cut-paper band runs behind each title line, full frame width,
+ * with a thin coral strip along its lower edge. The title letters are cream.
  */
 export const CpTitleBacking: React.FC<{ seed: number }> = ({ seed }) => (
-  <div aria-hidden style={{ position: "absolute", left: "-4%", right: "-4%", top: "-6%", bottom: "-8%", zIndex: -1, filter: CP_SHADOW }}>
-    <div style={{ position: "absolute", inset: 0, background: CP.cream, clipPath: cpRect(seed, 1.1), overflow: "hidden" }}><CpFibre opacity={0.6} /></div>
+  <div aria-hidden style={{ position: "absolute", left: -600, right: -600, top: "-4%", bottom: "-6%", zIndex: -1, filter: CP_SHADOW }}>
+    <div style={{ position: "absolute", inset: 0, background: CP.teal, clipPath: cpRect(seed + 2, 1.1), overflow: "hidden" }}><CpFibre opacity={0.6} /></div>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: "-9%", height: "7%", background: CP.coral, clipPath: cpRect(seed + 9, 1.2) }} />
   </div>
 );

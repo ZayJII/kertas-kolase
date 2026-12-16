@@ -17,11 +17,12 @@ export const KineticText: React.FC<{
         const r = rng(hashStr(w) + i * 13);
         const t = fall(frame, fps, start + i * every);
         const isAccent = accent.includes(w);
-        const bg = isAccent ? C.red : chips[Math.floor(r() * chips.length)];
-        const color = isAccent ? C.white : bg === C.ink ? C.white : C.ink;
+        // Poster condensed: slate teal chips with cream letters, accent words on coral.
+        const bg = isAccent ? CP.coral : CP.teal;
+        const color = CP.creamLight;
         return (
           <div key={i} style={{ transform: `translateY(${(1 - t) * -900}px) rotate(${(r() - 0.5) * 7}deg) scale(${0.9 + 0.1 * t})`, opacity: t > 0.01 ? 1 : 0, position: "relative", filter: CP_SHADOW_SMALL }}>
-            <div style={{ fontFamily: fonts.display, fontSize: size, lineHeight: 1, padding: `${size * 0.06}px ${size * 0.14}px`, background: isAccent ? CP.coral : bg === C.ink ? CP.ink : bg === C.yellow ? "#dcbd62" : CP.cream, color, clipPath: cpRect(i * 7 + w.length, 1.4), textTransform: "uppercase", position: "relative", overflow: "hidden" }}>
+            <div style={{ fontFamily: fonts.display, fontSize: size, lineHeight: 1, padding: `${size * 0.06}px ${size * 0.14}px`, background: bg, color, clipPath: cpRect(i * 7 + w.length, 1.4), textTransform: "uppercase", position: "relative", overflow: "hidden" }}>
               <CpFibre opacity={0.6} size={700} />
               <span style={{ position: "relative" }}>{w}</span>
             </div>

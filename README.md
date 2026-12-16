@@ -67,7 +67,7 @@ Every scene also gets an adaptive cut-paper backdrop (night, city, desk, hills, 
 - **Remotion**: the renderer (its own license terms apply if you monetise).
 - **Kokoro-82M**: Apache-2.0 code and weights, via [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx).
 - **Maps**: `us-atlas` (US Census Bureau boundaries, ISC) and `world-atlas` (Natural Earth, public domain) via TopoJSON.
-- **Fonts**: Google Fonts, SIL Open Font License: Archivo Black, Special Elite, Playfair Display, Oswald.
+- **Fonts**: Google Fonts, SIL Open Font License: Anton (titles and captions), Special Elite, Playfair Display, Oswald. Chosen 16 Dec 2026, see `docs/STYLES.md`.
 - **Textures, SFX, music, stickers**: generated in this repo (`scripts/make-*.py`); no third-party stock.
 
 Demo facts and source notes: `docs/SOURCES.md`. TTS details: `docs/TTS.md`.

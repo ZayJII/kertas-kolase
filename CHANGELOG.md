@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (16 Dec 2026)
+- Fonts, poster condensed (user choice, option 4 of the font study): Anton replaces Archivo Black for titles, captions, kinetic words, map labels and stamps. Special Elite, Playfair Display 900 and Oswald stay. Hook title on a full width slate teal band with a coral strip below, cream letters, coral kicker. Captions on slate teal chips, active word on coral. Kinetic word chips slate teal, accent on coral. Recorded in docs/STYLES.md.
+
 ## kertas-kolase 0.2.0 (16 Dec 2026)
 - Adaptive backdrops: six cut-paper backdrops (night, city, desk, hills, interior, map) picked per scene from the scene type, its words and the topic, with no repeats back to back. props.backdrop or a top-level backdrop overrides. The moon and clouds are now only the night backdrop. Rules in docs/BACKDROPS.md; npm run check prints the picks and rejects unknown names.
 - New paper effects on backdrops: shadows that grow with depth, cut-out holes with their own rim, settle-in at scene start, depth parallax, tiny hand-moved jitter. The sheet wipe uses the previous backdrop's colour.

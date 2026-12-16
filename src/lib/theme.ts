@@ -1,10 +1,10 @@
-import { loadFont as loadArchivo } from "@remotion/google-fonts/ArchivoBlack";
+import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadTypewriter } from "@remotion/google-fonts/SpecialElite";
 import { loadFont as loadSerif } from "@remotion/google-fonts/PlayfairDisplay";
 import { loadFont as loadCondensed } from "@remotion/google-fonts/Oswald";
 
 export const fonts = {
-  display: loadArchivo().fontFamily,
+  display: loadAnton().fontFamily,
   typewriter: loadTypewriter().fontFamily,
   serif: loadSerif("normal", { weights: ["900"] }).fontFamily,
   condensed: loadCondensed("normal", { weights: ["600", "700"] }).fontFamily,

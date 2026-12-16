@@ -3,6 +3,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Word } from "../lib/types";
 import { SCENE_LEAD } from "../lib/motion";
 import { C, fonts, SAFE } from "../lib/theme";
+import { CP, cpRect } from "../cutpaper/CutPaper";
 
 /** Chunk words into short caption groups (break on punctuation or 3 words / 22 chars). */
 export const chunkWords = (words: Word[], maxWords = 3, maxChars = 22) => {
@@ -18,7 +19,7 @@ export const chunkWords = (words: Word[], maxWords = 3, maxChars = 22) => {
   return out;
 };
 
-/** VO-synced captions; active word sits on a yellow marker chip. Placed above the bottom UI safe zone. */
+/** VO-synced captions; every word sits on a slate teal cut-paper chip, the active word on a coral chip, cream letters. Placed above the bottom UI safe zone. */
 export const Captions: React.FC<{ words: Word[]; bottom?: number }> = ({ words, bottom = SAFE.bottom + 40 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -38,10 +39,11 @@ export const Captions: React.FC<{ words: Word[]; bottom?: number }> = ({ words, 
           <span
             key={i}
             style={{
-              fontFamily: fonts.display, fontSize: 84, textTransform: "uppercase", lineHeight: 1.05, padding: "2px 16px",
-              color: active ? C.ink : C.white, background: active ? C.yellow : "transparent", position: "relative", boxShadow: active ? "0 4px 0 rgba(72,52,28,.7), 0 9px 10px rgba(0,0,0,.3)" : undefined,
-              WebkitTextStroke: active ? "0px" : `3px ${C.ink}`, paintOrder: "stroke fill",
-              textShadow: active ? "none" : "5px 6px 0 rgba(0,0,0,.65)", transform: `rotate(${active ? -2 : 0}deg) scale(${active ? 1.06 : 1})`,
+              fontFamily: fonts.display, fontSize: 97, textTransform: "uppercase", lineHeight: 1.05, padding: "8px 23px 12px",
+              color: CP.creamLight, background: active ? CP.coral : CP.teal, position: "relative",
+              clipPath: cpRect(i * 5 + idx * 3 + 11, 1.6),
+              boxShadow: "0 4px 0 rgba(72,52,28,.45), 0 9px 10px rgba(0,0,0,.28)",
+              transform: `scale(${active ? 1.06 : 1})`,
             }}
           >
             {w.w}
