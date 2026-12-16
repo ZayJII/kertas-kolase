@@ -4,7 +4,7 @@ Script-driven 9:16 explainer reels in one look: the **digital cut-paper collage*
 
 ## Start here (for the next agent)
 
-This repo is local only. Do not push it, and do not add a remote. Do not mix its files, branches or context with vox-reels, papercutdrop, anomaly-engine or any other project.
+This repo is private on GitHub: https://github.com/ZayJII/kertas-kolase, branch master. Pushing to master is allowed (normal push, no force push). Keep it separate from vox-reels, papercutdrop, anomaly-engine and any other project: do not mix files, branches or context.
 
 Do not render a video unless the user asks for that video. Stills and storyboards are allowed.
 
@@ -15,12 +15,13 @@ Read in this order before writing or checking a reel:
 1. This README, especially the folder map and the limits below.
 2. `docs/SCRIPT.md`: topic fit, script structure, storyboard.
 3. `docs/FIX-RULES.md`: layout problems found on the `at` reel, what was fixed, and what is still open.
-4. `docs/WORKFLOW.md`: scene props and the pipeline.
-5. `docs/HUMANIZER.md` and `docs/TTS.md`: wording and pronunciation.
-6. `docs/ASSETS.md` before using any picture, and always before a real face.
-7. `content/README.md`: which reel is the reference, which is archived, which is a test.
+4. `docs/ANALYSIS.md`: the check before render (strict) and the short check after render.
+5. `docs/WORKFLOW.md`: scene props and the pipeline.
+6. `docs/HUMANIZER.md` and `docs/TTS.md`: wording and pronunciation.
+7. `docs/ASSETS.md` before using any picture, and always before a real face.
+8. `content/README.md`: which reel is the reference, which is archived, which is a test.
 
-`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames from the video when a video exists. Check the stamp slam (it starts at 2.2x) and every moment a caption is on screen.
+`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames from the video when a video exists. Check the stamp slam (it starts at 2.2x) and every moment a caption is on screen. The full procedure, with the exact stills and frames to take, is in `docs/ANALYSIS.md`. After a video exists, `npm run analyze -- <slug>` checks the file and builds a contact sheet.
 
 ## Folder map
 
@@ -32,8 +33,9 @@ Read in this order before writing or checking a reel:
 | `content/<slug>/reel.json` | script plus timing, what Remotion renders | no, generated |
 | `content/README.md` | list of reels and their status | yes, when a reel is added or its status changes |
 | `docs/` | rules. Index: `docs/README.md` | yes, when a rule changes |
+| `docs/ANALYSIS.md` | analysis before render and after render, pass or fail criteria | yes, when the procedure changes |
 | `src/` | Remotion code: scenes, captions, cut-paper look, timeline | only for an engine fix |
-| `scripts/` | check, TTS, pronunciation, render, stickers, setup | only for a pipeline fix |
+| `scripts/` | check, TTS, pronunciation, render, storyboard, video analysis, stickers, setup | only for a pipeline fix |
 | `assets/green/` | source drawings on green, before they are cut into paper | when adding an own drawing |
 | `assets/originals/` | original photos kept before cut-out | when adding a photo |
 | `assets/cutouts.json` | licence record for every sticker | yes, when adding a sticker |
@@ -65,7 +67,7 @@ There is no style choice in this repo. Every reel renders the cut-paper collage.
 
 ## Origin
 
-Copied from vox-reels, branch `grok/dua-gaya`, commit `1261c1c`, on 16 Dec 2026. At that commit the default vox look was the approved cut-paper collage, and the humanizer checked narration, on-screen text and captions for long dashes. kertas-kolase is a separate local repo with its own history. vox-reels stays a separate project and is not changed from here.
+Copied from vox-reels, branch `grok/dua-gaya`, commit `1261c1c`, on 16 Dec 2026. At that commit the default vox look was the approved cut-paper collage, and the humanizer checked narration, on-screen text and captions for long dashes. kertas-kolase is a separate repo with its own history, now private on GitHub. vox-reels stays a separate project and is not changed from here.
 
 Demo content: `content/ok2` ("Why do we say OK?", 67.6 s, the reference), `content/at` ("Why is @ in every email address?", 69.37 s), `content/ok` (archived v1) and `content/layout-test` (every scene type, for layout stills). See `content/README.md`. Voice-over audio and renders are not in the repo; generate them locally.
 
@@ -92,6 +94,7 @@ npm run check -- ok2                            # structure, AI-slop score, dash
 node scripts/humanize.mjs ok2 --fix             # deterministic slop cleanup, then rewrite leftovers
 npm run tts -- ok2                              # VO + word timings, Kokoro only, writes timing.json and reel.json
 npm run storyboard -- ok2                       # one still per scene, tiled into out/ok2-storyboard.jpg
+npm run analyze -- ok2                          # after a video: ffprobe, volume, key frames, out/ok2-analysis.jpg
 node scripts/render.mjs ok2 --stills=clipping@0.95   # one preview still in out/
 node scripts/render.mjs ok2 --draft             # half-res video
 node scripts/render.mjs ok2                     # final 1080x1920, out/ok2.mp4

@@ -15,6 +15,7 @@
     "humanize": "node scripts/humanize.mjs",
     "demo:backdrops": "remotion render src/index.ts BackdropTour out/backdrop-tour.mp4 --concurrency=1",
     "storyboard": "node scripts/storyboard.mjs",
+    "analyze": "node scripts/analyze-video.mjs",
     "setup:cutout": "bash scripts/setup-cutout.sh",
     "stickers": "python3 scripts/make-cutpaper-stickers.py"
   },

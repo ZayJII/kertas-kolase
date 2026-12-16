@@ -63,4 +63,5 @@ These are still in `out/at.mp4`. Do not treat them as accepted.
 - A disputed origin stays disputed. The narration says people still argue, and the list has no winner and no struck card. Do not state one origin of `@` as fact. Sources: `docs/SOURCES.md`.
 - Timeline is measured from the timeline, 55 to 70 s. `at` is 69.37 s, only 0.63 s under the limit. Leave room under 70 s when adding a beat.
 - No video of a `kertas-kolase` reel unless the user asks for that video. Stills are allowed.
-- This repo is local. Do not push.
+- This repo is private on GitHub. Pushing to master is allowed, no force push. Keep it separate from other projects.
+- How to check a reel before and after render: `docs/ANALYSIS.md`.
