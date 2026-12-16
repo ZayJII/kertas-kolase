@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut-paper collage stickers for papercutdrop.
+"""Cut-paper collage stickers for kertas-kolase.
 
 Reads the original sticker art in public/cutouts/*.png, splits each
 into flat colour regions, and redraws them as flat construction-paper pieces: muted retro palette, fine fibre grain,

@@ -40,7 +40,7 @@ mix = mix[: int(BARS * bar * SR)]
 fade = int(2.5 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 mix /= np.abs(mix).max(); mix *= 0.9
 os.makedirs("public/music", exist_ok=True)
-with wave.open("/tmp/papercutdrop_bed.wav", "wb") as w:
+with wave.open("/tmp/kertas-kolase_bed.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/papercutdrop_bed.wav", "-c:a", "libmp3lame", "-b:a", "96k", "public/music/bed.mp3"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/kertas-kolase_bed.wav", "-c:a", "libmp3lame", "-b:a", "96k", "public/music/bed.mp3"], check=True)
 print("music ok", round(len(mix) / SR, 1), "s")

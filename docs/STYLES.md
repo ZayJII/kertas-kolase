@@ -1,6 +1,6 @@
 # The look: digital cut-paper collage
 
-papercutdrop has exactly one look. There is no style field, no variant and no automatic style pick.
+kertas-kolase has exactly one look. There is no style field, no variant and no automatic style pick.
 
 ## What it looks like
 - Background: adaptive. Each scene gets one of six cut-paper backdrops (night, city, desk, hills, interior, map) picked from the scene and the topic. Rules and pieces: docs/BACKDROPS.md. The moon and clouds are only the night backdrop.

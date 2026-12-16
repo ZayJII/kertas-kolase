@@ -57,7 +57,7 @@ def synth(text, delivery=None):
 
 # ---------------------------------------------------------------- alignment
 from faster_whisper import WhisperModel
-ASR = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("PCD_THREADS", os.environ.get("VOX_THREADS", "2"))))
+ASR = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("KK_THREADS", os.environ.get("VOX_THREADS", "2"))))
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
 def align(wav, sr, spoken, origin, words):

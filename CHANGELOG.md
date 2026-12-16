@@ -1,15 +1,15 @@
 # Changelog
 
-## papercutdrop 0.2.0 (16 Dec 2026)
+## kertas-kolase 0.2.0 (16 Dec 2026)
 - Adaptive backdrops: six cut-paper backdrops (night, city, desk, hills, interior, map) picked per scene from the scene type, its words and the topic, with no repeats back to back. props.backdrop or a top-level backdrop overrides. The moon and clouds are now only the night backdrop. Rules in docs/BACKDROPS.md; npm run check prints the picks and rejects unknown names.
 - New paper effects on backdrops: shadows that grow with depth, cut-out holes with their own rim, settle-in at scene start, depth parallax, tiny hand-moved jitter. The sheet wipe uses the previous backdrop's colour.
 - Fixed: escaped template strings (\${) in KineticText, Highlight, Torn, Paper and Scraps meant word chips never fell in, the marker swipe never animated, card wobble, grain and vignette were dead. They work now.
 - One SVG per backdrop stack instead of one per piece (less Chrome memory).
-- Renamed leftovers: Torn to CutCard, TearWipe to SheetWipe; removed tornClip, Scraps, Halftone, the tone system and its off-palette wipe colours, and the unused paper, crumple and halftone textures. /tmp/vox-* scratch files and VOX_* env names are now papercutdrop / PCD_* (VOX_THREADS still read).
+- Renamed leftovers: Torn to CutCard, TearWipe to SheetWipe; removed tornClip, Scraps, Halftone, the tone system and its off-palette wipe colours, and the unused paper, crumple and halftone textures. /tmp/vox-* scratch files and VOX_* env names are now kertas-kolase / KK_* (VOX_THREADS still read).
 - Own node_modules (it was a symlink to vox-reels-dua's).
 - BackdropTour composition and npm run demo:backdrops for a quick look at all six.
 
-## papercutdrop 0.1.0 (16 Dec 2026)
+## kertas-kolase 0.1.0 (16 Dec 2026)
 - New local repo, copied from vox-reels branch grok/dua-gaya, commit 1261c1c, on 16 Dec 2026. Own history, no remote. vox-reels stays a separate project.
 - One look only: the digital cut-paper collage (dusty blue construction paper, fibre grain, scissor-cut edges, lighter rims, soft shadows; dusty blue, khaki, slate teal, sage, cream, coral #C9573C).
 - Removed: blueprint (Coret Cetak Biru) and rough.js, the older torn-paper vox look, the older papercut variant, the karton (cardboard) variant, and the adaptive style pick (scripts/style-choose.mjs, npm run style). Old style/variant fields are ignored.

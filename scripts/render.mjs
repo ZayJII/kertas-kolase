@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage: node scripts/render.mjs <slug> [--draft] [--stills=hook,clipping]
-//  One look only: the cut-paper collage. Rendering uses 1 worker by default (PCD_CONCURRENCY=n to raise it
+//  One look only: the cut-paper collage. Rendering uses 1 worker by default (KK_CONCURRENCY=n to raise it
 //  on a bigger machine). Do not run it at the same time as scripts/tts.mjs.
 //  video:  out/<slug>.mp4 (full quality 1080x1920; --draft = half-res, crf 30)
 //  stills: out/<slug>-<scene>.png (frame at 68% of each named scene, or "all"; use id@0.9 to pick the position)
@@ -55,5 +55,5 @@ if (stillsArg) {
   }
 } else {
   const draft = process.argv.includes("--draft");
-  run(["render", "src/index.ts", "Reel", path.join("out", `${slug}${draft ? "-draft" : ""}.mp4`), `--props=${props}`, `--concurrency=${process.env.PCD_CONCURRENCY ?? 1}`, ...(draft ? ["--scale=0.5", "--crf=30"] : ["--crf=20"])]);
+  run(["render", "src/index.ts", "Reel", path.join("out", `${slug}${draft ? "-draft" : ""}.mp4`), `--props=${props}`, `--concurrency=${process.env.KK_CONCURRENCY ?? 1}`, ...(draft ? ["--scale=0.5", "--crf=30"] : ["--crf=20"])]);
 }

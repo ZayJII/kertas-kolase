@@ -9,7 +9,7 @@ import defaultReel from "../content/ok2/reel.json";
 import { BackdropTour, TOUR_EACH } from "./Tour";
 import { BACKDROPS } from "./lib/backdrop";
 
-/** papercutdrop has one look: the digital cut-paper collage. The backdrop behind each scene adapts to the scene (docs/BACKDROPS.md). */
+/** kertas-kolase has one look: the digital cut-paper collage. The backdrop behind each scene adapts to the scene (docs/BACKDROPS.md). */
 export const Reel: React.FC<ReelProps & { music?: string; musicVolume?: number }> = (reel) => {
   const tl = buildTimeline(reel);
   const vol = reel.musicVolume ?? 0.16;

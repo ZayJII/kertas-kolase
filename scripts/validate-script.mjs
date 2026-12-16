@@ -16,7 +16,7 @@ for (const sc of s.scenes) {
   if (!TYPES.includes(sc.type)) errs.push(`${sc.id}: unknown type ${sc.type}`);
   if (!sc.vo) errs.push(`${sc.id}: missing vo`);
 }
-console.log("style  cut-paper collage (the only look in papercutdrop)");
+console.log("style  cut-paper collage (the only look in kertas-kolase)");
 // adaptive backdrop per scene (src/lib/backdrop.ts, docs/BACKDROPS.md)
 const { pickBackdrops, isBackdrop, BACKDROPS } = await import("../src/lib/backdrop.ts");
 if (s.backdrop !== undefined && !isBackdrop(s.backdrop)) errs.push("backdrop must be one of " + BACKDROPS.join(", ") + ": got " + s.backdrop);

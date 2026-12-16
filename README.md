@@ -1,4 +1,4 @@
-# papercutdrop
+# kertas-kolase
 
 Script-driven 9:16 explainer reels in one look: the **digital cut-paper collage**. Built in [Remotion](https://www.remotion.dev/).
 
@@ -8,7 +8,7 @@ There is no style choice in this repo. Every reel renders the cut-paper collage.
 
 ## Origin
 
-Copied from vox-reels, branch `grok/dua-gaya`, commit `1261c1c`, on 16 Dec 2026. At that commit the default vox look was the approved cut-paper collage, and the humanizer checked narration, on-screen text and captions for long dashes. papercutdrop is a separate local repo with its own history. vox-reels stays a separate project and is not changed from here.
+Copied from vox-reels, branch `grok/dua-gaya`, commit `1261c1c`, on 16 Dec 2026. At that commit the default vox look was the approved cut-paper collage, and the humanizer checked narration, on-screen text and captions for long dashes. kertas-kolase is a separate local repo with its own history. vox-reels stays a separate project and is not changed from here.
 
 Demo content: `content/ok` and `content/ok2` ("Why do we say OK?"). Voice-over audio and renders are not in the repo; generate them locally.
 
@@ -24,7 +24,7 @@ bash scripts/setup-tts.sh # one-time: local TTS venv + Kokoro weights (~350 MB, 
 
 **Kokoro is the only narrator.** It is free, local and CPU only, so no API key or account is needed. Pick the voice per reel in `script.json`: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.1}}`.
 
-**Small machines (about 1.5 CPU, 6 GB RAM):** rendering uses one worker (`PCD_CONCURRENCY=n` raises it on a bigger machine; 3 workers ran Chrome out of memory on a 16 GB box with other jobs running) and alignment uses `PCD_THREADS` (default 2) threads. The old `VOX_THREADS` name still works. Run `npm run tts` and `render.mjs` one after the other, never together.
+**Small machines (about 1.5 CPU, 6 GB RAM):** rendering uses one worker (`KK_CONCURRENCY=n` raises it on a bigger machine; 3 workers ran Chrome out of memory on a 16 GB box with other jobs running) and alignment uses `KK_THREADS` (default 2) threads. The old `VOX_THREADS` name still works. Run `npm run tts` and `render.mjs` one after the other, never together.
 
 ## Workflow
 

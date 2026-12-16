@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Procedural, license-free grain texture (no downloads). Output: public/textures/grain.png
 The cut-paper fibre and the dusty blue sheet (textures/cutpaper-*.png) come from scripts/make-cutpaper-stickers.py.
-The old torn-paper look's paper, crumple and halftone textures were removed in papercutdrop 0.2.0."""
+The old torn-paper look's paper, crumple and halftone textures were removed in kertas-kolase 0.2.0."""
 import numpy as np
 from PIL import Image, ImageFilter
 rng = np.random.default_rng(7)

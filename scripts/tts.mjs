@@ -41,9 +41,9 @@ for (const sc of script.scenes) {
 if (todo.length) {
   const py = path.join(root, ".venv-tts", "bin", "python3");
   if (!fs.existsSync(py)) { console.error("run: bash scripts/setup-tts.sh"); process.exit(1); }
-  const jobsFile = path.join("/tmp", "papercutdrop-jobs-" + slug + ".json"), outFile = path.join("/tmp", "papercutdrop-out-" + slug + ".json");
+  const jobsFile = path.join("/tmp", "kertas-kolase-jobs-" + slug + ".json"), outFile = path.join("/tmp", "kertas-kolase-out-" + slug + ".json");
   fs.writeFileSync(jobsFile, JSON.stringify({ voice: kokoro, pronounce: script.pronounce ?? {}, outDir, jobs: todo }));
-  const threads = (process.env.PCD_THREADS ?? process.env.VOX_THREADS) ?? "2";
+  const threads = (process.env.KK_THREADS ?? process.env.VOX_THREADS) ?? "2";
   execFileSync(py, [path.join(root, "scripts", "say_local.py"), jobsFile, outFile], { stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, OMP_NUM_THREADS: threads, VOX_THREADS: threads } });
   const res = JSON.parse(fs.readFileSync(outFile, "utf8"));
   for (const sc of script.scenes) if (res[sc.id]) timing.scenes[sc.id] = { hash: sc._hash, audio: "vo/" + slug + "/" + sc.id + ".mp3", voEnd: res[sc.id].voEnd, words: res[sc.id].words };

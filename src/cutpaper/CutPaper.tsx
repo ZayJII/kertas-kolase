@@ -3,7 +3,7 @@ import { staticFile } from "remotion";
 import { rng } from "../lib/motion";
 
 /**
- * The papercutdrop look: digital cut-paper collage.
+ * The kertas-kolase look: digital cut-paper collage.
  * Matte construction paper, fine fibre grain, slightly irregular scissor-cut edges with a thin lighter rim,
  * soft drop shadows between stacked layers, muted retro palette. Backdrops live in ./Backdrops.tsx.
  */
