@@ -45,6 +45,15 @@ from kokoro_onnx import Kokoro
 root = os.path.join(os.path.dirname(__file__), "..", "models")
 K = Kokoro(os.path.join(root, "kokoro-v1.0.onnx"), os.path.join(root, "voices-v1.0.bin"))
 SR = 24000
+# Every scene is levelled to the same loudness so the voice does not jump between scenes (measured before: -16 to -21 LUFS).
+# Two-pass ffmpeg loudnorm in linear mode: one plain gain per scene, no pumping. Timing is untouched.
+VO_LUFS, VO_TP = -16.0, -1.5
+def level_filter(wav_path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav_path, "-af", f"loudnorm=I={VO_LUFS}:TP={VO_TP}:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    return (f"loudnorm=I={VO_LUFS}:TP={VO_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+            f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+
 def synth(text, delivery=None):
     return stitch(lambda s, sp: K.create(s, voice=V.get("voice", "af_heart"), speed=sp, lang="en-us")[0], SR, text)
 
@@ -91,7 +100,7 @@ for job in J["jobs"]:
     peak = np.abs(wav).max() or 1.0; wav = wav / peak * 0.92
     tmp = "/tmp/_say_local.wav"; sf.write(tmp, wav, sr)
     mp3 = os.path.join(J["outDir"], f"{job['id']}.mp3")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", mp3], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", level_filter(tmp), "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", mp3], check=True)
     ws, matched, nh = align(wav, sr, spoken, origin, words)
     result[job["id"]] = {"words": ws, "voEnd": ws[-1]["end"], "audioDur": round(len(wav) / sr, 3)}
     print(f"kokoro {job['id']}: {len(wav)/sr:.1f}s audio in {time.time()-t0:.1f}s, aligned {matched}/{len(spoken)} words", file=sys.stderr, flush=True)

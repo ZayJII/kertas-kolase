@@ -3,7 +3,7 @@
  "voice": "kokoro:af_heart",
  "scenes": {
   "hook": {
-   "hash": "1e385ae1ee",
+   "hash": "72c84b2053",
    "audio": "vo/ok/hook.mp3",
    "voEnd": 5.14,
    "words": [
@@ -100,7 +100,7 @@
    ]
   },
   "boston": {
-   "hash": "596737e5ca",
+   "hash": "37a24117bc",
    "audio": "vo/ok/boston.mp3",
    "voEnd": 7.32,
    "words": [
@@ -197,7 +197,7 @@
    ]
   },
   "clipping": {
-   "hash": "a9d6a2407d",
+   "hash": "14a16b96b6",
    "audio": "vo/ok/clipping.mp3",
    "voEnd": 5.72,
    "words": [
@@ -299,7 +299,7 @@
    ]
   },
   "others": {
-   "hash": "e30bbd70f3",
+   "hash": "3f866e0216",
    "audio": "vo/ok/others.mp3",
    "voEnd": 6.42,
    "words": [
@@ -401,7 +401,7 @@
    ]
   },
   "vanburen": {
-   "hash": "aabb532a48",
+   "hash": "2666e80161",
    "audio": "vo/ok/vanburen.mp3",
    "voEnd": 6.3,
    "words": [
@@ -493,7 +493,7 @@
    ]
   },
   "outro": {
-   "hash": "ac32a8332c",
+   "hash": "4b5f3a2d4c",
    "audio": "vo/ok/outro.mp3",
    "voEnd": 3.88,
    "words": [

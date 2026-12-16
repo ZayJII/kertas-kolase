@@ -2,7 +2,7 @@
 """Code-generated documentary bed (own composition, no licence): 96 BPM, Am-F-C-G, soft pad + pluck arp + muted kick/shaker.
 Output: public/music/bed.mp3 (needs ffmpeg). Change KEY/BPM/BARS at the top for a different mood."""
 import numpy as np, wave, subprocess, os
-SR = 44100; BPM = 96; BARS = 22
+SR = 44100; BPM = 96; BARS = 30  # 75 s: longer than the longest reel (70 s), so the bed never loops through its fade-out
 beat = 60 / BPM; bar = 4 * beat; N = int(BARS * bar * SR) + SR
 rng = np.random.default_rng(11)
 mix = np.zeros(N)

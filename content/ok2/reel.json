@@ -33,7 +33,7 @@
     "accentCue": "okay"
    },
    "timing": {
-    "hash": "c08e408d48",
+    "hash": "b7dd3cf205",
     "audio": "vo/ok2/hook.mp3",
     "voEnd": 5.14,
     "words": [
@@ -210,7 +210,7 @@
     }
    },
    "timing": {
-    "hash": "d4cc79afda",
+    "hash": "ee2d1fd8a6",
     "audio": "vo/ok2/world.mp3",
     "voEnd": 4.62,
     "words": [
@@ -301,7 +301,7 @@
     "zoom": 5.5
    },
    "timing": {
-    "hash": "6b97910767",
+    "hash": "b0d9a2678a",
     "audio": "vo/ok2/boston.mp3",
     "voEnd": 7.32,
     "words": [
@@ -414,7 +414,7 @@
     "stampCue": "correct"
    },
    "timing": {
-    "hash": "03ddc059ab",
+    "hash": "c8ccac3ebe",
     "audio": "vo/ok2/clipping.mp3",
     "voEnd": 5.72,
     "words": [
@@ -544,7 +544,7 @@
     ]
    },
    "timing": {
-    "hash": "9cedc70919",
+    "hash": "5f9a83dd69",
     "audio": "vo/ok2/others.mp3",
     "voEnd": 6.6,
     "words": [
@@ -667,7 +667,7 @@
     "tag": "\"OLD KINDERHOOK\" = O.K."
    },
    "timing": {
-    "hash": "b27bc1b3be",
+    "hash": "d48a391df1",
     "audio": "vo/ok2/vanburen.mp3",
     "voEnd": 6.3,
     "words": [
@@ -775,7 +775,7 @@
     "footer": "rival papers, 1840"
    },
    "timing": {
-    "hash": "2a42fb30fc",
+    "hash": "0734374abd",
     "audio": "vo/ok2/rivals.mp3",
     "voEnd": 7.48,
     "words": [
@@ -976,7 +976,7 @@
     ]
    },
    "timing": {
-    "hash": "70bcccf71d",
+    "hash": "525ce861e9",
     "audio": "vo/ok2/lost.mp3",
     "voEnd": 3.26,
     "words": [
@@ -1065,7 +1065,7 @@
     "bigSize": 130
    },
    "timing": {
-    "hash": "80ff9f893f",
+    "hash": "16366243b9",
     "audio": "vo/ok2/guesses.mp3",
     "voEnd": 11.4,
     "words": [
@@ -1256,7 +1256,7 @@
     "footer": "O.K. · since 1839"
    },
    "timing": {
-    "hash": "9ada4b190b",
+    "hash": "3e32cbb995",
     "audio": "vo/ok2/outro.mp3",
     "voEnd": 5.035,
     "words": [
