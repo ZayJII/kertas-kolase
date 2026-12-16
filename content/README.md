@@ -1,0 +1,11 @@
+# Content
+
+One folder per reel: `script.json` (the only file you edit), plus generated `timing.json` and `reel.json` (`npm run tts`). A `storyboard.md` per reel is the rough plan (docs/SCRIPT.md).
+
+| slug | status | what it is |
+|---|---|---|
+| `ok2` | reference demo | "Why do we say OK?", 10 scenes, 67.6 s, inside the 55 to 70 s rule. Source-checked (docs/SOURCES.md). Root.tsx opens it by default in the studio. |
+| `ok` | archived | v1 of the same topic: 6 scenes, about 38 s, uses N.G. and a paraphrased clipping. Kept to compare with ok2, not for publishing. `render.mjs` refuses a video of it unless `--allow-archived`. |
+| `layout-test` | test | every scene type once, silent timing, for layout stills after code changes (`npm run tts -- layout-test --silent`, then `npm run storyboard -- layout-test`). Never published. |
+
+`"status"` in script.json: unset for a normal reel, `archived` or `test` for the two above. For those, the 55 to 70 s rule is a warning in `npm run check` instead of an error.

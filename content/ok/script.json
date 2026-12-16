@@ -1,6 +1,8 @@
 {
   "slug": "ok",
   "title": "Why do we say OK?",
+  "status": "archived",
+  "statusNote": "v1 of the OK demo, kept for reference. Superseded by content/ok2. Runs about 42 s and uses N.G. and a paraphrased clipping.",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -24,7 +26,8 @@
         "lines": [
           "O.K.?"
         ],
-        "sub": "a hundred times a day"
+        "sub": "a hundred times a day",
+        "accentCue": "okay"
       }
     },
     {
@@ -52,7 +55,9 @@
         "body": "Writers shortened silly misspellings. Here the joke is O.K., short for \"oll korrect\", meaning all correct.",
         "highlight": "O.K.",
         "stamp": "ALL CORRECT",
-        "note": "illustrative paraphrase, not a verbatim clipping"
+        "note": "illustrative paraphrase, not a verbatim clipping",
+        "highlightCue": "oll",
+        "stampCue": "correct"
       }
     },
     {
@@ -64,18 +69,21 @@
           {
             "big": "N.G.",
             "small": "\"no go\"",
-            "fate": "gone"
+            "fate": "gone",
+            "fateCue": "died"
           },
           {
             "big": "K.Y.",
             "small": "\"know yuse\"",
-            "fate": "gone"
+            "fate": "gone",
+            "fateCue": "died"
           },
           {
             "big": "O.K.",
             "small": "\"oll korrect\"",
             "fate": "still here",
-            "winner": true
+            "winner": true,
+            "fateCue": "somehow"
           }
         ]
       }

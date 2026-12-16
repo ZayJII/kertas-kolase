@@ -1,6 +1,6 @@
 {
   "slug": "ok2",
-  "title": "Why do we say OK? (v2)",
+  "title": "Why do we say OK?",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -36,7 +36,8 @@
             "blur": 2,
             "at": 14
           }
-        ]
+        ],
+        "accentCue": "okay"
       }
     },
     {
@@ -144,7 +145,9 @@
         "body": "\"...would have the 'contribution box,' et ceteras, o.k., all correct, and cause the corks to fly, like sparks, upward.\"",
         "highlight": "o.k.",
         "stamp": "ALL CORRECT",
-        "note": "illustration: text as transcribed by Allen Walker Read"
+        "note": "illustration: text as transcribed by Allen Walker Read",
+        "highlightCue": "oll",
+        "stampCue": "correct"
       }
     },
     {
@@ -191,30 +194,46 @@
           "lat": 42.4,
           "lon": -73.7
         },
-        "zoom": 6,
+        "zoom": 4.6,
         "route": true,
         "tag": "\"OLD KINDERHOOK\" = O.K."
       }
     },
     {
-      "id": "outro",
+      "id": "rivals",
+      "type": "text",
+      "vo": "His rivals grabbed it too, as a jab at his mentor, Andrew Jackson. They said Jackson spelled all correct with an O and a K.",
+      "props": {
+        "lines": [
+          "A jab",
+          "at Jackson."
+        ],
+        "cues": [
+          "jab",
+          "jackson"
+        ],
+        "footer": "rival papers, 1840"
+      }
+    },
+    {
+      "id": "lost",
       "type": "cutout",
-      "vo": "He lost that election. The word hung around anyway, and here we are.",
+      "vo": "He lost that election anyway. The word stuck around, though.",
       "props": {
         "lines": [
           "He lost.",
-          "The word stayed."
+          "The word stuck."
         ],
         "accent": [
-          "stayed."
+          "stuck."
         ],
         "size": 135,
         "figures": [
           {
             "src": "cutouts/gentleman.png",
-            "x": 230,
-            "y": 820,
-            "w": 660,
+            "x": 400,
+            "y": 840,
+            "w": 600,
             "rot": -2,
             "at": 10,
             "depth": 1
@@ -222,8 +241,8 @@
           {
             "src": "cutouts/button.png",
             "x": 40,
-            "y": 760,
-            "w": 300,
+            "y": 780,
+            "w": 280,
             "rot": -14,
             "at": 34,
             "depth": 1.4,
@@ -231,9 +250,9 @@
           },
           {
             "src": "cutouts/button.png",
-            "x": 790,
-            "y": 940,
-            "w": 240,
+            "x": 860,
+            "y": 1210,
+            "w": 200,
             "rot": 13,
             "at": 44,
             "depth": 1.7,
@@ -242,9 +261,9 @@
           },
           {
             "src": "cutouts/button.png",
-            "x": 760,
-            "y": 690,
-            "w": 170,
+            "x": 880,
+            "y": 700,
+            "w": 160,
             "rot": 6,
             "at": 54,
             "depth": 0.8,
@@ -254,17 +273,76 @@
         "stamp": {
           "text": "LOST 1840",
           "cue": "election",
-          "x": 150,
-          "y": 1060
-        }
+          "x": 30,
+          "y": 1150,
+          "size": 100,
+          "rot": -10
+        },
+        "cues": [
+          "lost",
+          "word"
+        ]
+      }
+    },
+    {
+      "id": "guesses",
+      "type": "list",
+      "vo": "For a hundred years after that, nobody knew where it came from. People guessed a Choctaw word, or a biscuit brand. Then in 1963, the linguist Allen Walker Read found that Boston paper.",
+      "props": {
+        "items": [
+          {
+            "big": "OKEH",
+            "small": "\"a Choctaw word\"",
+            "fate": "nope",
+            "cue": "choctaw",
+            "fateCue": "then"
+          },
+          {
+            "big": "O.K.",
+            "small": "\"biscuit brand\"",
+            "fate": "nope",
+            "cue": "biscuit",
+            "fateCue": "then"
+          },
+          {
+            "big": "1839",
+            "small": "\"Boston paper\"",
+            "fate": "found it",
+            "winner": true,
+            "cue": "linguist",
+            "fateCue": "found"
+          }
+        ],
+        "bigSize": 130
+      }
+    },
+    {
+      "id": "outro",
+      "type": "text",
+      "vo": "So every time you text okay, you're repeating a newspaper joke from 1839.",
+      "props": {
+        "lines": [
+          "A joke",
+          "from 1839."
+        ],
+        "cues": [
+          "repeating",
+          "newspaper"
+        ],
+        "accent": [
+          "1839."
+        ],
+        "footer": "O.K. · since 1839"
       }
     }
   ],
   "pronounce": {
     "1839": "eighteen thirty nine",
     "1840": "eighteen forty",
+    "1963": "nineteen sixty three",
     "O.K.": "okay",
     "O.W.": "oh double-you",
-    "K.Y.": "kay why"
+    "K.Y.": "kay why",
+    "Read": "Reed"
   }
 }

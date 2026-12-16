@@ -1,0 +1,216 @@
+{
+  "slug": "layout-test",
+  "title": "Layout test: every scene type",
+  "status": "test",
+  "statusNote": "Layout regression only. Silent timing (npm run tts -- layout-test --silent), stills only, never published.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "provider": "kokoro",
+    "kokoro": {
+      "voice": "af_heart",
+      "speed": 1
+    }
+  },
+  "topic": "layout test",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "vo": "This is a quick layout check. Every scene type shows up once, okay?",
+      "props": {
+        "kicker": "LAYOUT CHECK",
+        "lines": [
+          "ALL 8?"
+        ],
+        "sub": "one of each scene",
+        "accentCue": "okay",
+        "cutouts": [
+          {
+            "src": "cutouts/magazine.png",
+            "x": -40,
+            "y": 80,
+            "w": 330,
+            "rot": -10,
+            "depth": 0.7,
+            "blur": 2,
+            "at": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "type": "map",
+      "vo": "A map that zooms into Chicago, with a pin.",
+      "props": {
+        "focus": {
+          "label": "CHICAGO",
+          "year": "1871",
+          "lat": 41.88,
+          "lon": -87.63
+        },
+        "zoom": 4
+      }
+    },
+    {
+      "id": "world",
+      "type": "world",
+      "vo": "A world map with pins in Tokyo and Paris.",
+      "props": {
+        "pins": [
+          {
+            "label": "TOKYO",
+            "lat": 35.68,
+            "lon": 139.69,
+            "cue": "tokyo",
+            "side": "b"
+          },
+          {
+            "label": "PARIS",
+            "lat": 48.85,
+            "lon": 2.35,
+            "cue": "paris",
+            "side": "r"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipping",
+      "type": "clipping",
+      "vo": "A clipping that types itself out, then the marker and the stamp land.",
+      "props": {
+        "source": "RECREATION",
+        "date": "1 JAN 1900",
+        "headline": "DAILY TEST",
+        "body": "\"A short line of body text with one marked phrase in it.\"",
+        "highlight": "marked phrase",
+        "highlightCue": "marker",
+        "stamp": "CHECKED",
+        "stampCue": "stamp",
+        "note": "illustration: layout test, not a real paper"
+      }
+    },
+    {
+      "id": "list",
+      "type": "list",
+      "vo": "Three cards drop in. Two of them get crossed out, and the last one wins.",
+      "props": {
+        "items": [
+          {
+            "big": "A",
+            "small": "\"first\"",
+            "fate": "gone",
+            "cue": "three",
+            "fateCue": "crossed"
+          },
+          {
+            "big": "B",
+            "small": "\"second\"",
+            "fate": "gone",
+            "cue": "cards",
+            "fateCue": "crossed"
+          },
+          {
+            "big": "C",
+            "small": "\"third\"",
+            "fate": "winner",
+            "winner": true,
+            "cue": "two",
+            "fateCue": "wins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chart",
+      "type": "chart",
+      "vo": "Then a bar chart. Small and medium first, and the big one last.",
+      "props": {
+        "title": "TEST BARS",
+        "bars": [
+          {
+            "label": "small",
+            "value": 12
+          },
+          {
+            "label": "medium",
+            "value": 30
+          },
+          {
+            "label": "big",
+            "value": 55,
+            "highlight": true
+          }
+        ],
+        "max": 60,
+        "unit": "",
+        "barCues": [
+          "small",
+          "medium",
+          "big"
+        ],
+        "note": "made-up numbers"
+      }
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "vo": "Kinetic words drop in, then a footer.",
+      "props": {
+        "lines": [
+          "Words drop",
+          "in here."
+        ],
+        "cues": [
+          "kinetic",
+          "drop"
+        ],
+        "footer": "footer note"
+      }
+    },
+    {
+      "id": "cutout",
+      "type": "cutout",
+      "vo": "And a sticker scene with a stamp at the end.",
+      "props": {
+        "lines": [
+          "Stickers."
+        ],
+        "cues": [
+          "sticker"
+        ],
+        "figures": [
+          {
+            "src": "cutouts/razor.png",
+            "x": 380,
+            "y": 820,
+            "w": 300,
+            "rot": -8,
+            "at": 8
+          },
+          {
+            "src": "cutouts/button.png",
+            "x": 60,
+            "y": 900,
+            "w": 260,
+            "rot": 10,
+            "at": 20,
+            "depth": 1.4
+          }
+        ],
+        "stamp": {
+          "text": "DONE",
+          "cue": "stamp",
+          "x": 560,
+          "y": 1150,
+          "size": 100
+        }
+      }
+    }
+  ]
+}

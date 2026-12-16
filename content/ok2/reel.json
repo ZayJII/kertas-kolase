@@ -1,6 +1,6 @@
 {
  "slug": "ok2",
- "title": "Why do we say OK? (v2)",
+ "title": "Why do we say OK?",
  "format": {
   "width": 1080,
   "height": 1920,
@@ -29,10 +29,11 @@
       "blur": 2,
       "at": 14
      }
-    ]
+    ],
+    "accentCue": "okay"
    },
    "timing": {
-    "hash": "ee13ae3042",
+    "hash": "c08e408d48",
     "audio": "vo/ok2/hook.mp3",
     "voEnd": 5.14,
     "words": [
@@ -209,7 +210,7 @@
     }
    },
    "timing": {
-    "hash": "d60919f3a8",
+    "hash": "d4cc79afda",
     "audio": "vo/ok2/world.mp3",
     "voEnd": 4.62,
     "words": [
@@ -300,7 +301,7 @@
     "zoom": 5.5
    },
    "timing": {
-    "hash": "f96d10b05d",
+    "hash": "6b97910767",
     "audio": "vo/ok2/boston.mp3",
     "voEnd": 7.32,
     "words": [
@@ -408,10 +409,12 @@
     "body": "\"...would have the 'contribution box,' et ceteras, o.k., all correct, and cause the corks to fly, like sparks, upward.\"",
     "highlight": "o.k.",
     "stamp": "ALL CORRECT",
-    "note": "illustration: text as transcribed by Allen Walker Read"
+    "note": "illustration: text as transcribed by Allen Walker Read",
+    "highlightCue": "oll",
+    "stampCue": "correct"
    },
    "timing": {
-    "hash": "967b313a2e",
+    "hash": "03ddc059ab",
     "audio": "vo/ok2/clipping.mp3",
     "voEnd": 5.72,
     "words": [
@@ -541,7 +544,7 @@
     ]
    },
    "timing": {
-    "hash": "56495f141e",
+    "hash": "9cedc70919",
     "audio": "vo/ok2/others.mp3",
     "voEnd": 6.6,
     "words": [
@@ -659,12 +662,12 @@
      "lat": 42.4,
      "lon": -73.7
     },
-    "zoom": 6,
+    "zoom": 4.6,
     "route": true,
     "tag": "\"OLD KINDERHOOK\" = O.K."
    },
    "timing": {
-    "hash": "4562900ffc",
+    "hash": "b27bc1b3be",
     "audio": "vo/ok2/vanburen.mp3",
     "voEnd": 6.3,
     "words": [
@@ -757,24 +760,172 @@
    }
   },
   {
-   "id": "outro",
+   "id": "rivals",
+   "type": "text",
+   "vo": "His rivals grabbed it too, as a jab at his mentor, Andrew Jackson. They said Jackson spelled all correct with an O and a K.",
+   "props": {
+    "lines": [
+     "A jab",
+     "at Jackson."
+    ],
+    "cues": [
+     "jab",
+     "jackson"
+    ],
+    "footer": "rival papers, 1840"
+   },
+   "timing": {
+    "hash": "2a42fb30fc",
+    "audio": "vo/ok2/rivals.mp3",
+    "voEnd": 7.48,
+    "words": [
+     {
+      "w": "His",
+      "start": 0,
+      "end": 0.2
+     },
+     {
+      "w": "rivals",
+      "start": 0.2,
+      "end": 0.58
+     },
+     {
+      "w": "grabbed",
+      "start": 0.58,
+      "end": 1
+     },
+     {
+      "w": "it",
+      "start": 1,
+      "end": 1.22
+     },
+     {
+      "w": "too,",
+      "start": 1.34,
+      "end": 1.5
+     },
+     {
+      "w": "as",
+      "start": 1.88,
+      "end": 2.04
+     },
+     {
+      "w": "a",
+      "start": 2.04,
+      "end": 2.2
+     },
+     {
+      "w": "jab",
+      "start": 2.2,
+      "end": 2.42
+     },
+     {
+      "w": "at",
+      "start": 2.42,
+      "end": 2.58
+     },
+     {
+      "w": "his",
+      "start": 2.58,
+      "end": 2.7
+     },
+     {
+      "w": "mentor,",
+      "start": 2.7,
+      "end": 3.12
+     },
+     {
+      "w": "Andrew",
+      "start": 3.46,
+      "end": 3.66
+     },
+     {
+      "w": "Jackson.",
+      "start": 3.66,
+      "end": 4.1
+     },
+     {
+      "w": "They",
+      "start": 4.62,
+      "end": 4.72
+     },
+     {
+      "w": "said",
+      "start": 4.72,
+      "end": 4.92
+     },
+     {
+      "w": "Jackson",
+      "start": 4.92,
+      "end": 5.34
+     },
+     {
+      "w": "spelled",
+      "start": 5.34,
+      "end": 5.68
+     },
+     {
+      "w": "all",
+      "start": 5.68,
+      "end": 5.96
+     },
+     {
+      "w": "correct",
+      "start": 5.96,
+      "end": 6.3
+     },
+     {
+      "w": "with",
+      "start": 6.3,
+      "end": 6.54
+     },
+     {
+      "w": "an",
+      "start": 6.54,
+      "end": 6.68
+     },
+     {
+      "w": "O",
+      "start": 6.68,
+      "end": 6.92
+     },
+     {
+      "w": "and",
+      "start": 6.92,
+      "end": 7.2
+     },
+     {
+      "w": "a",
+      "start": 7.2,
+      "end": 7.3
+     },
+     {
+      "w": "K.",
+      "start": 7.3,
+      "end": 7.48
+     }
+    ]
+   }
+  },
+  {
+   "id": "lost",
    "type": "cutout",
-   "vo": "He lost that election. The word hung around anyway, and here we are.",
+   "vo": "He lost that election anyway. The word stuck around, though.",
    "props": {
     "lines": [
      "He lost.",
-     "The word stayed."
+     "The word stuck."
     ],
     "accent": [
-     "stayed."
+     "stuck."
     ],
     "size": 135,
     "figures": [
      {
       "src": "cutouts/gentleman.png",
-      "x": 230,
-      "y": 820,
-      "w": 660,
+      "x": 400,
+      "y": 840,
+      "w": 600,
       "rot": -2,
       "at": 10,
       "depth": 1
@@ -782,8 +933,8 @@
      {
       "src": "cutouts/button.png",
       "x": 40,
-      "y": 760,
-      "w": 300,
+      "y": 780,
+      "w": 280,
       "rot": -14,
       "at": 34,
       "depth": 1.4,
@@ -791,9 +942,9 @@
      },
      {
       "src": "cutouts/button.png",
-      "x": 790,
-      "y": 940,
-      "w": 240,
+      "x": 860,
+      "y": 1210,
+      "w": 200,
       "rot": 13,
       "at": 44,
       "depth": 1.7,
@@ -802,9 +953,9 @@
      },
      {
       "src": "cutouts/button.png",
-      "x": 760,
-      "y": 690,
-      "w": 170,
+      "x": 880,
+      "y": 700,
+      "w": 160,
       "rot": 6,
       "at": 54,
       "depth": 0.8,
@@ -814,14 +965,20 @@
     "stamp": {
      "text": "LOST 1840",
      "cue": "election",
-     "x": 150,
-     "y": 1060
-    }
+     "x": 30,
+     "y": 1150,
+     "size": 100,
+     "rot": -10
+    },
+    "cues": [
+     "lost",
+     "word"
+    ]
    },
    "timing": {
-    "hash": "a042457cd5",
-    "audio": "vo/ok2/outro.mp3",
-    "voEnd": 3.88,
+    "hash": "70bcccf71d",
+    "audio": "vo/ok2/lost.mp3",
+    "voEnd": 3.26,
     "words": [
      {
       "w": "He",
@@ -831,62 +988,342 @@
      {
       "w": "lost",
       "start": 0.18,
-      "end": 0.4
+      "end": 0.42
      },
      {
       "w": "that",
-      "start": 0.4,
-      "end": 0.68
+      "start": 0.42,
+      "end": 0.7
      },
      {
-      "w": "election.",
-      "start": 0.68,
-      "end": 1.1
+      "w": "election",
+      "start": 0.7,
+      "end": 1.08
+     },
+     {
+      "w": "anyway.",
+      "start": 1.08,
+      "end": 1.42
      },
      {
       "w": "The",
-      "start": 1.66,
-      "end": 1.76
+      "start": 2.08,
+      "end": 2.18
      },
      {
       "w": "word",
-      "start": 1.76,
-      "end": 1.94
+      "start": 2.18,
+      "end": 2.36
      },
      {
-      "w": "hung",
-      "start": 1.94,
-      "end": 2.2
+      "w": "stuck",
+      "start": 2.36,
+      "end": 2.66
      },
      {
-      "w": "around",
-      "start": 2.2,
-      "end": 2.44
+      "w": "around,",
+      "start": 2.66,
+      "end": 3.02
      },
      {
-      "w": "anyway,",
-      "start": 2.44,
-      "end": 2.78
+      "w": "though.",
+      "start": 3.02,
+      "end": 3.26
+     }
+    ]
+   }
+  },
+  {
+   "id": "guesses",
+   "type": "list",
+   "vo": "For a hundred years after that, nobody knew where it came from. People guessed a Choctaw word, or a biscuit brand. Then in 1963, the linguist Allen Walker Read found that Boston paper.",
+   "props": {
+    "items": [
+     {
+      "big": "OKEH",
+      "small": "\"a Choctaw word\"",
+      "fate": "nope",
+      "cue": "choctaw",
+      "fateCue": "then"
      },
      {
-      "w": "and",
-      "start": 3.26,
-      "end": 3.34
+      "big": "O.K.",
+      "small": "\"biscuit brand\"",
+      "fate": "nope",
+      "cue": "biscuit",
+      "fateCue": "then"
      },
      {
-      "w": "here",
-      "start": 3.34,
-      "end": 3.52
+      "big": "1839",
+      "small": "\"Boston paper\"",
+      "fate": "found it",
+      "winner": true,
+      "cue": "linguist",
+      "fateCue": "found"
+     }
+    ],
+    "bigSize": 130
+   },
+   "timing": {
+    "hash": "80ff9f893f",
+    "audio": "vo/ok2/guesses.mp3",
+    "voEnd": 11.4,
+    "words": [
+     {
+      "w": "For",
+      "start": 0,
+      "end": 0.2
      },
      {
-      "w": "we",
-      "start": 3.52,
-      "end": 3.68
+      "w": "a",
+      "start": 0.2,
+      "end": 0.32
      },
      {
-      "w": "are.",
-      "start": 3.68,
+      "w": "hundred",
+      "start": 0.32,
+      "end": 0.6
+     },
+     {
+      "w": "years",
+      "start": 0.6,
+      "end": 0.84
+     },
+     {
+      "w": "after",
+      "start": 0.84,
+      "end": 1.16
+     },
+     {
+      "w": "that,",
+      "start": 1.16,
+      "end": 1.5
+     },
+     {
+      "w": "nobody",
+      "start": 1.88,
+      "end": 2.06
+     },
+     {
+      "w": "knew",
+      "start": 2.06,
+      "end": 2.4
+     },
+     {
+      "w": "where",
+      "start": 2.4,
+      "end": 2.58
+     },
+     {
+      "w": "it",
+      "start": 2.58,
+      "end": 2.72
+     },
+     {
+      "w": "came",
+      "start": 2.72,
+      "end": 2.92
+     },
+     {
+      "w": "from.",
+      "start": 2.92,
+      "end": 3.24
+     },
+     {
+      "w": "People",
+      "start": 3.66,
       "end": 3.88
+     },
+     {
+      "w": "guessed",
+      "start": 3.88,
+      "end": 4.1
+     },
+     {
+      "w": "a",
+      "start": 4.1,
+      "end": 4.28
+     },
+     {
+      "w": "Choctaw",
+      "start": 4.28,
+      "end": 4.68
+     },
+     {
+      "w": "word,",
+      "start": 4.68,
+      "end": 4.94
+     },
+     {
+      "w": "or",
+      "start": 4.94,
+      "end": 5.4
+     },
+     {
+      "w": "a",
+      "start": 5.4,
+      "end": 5.52
+     },
+     {
+      "w": "biscuit",
+      "start": 5.52,
+      "end": 5.84
+     },
+     {
+      "w": "brand.",
+      "start": 5.84,
+      "end": 6.16
+     },
+     {
+      "w": "Then",
+      "start": 6.7,
+      "end": 6.88
+     },
+     {
+      "w": "in",
+      "start": 6.88,
+      "end": 7.04
+     },
+     {
+      "w": "1963,",
+      "start": 7.04,
+      "end": 8.56
+     },
+     {
+      "w": "the",
+      "start": 8.56,
+      "end": 8.66
+     },
+     {
+      "w": "linguist",
+      "start": 8.66,
+      "end": 9.08
+     },
+     {
+      "w": "Allen",
+      "start": 9.08,
+      "end": 9.38
+     },
+     {
+      "w": "Walker",
+      "start": 9.38,
+      "end": 9.74
+     },
+     {
+      "w": "Read",
+      "start": 9.74,
+      "end": 10.08
+     },
+     {
+      "w": "found",
+      "start": 10.08,
+      "end": 10.5
+     },
+     {
+      "w": "that",
+      "start": 10.5,
+      "end": 10.74
+     },
+     {
+      "w": "Boston",
+      "start": 10.74,
+      "end": 11.06
+     },
+     {
+      "w": "paper.",
+      "start": 11.06,
+      "end": 11.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "type": "text",
+   "vo": "So every time you text okay, you're repeating a newspaper joke from 1839.",
+   "props": {
+    "lines": [
+     "A joke",
+     "from 1839."
+    ],
+    "cues": [
+     "repeating",
+     "newspaper"
+    ],
+    "accent": [
+     "1839."
+    ],
+    "footer": "O.K. · since 1839"
+   },
+   "timing": {
+    "hash": "9ada4b190b",
+    "audio": "vo/ok2/outro.mp3",
+    "voEnd": 5.035,
+    "words": [
+     {
+      "w": "So",
+      "start": 0,
+      "end": 0.18
+     },
+     {
+      "w": "every",
+      "start": 0.18,
+      "end": 0.5
+     },
+     {
+      "w": "time",
+      "start": 0.5,
+      "end": 0.76
+     },
+     {
+      "w": "you",
+      "start": 0.76,
+      "end": 0.94
+     },
+     {
+      "w": "text",
+      "start": 0.94,
+      "end": 1.2
+     },
+     {
+      "w": "okay,",
+      "start": 1.2,
+      "end": 2.14
+     },
+     {
+      "w": "you're",
+      "start": 2.14,
+      "end": 2.3
+     },
+     {
+      "w": "repeating",
+      "start": 2.3,
+      "end": 2.66
+     },
+     {
+      "w": "a",
+      "start": 2.66,
+      "end": 2.92
+     },
+     {
+      "w": "newspaper",
+      "start": 2.92,
+      "end": 3.32
+     },
+     {
+      "w": "joke",
+      "start": 3.32,
+      "end": 3.7
+     },
+     {
+      "w": "from",
+      "start": 3.7,
+      "end": 4
+     },
+     {
+      "w": "1839.",
+      "start": 4,
+      "end": 5.035
      }
     ]
    }
@@ -895,8 +1332,10 @@
  "pronounce": {
   "1839": "eighteen thirty nine",
   "1840": "eighteen forty",
+  "1963": "nineteen sixty three",
   "O.K.": "okay",
   "O.W.": "oh double-you",
-  "K.Y.": "kay why"
+  "K.Y.": "kay why",
+  "Read": "Reed"
  }
 }
