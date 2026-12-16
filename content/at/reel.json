@@ -1,0 +1,1369 @@
+{
+ "slug": "at",
+ "title": "Why is @ in every email address?",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "topic": "origin of a symbol",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "vo": "Every email address has this little @ in it. Yours too. So why that symbol?",
+   "props": {
+    "kicker": "WHY IS THERE AN",
+    "lines": [
+     "@ IN EVERY",
+     "EMAIL?"
+    ],
+    "sub": "yours too",
+    "accentCue": "symbol",
+    "cutouts": [
+     {
+      "src": "cutouts/at_envelope.png",
+      "x": 640,
+      "y": 70,
+      "w": 340,
+      "rot": 10,
+      "depth": 0.7,
+      "blur": 2,
+      "at": 14
+     }
+    ]
+   },
+   "timing": {
+    "hash": "12deef1bb1",
+    "audio": "vo/at/hook.mp3",
+    "voEnd": 4.8,
+    "words": [
+     {
+      "w": "Every",
+      "start": 0,
+      "end": 0.26
+     },
+     {
+      "w": "email",
+      "start": 0.26,
+      "end": 0.62
+     },
+     {
+      "w": "address",
+      "start": 0.62,
+      "end": 1.02
+     },
+     {
+      "w": "has",
+      "start": 1.02,
+      "end": 1.4
+     },
+     {
+      "w": "this",
+      "start": 1.4,
+      "end": 1.6
+     },
+     {
+      "w": "little",
+      "start": 1.6,
+      "end": 1.84
+     },
+     {
+      "w": "@",
+      "start": 1.84,
+      "end": 2
+     },
+     {
+      "w": "in",
+      "start": 2,
+      "end": 2.14
+     },
+     {
+      "w": "it.",
+      "start": 2.14,
+      "end": 2.44
+     },
+     {
+      "w": "Yours",
+      "start": 2.82,
+      "end": 3.14
+     },
+     {
+      "w": "too.",
+      "start": 3.14,
+      "end": 3.34
+     },
+     {
+      "w": "So",
+      "start": 3.94,
+      "end": 4.12
+     },
+     {
+      "w": "why",
+      "start": 4.12,
+      "end": 4.32
+     },
+     {
+      "w": "that",
+      "start": 4.32,
+      "end": 4.54
+     },
+     {
+      "w": "symbol?",
+      "start": 4.54,
+      "end": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "shop",
+   "type": "clipping",
+   "vo": "Long before email, it was a shop thing. 20 loaves @ 10 cents meant 10 cents each.",
+   "props": {
+    "source": "RECREATION",
+    "date": "SHOP LEDGER",
+    "headline": "ACCOUNTS",
+    "body": "\"20 loaves @ 10 cents. 4 lamps @ 75 cents. 2 hats @ 1 dollar.\"",
+    "highlight": "@ 10 cents",
+    "stamp": "EACH",
+    "note": "illustration, not a real ledger",
+    "highlightCue": "loaves",
+    "stampCue": "each"
+   },
+   "timing": {
+    "hash": "94591ab14c",
+    "audio": "vo/at/shop.mp3",
+    "voEnd": 4.88,
+    "words": [
+     {
+      "w": "Long",
+      "start": 0,
+      "end": 0.26
+     },
+     {
+      "w": "before",
+      "start": 0.26,
+      "end": 0.54
+     },
+     {
+      "w": "email,",
+      "start": 0.54,
+      "end": 0.88
+     },
+     {
+      "w": "it",
+      "start": 1.28,
+      "end": 1.32
+     },
+     {
+      "w": "was",
+      "start": 1.32,
+      "end": 1.4
+     },
+     {
+      "w": "a",
+      "start": 1.4,
+      "end": 1.56
+     },
+     {
+      "w": "shop",
+      "start": 1.56,
+      "end": 1.76
+     },
+     {
+      "w": "thing.",
+      "start": 1.76,
+      "end": 2.1
+     },
+     {
+      "w": "20",
+      "start": 2.1,
+      "end": 2.8
+     },
+     {
+      "w": "loaves",
+      "start": 2.8,
+      "end": 3.14
+     },
+     {
+      "w": "@",
+      "start": 3.14,
+      "end": 3.24
+     },
+     {
+      "w": "10",
+      "start": 3.24,
+      "end": 3.46
+     },
+     {
+      "w": "cents",
+      "start": 3.46,
+      "end": 3.84
+     },
+     {
+      "w": "meant",
+      "start": 3.84,
+      "end": 4.16
+     },
+     {
+      "w": "10",
+      "start": 4.16,
+      "end": 4.4
+     },
+     {
+      "w": "cents",
+      "start": 4.4,
+      "end": 4.66
+     },
+     {
+      "w": "each.",
+      "start": 4.66,
+      "end": 4.88
+     }
+    ]
+   }
+  },
+  {
+   "id": "theories",
+   "type": "list",
+   "vo": "Where the shape came from, people still argue. Some say monks squeezed down the Latin word ad. Others point to a 1536 letter that used it for jars of wine.",
+   "props": {
+    "items": [
+     {
+      "big": "AD",
+      "small": "\"a monks' shortcut\"",
+      "cue": "monks"
+     },
+     {
+      "big": "1536",
+      "small": "\"jars of wine\"",
+      "cue": "letter"
+     }
+    ],
+    "bigSize": 130
+   },
+   "timing": {
+    "hash": "a355f57dd9",
+    "audio": "vo/at/theories.mp3",
+    "voEnd": 9.64,
+    "words": [
+     {
+      "w": "Where",
+      "start": 0,
+      "end": 0.14
+     },
+     {
+      "w": "the",
+      "start": 0.14,
+      "end": 0.28
+     },
+     {
+      "w": "shape",
+      "start": 0.28,
+      "end": 0.48
+     },
+     {
+      "w": "came",
+      "start": 0.48,
+      "end": 0.74
+     },
+     {
+      "w": "from,",
+      "start": 0.74,
+      "end": 1.1
+     },
+     {
+      "w": "people",
+      "start": 1.4,
+      "end": 1.54
+     },
+     {
+      "w": "still",
+      "start": 1.54,
+      "end": 1.9
+     },
+     {
+      "w": "argue.",
+      "start": 1.9,
+      "end": 2.28
+     },
+     {
+      "w": "Some",
+      "start": 2.88,
+      "end": 3
+     },
+     {
+      "w": "say",
+      "start": 3,
+      "end": 3.26
+     },
+     {
+      "w": "monks",
+      "start": 3.26,
+      "end": 3.52
+     },
+     {
+      "w": "squeezed",
+      "start": 3.52,
+      "end": 3.94
+     },
+     {
+      "w": "down",
+      "start": 3.94,
+      "end": 4.22
+     },
+     {
+      "w": "the",
+      "start": 4.22,
+      "end": 4.36
+     },
+     {
+      "w": "Latin",
+      "start": 4.36,
+      "end": 4.6
+     },
+     {
+      "w": "word",
+      "start": 4.6,
+      "end": 4.86
+     },
+     {
+      "w": "ad.",
+      "start": 4.86,
+      "end": 5.18
+     },
+     {
+      "w": "Others",
+      "start": 5.9,
+      "end": 5.9
+     },
+     {
+      "w": "point",
+      "start": 5.9,
+      "end": 6.2
+     },
+     {
+      "w": "to",
+      "start": 6.2,
+      "end": 6.4
+     },
+     {
+      "w": "a",
+      "start": 6.4,
+      "end": 6.5
+     },
+     {
+      "w": "1536",
+      "start": 6.5,
+      "end": 7.26
+     },
+     {
+      "w": "letter",
+      "start": 7.26,
+      "end": 7.68
+     },
+     {
+      "w": "that",
+      "start": 7.68,
+      "end": 8.2
+     },
+     {
+      "w": "used",
+      "start": 8.2,
+      "end": 8.5
+     },
+     {
+      "w": "it",
+      "start": 8.5,
+      "end": 8.68
+     },
+     {
+      "w": "for",
+      "start": 8.68,
+      "end": 8.84
+     },
+     {
+      "w": "jars",
+      "start": 8.84,
+      "end": 9.14
+     },
+     {
+      "w": "of",
+      "start": 9.14,
+      "end": 9.38
+     },
+     {
+      "w": "wine.",
+      "start": 9.38,
+      "end": 9.64
+     }
+    ]
+   }
+  },
+  {
+   "id": "typewriter",
+   "type": "cutout",
+   "vo": "Business used it a lot. So by the late 1800s, some typewriters gave it its own key.",
+   "props": {
+    "lines": [
+     "Its own",
+     "key."
+    ],
+    "cues": [
+     "late",
+     "own"
+    ],
+    "accent": [
+     "key."
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/at_keycap.png",
+      "x": 330,
+      "y": 800,
+      "w": 420,
+      "rot": -6,
+      "at": 10,
+      "depth": 1
+     }
+    ],
+    "stamp": {
+     "text": "LATE 1800s",
+     "cue": "typewriters",
+     "x": 430,
+     "y": 1060,
+     "size": 90,
+     "rot": -8
+    },
+    "backdrop": "desk"
+   },
+   "timing": {
+    "hash": "d3b6065ad5",
+    "audio": "vo/at/typewriter.mp3",
+    "voEnd": 5.32,
+    "words": [
+     {
+      "w": "Business",
+      "start": 0,
+      "end": 0.36
+     },
+     {
+      "w": "used",
+      "start": 0.36,
+      "end": 0.78
+     },
+     {
+      "w": "it",
+      "start": 0.78,
+      "end": 0.92
+     },
+     {
+      "w": "a",
+      "start": 0.92,
+      "end": 1
+     },
+     {
+      "w": "lot.",
+      "start": 1,
+      "end": 1.26
+     },
+     {
+      "w": "So",
+      "start": 1.7,
+      "end": 1.86
+     },
+     {
+      "w": "by",
+      "start": 1.86,
+      "end": 2
+     },
+     {
+      "w": "the",
+      "start": 2,
+      "end": 2.14
+     },
+     {
+      "w": "late",
+      "start": 2.14,
+      "end": 2.34
+     },
+     {
+      "w": "1800s,",
+      "start": 2.34,
+      "end": 3.52
+     },
+     {
+      "w": "some",
+      "start": 3.52,
+      "end": 3.76
+     },
+     {
+      "w": "typewriters",
+      "start": 3.76,
+      "end": 4.38
+     },
+     {
+      "w": "gave",
+      "start": 4.38,
+      "end": 4.58
+     },
+     {
+      "w": "it",
+      "start": 4.58,
+      "end": 4.74
+     },
+     {
+      "w": "its",
+      "start": 4.74,
+      "end": 4.9
+     },
+     {
+      "w": "own",
+      "start": 4.9,
+      "end": 5.06
+     },
+     {
+      "w": "key.",
+      "start": 5.06,
+      "end": 5.32
+     }
+    ]
+   }
+  },
+  {
+   "id": "bbn",
+   "type": "map",
+   "vo": "Then, 1971. Ray Tomlinson, an engineer at BBN in Cambridge, Massachusetts, was working on ARPANET, an early network.",
+   "props": {
+    "focus": {
+     "label": "CAMBRIDGE",
+     "year": "1971",
+     "lat": 42.37,
+     "lon": -71.11
+    },
+    "zoom": 5.5,
+    "tag": "BBN · ARPANET",
+    "pinCue": "cambridge"
+   },
+   "timing": {
+    "hash": "f7f9f373a1",
+    "audio": "vo/at/bbn.mp3",
+    "voEnd": 9.26,
+    "words": [
+     {
+      "w": "Then,",
+      "start": 0,
+      "end": 0.32
+     },
+     {
+      "w": "1971.",
+      "start": 0.32,
+      "end": 2.02
+     },
+     {
+      "w": "Ray",
+      "start": 2.02,
+      "end": 2.16
+     },
+     {
+      "w": "Tomlinson,",
+      "start": 2.16,
+      "end": 2.7
+     },
+     {
+      "w": "an",
+      "start": 3.3,
+      "end": 3.36
+     },
+     {
+      "w": "engineer",
+      "start": 3.36,
+      "end": 3.84
+     },
+     {
+      "w": "at",
+      "start": 3.84,
+      "end": 4.16
+     },
+     {
+      "w": "BBN",
+      "start": 4.16,
+      "end": 4.98
+     },
+     {
+      "w": "in",
+      "start": 4.98,
+      "end": 5.16
+     },
+     {
+      "w": "Cambridge,",
+      "start": 5.16,
+      "end": 5.62
+     },
+     {
+      "w": "Massachusetts,",
+      "start": 5.72,
+      "end": 6.38
+     },
+     {
+      "w": "was",
+      "start": 6.96,
+      "end": 7.08
+     },
+     {
+      "w": "working",
+      "start": 7.08,
+      "end": 7.42
+     },
+     {
+      "w": "on",
+      "start": 7.42,
+      "end": 7.66
+     },
+     {
+      "w": "ARPANET,",
+      "start": 7.66,
+      "end": 8.48
+     },
+     {
+      "w": "an",
+      "start": 8.48,
+      "end": 8.58
+     },
+     {
+      "w": "early",
+      "start": 8.58,
+      "end": 8.9
+     },
+     {
+      "w": "network.",
+      "start": 8.9,
+      "end": 9.26
+     }
+    ]
+   }
+  },
+  {
+   "id": "pick",
+   "type": "cutout",
+   "vo": "He wanted mail to reach a person on another computer. So he looked at his keyboard for a sign that never shows up in a name. The @ was right there, and it already meant at.",
+   "props": {
+    "lines": [
+     "Never in",
+     "a name."
+    ],
+    "cues": [
+     "never",
+     "name"
+    ],
+    "accent": [
+     "name."
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/at_terminal.png",
+      "x": 120,
+      "y": 780,
+      "w": 480,
+      "rot": -3,
+      "at": 8,
+      "depth": 0.9
+     },
+     {
+      "src": "cutouts/at_keycap.png",
+      "x": 600,
+      "y": 900,
+      "w": 340,
+      "rot": 8,
+      "at": 30,
+      "depth": 1.4
+     }
+    ],
+    "stamp": {
+     "text": "@ = AT",
+     "cue": "meant",
+     "x": 150,
+     "y": 1190,
+     "size": 90,
+     "rot": -8
+    }
+   },
+   "timing": {
+    "hash": "84ff3c9925",
+    "audio": "vo/at/pick.mp3",
+    "voEnd": 9.501,
+    "words": [
+     {
+      "w": "He",
+      "start": 0,
+      "end": 0.14
+     },
+     {
+      "w": "wanted",
+      "start": 0.14,
+      "end": 0.44
+     },
+     {
+      "w": "mail",
+      "start": 0.44,
+      "end": 0.74
+     },
+     {
+      "w": "to",
+      "start": 0.74,
+      "end": 1.08
+     },
+     {
+      "w": "reach",
+      "start": 1.08,
+      "end": 1.22
+     },
+     {
+      "w": "a",
+      "start": 1.22,
+      "end": 1.4
+     },
+     {
+      "w": "person",
+      "start": 1.4,
+      "end": 1.7
+     },
+     {
+      "w": "on",
+      "start": 1.7,
+      "end": 2
+     },
+     {
+      "w": "another",
+      "start": 2,
+      "end": 2.3
+     },
+     {
+      "w": "computer.",
+      "start": 2.3,
+      "end": 2.72
+     },
+     {
+      "w": "So",
+      "start": 3.12,
+      "end": 3.36
+     },
+     {
+      "w": "he",
+      "start": 3.36,
+      "end": 3.48
+     },
+     {
+      "w": "looked",
+      "start": 3.48,
+      "end": 3.62
+     },
+     {
+      "w": "at",
+      "start": 3.62,
+      "end": 3.78
+     },
+     {
+      "w": "his",
+      "start": 3.78,
+      "end": 3.92
+     },
+     {
+      "w": "keyboard",
+      "start": 3.92,
+      "end": 4.34
+     },
+     {
+      "w": "for",
+      "start": 4.34,
+      "end": 4.88
+     },
+     {
+      "w": "a",
+      "start": 4.88,
+      "end": 5.06
+     },
+     {
+      "w": "sign",
+      "start": 5.06,
+      "end": 5.26
+     },
+     {
+      "w": "that",
+      "start": 5.26,
+      "end": 5.48
+     },
+     {
+      "w": "never",
+      "start": 5.48,
+      "end": 5.7
+     },
+     {
+      "w": "shows",
+      "start": 5.7,
+      "end": 5.98
+     },
+     {
+      "w": "up",
+      "start": 5.98,
+      "end": 6.2
+     },
+     {
+      "w": "in",
+      "start": 6.2,
+      "end": 6.28
+     },
+     {
+      "w": "a",
+      "start": 6.28,
+      "end": 6.4
+     },
+     {
+      "w": "name.",
+      "start": 6.4,
+      "end": 6.66
+     },
+     {
+      "w": "The",
+      "start": 7.12,
+      "end": 7.24
+     },
+     {
+      "w": "@",
+      "start": 7.24,
+      "end": 7.38
+     },
+     {
+      "w": "was",
+      "start": 7.38,
+      "end": 7.52
+     },
+     {
+      "w": "right",
+      "start": 7.52,
+      "end": 7.76
+     },
+     {
+      "w": "there,",
+      "start": 7.76,
+      "end": 8.1
+     },
+     {
+      "w": "and",
+      "start": 8.36,
+      "end": 8.5
+     },
+     {
+      "w": "it",
+      "start": 8.5,
+      "end": 8.58
+     },
+     {
+      "w": "already",
+      "start": 8.58,
+      "end": 8.82
+     },
+     {
+      "w": "meant",
+      "start": 8.82,
+      "end": 9.1
+     },
+     {
+      "w": "at.",
+      "start": 9.1,
+      "end": 9.501
+     }
+    ]
+   }
+  },
+  {
+   "id": "first",
+   "type": "cutout",
+   "vo": "The first test went between two computers sitting side by side. What did it say? He forgot. In his words, entirely forgettable.",
+   "props": {
+    "lines": [
+     "Entirely",
+     "forgettable."
+    ],
+    "cues": [
+     "entirely",
+     "forgettable"
+    ],
+    "accent": [
+     "forgettable."
+    ],
+    "size": 120,
+    "figures": [
+     {
+      "src": "cutouts/at_terminal.png",
+      "x": 60,
+      "y": 820,
+      "w": 420,
+      "rot": -4,
+      "at": 8,
+      "depth": 1
+     },
+     {
+      "src": "cutouts/at_terminal.png",
+      "x": 580,
+      "y": 820,
+      "w": 420,
+      "rot": 4,
+      "at": 16,
+      "depth": 1,
+      "flip": true
+     }
+    ],
+    "stamp": {
+     "text": "SIDE BY SIDE",
+     "cue": "sitting",
+     "x": 300,
+     "y": 1190,
+     "size": 80,
+     "rot": -6
+    }
+   },
+   "timing": {
+    "hash": "29f082d26b",
+    "audio": "vo/at/first.mp3",
+    "voEnd": 8.38,
+    "words": [
+     {
+      "w": "The",
+      "start": 0,
+      "end": 0.1
+     },
+     {
+      "w": "first",
+      "start": 0.1,
+      "end": 0.36
+     },
+     {
+      "w": "test",
+      "start": 0.36,
+      "end": 0.76
+     },
+     {
+      "w": "went",
+      "start": 0.76,
+      "end": 1.1
+     },
+     {
+      "w": "between",
+      "start": 1.1,
+      "end": 1.36
+     },
+     {
+      "w": "two",
+      "start": 1.36,
+      "end": 1.64
+     },
+     {
+      "w": "computers",
+      "start": 1.64,
+      "end": 2.14
+     },
+     {
+      "w": "sitting",
+      "start": 2.14,
+      "end": 2.56
+     },
+     {
+      "w": "side",
+      "start": 2.56,
+      "end": 2.96
+     },
+     {
+      "w": "by",
+      "start": 2.96,
+      "end": 3.16
+     },
+     {
+      "w": "side.",
+      "start": 3.16,
+      "end": 3.58
+     },
+     {
+      "w": "What",
+      "start": 4.02,
+      "end": 4.18
+     },
+     {
+      "w": "did",
+      "start": 4.18,
+      "end": 4.3
+     },
+     {
+      "w": "it",
+      "start": 4.3,
+      "end": 4.42
+     },
+     {
+      "w": "say?",
+      "start": 4.42,
+      "end": 4.66
+     },
+     {
+      "w": "He",
+      "start": 5.34,
+      "end": 5.48
+     },
+     {
+      "w": "forgot.",
+      "start": 5.48,
+      "end": 5.88
+     },
+     {
+      "w": "In",
+      "start": 6.5,
+      "end": 6.62
+     },
+     {
+      "w": "his",
+      "start": 6.62,
+      "end": 6.76
+     },
+     {
+      "w": "words,",
+      "start": 6.76,
+      "end": 7.1
+     },
+     {
+      "w": "entirely",
+      "start": 7.38,
+      "end": 7.78
+     },
+     {
+      "w": "forgettable.",
+      "start": 7.78,
+      "end": 8.38
+     }
+    ]
+   }
+  },
+  {
+   "id": "names",
+   "type": "world",
+   "vo": "Now pretty much everyone types it. Italians say snail. Russians say little dog. And over in Taiwan, it's a little mouse.",
+   "props": {
+    "pins": [
+     {
+      "label": "SNAIL",
+      "lat": 41.9,
+      "lon": 12.5,
+      "cue": "italians",
+      "side": "l"
+     },
+     {
+      "label": "LITTLE DOG",
+      "lat": 55.75,
+      "lon": 37.62,
+      "cue": "russians",
+      "side": "r"
+     },
+     {
+      "label": "LITTLE MOUSE",
+      "lat": 25.03,
+      "lon": 121.56,
+      "cue": "taiwan",
+      "side": "b"
+     }
+    ],
+    "scatter": [
+     [
+      35.68,
+      139.69
+     ],
+     [
+      -33.87,
+      151.2
+     ],
+     [
+      19.43,
+      -99.13
+     ],
+     [
+      28.61,
+      77.2
+     ],
+     [
+      30.04,
+      31.24
+     ],
+     [
+      -26.2,
+      28.04
+     ],
+     [
+      -12.05,
+      -77.04
+     ],
+     [
+      -6.2,
+      106.8
+     ],
+     [
+      40.71,
+      -74
+     ],
+     [
+      -23.55,
+      -46.63
+     ],
+     [
+      6.52,
+      3.38
+     ]
+    ],
+    "scatterCue": "everyone"
+   },
+   "timing": {
+    "hash": "39cc567604",
+    "audio": "vo/at/names.mp3",
+    "voEnd": 7.42,
+    "words": [
+     {
+      "w": "Now",
+      "start": 0,
+      "end": 0.26
+     },
+     {
+      "w": "pretty",
+      "start": 0.26,
+      "end": 0.52
+     },
+     {
+      "w": "much",
+      "start": 0.52,
+      "end": 0.72
+     },
+     {
+      "w": "everyone",
+      "start": 0.72,
+      "end": 1.14
+     },
+     {
+      "w": "types",
+      "start": 1.14,
+      "end": 1.44
+     },
+     {
+      "w": "it.",
+      "start": 1.44,
+      "end": 1.86
+     },
+     {
+      "w": "Italians",
+      "start": 2.54,
+      "end": 2.6
+     },
+     {
+      "w": "say",
+      "start": 2.6,
+      "end": 2.9
+     },
+     {
+      "w": "snail.",
+      "start": 2.9,
+      "end": 3.24
+     },
+     {
+      "w": "Russians",
+      "start": 3.94,
+      "end": 4.12
+     },
+     {
+      "w": "say",
+      "start": 4.12,
+      "end": 4.46
+     },
+     {
+      "w": "little",
+      "start": 4.46,
+      "end": 4.62
+     },
+     {
+      "w": "dog.",
+      "start": 4.62,
+      "end": 4.98
+     },
+     {
+      "w": "And",
+      "start": 5.52,
+      "end": 5.68
+     },
+     {
+      "w": "over",
+      "start": 5.68,
+      "end": 5.86
+     },
+     {
+      "w": "in",
+      "start": 5.86,
+      "end": 6.02
+     },
+     {
+      "w": "Taiwan,",
+      "start": 6.02,
+      "end": 6.44
+     },
+     {
+      "w": "it's",
+      "start": 6.84,
+      "end": 6.98
+     },
+     {
+      "w": "a",
+      "start": 6.98,
+      "end": 7.04
+     },
+     {
+      "w": "little",
+      "start": 7.04,
+      "end": 7.16
+     },
+     {
+      "w": "mouse.",
+      "start": 7.16,
+      "end": 7.42
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "type": "text",
+   "vo": "So the @ in your address is an old shop symbol. Tomlinson just grabbed the key almost nobody was using.",
+   "props": {
+    "lines": [
+     "An old shop",
+     "symbol."
+    ],
+    "cues": [
+     "old",
+     "symbol"
+    ],
+    "accent": [
+     "symbol."
+    ],
+    "footer": "@ · email since 1971"
+   },
+   "timing": {
+    "hash": "a86ef222e8",
+    "audio": "vo/at/outro.mp3",
+    "voEnd": 5.96,
+    "words": [
+     {
+      "w": "So",
+      "start": 0,
+      "end": 0.14
+     },
+     {
+      "w": "the",
+      "start": 0.14,
+      "end": 0.28
+     },
+     {
+      "w": "@",
+      "start": 0.28,
+      "end": 0.46
+     },
+     {
+      "w": "in",
+      "start": 0.46,
+      "end": 0.58
+     },
+     {
+      "w": "your",
+      "start": 0.58,
+      "end": 0.68
+     },
+     {
+      "w": "address",
+      "start": 0.68,
+      "end": 1
+     },
+     {
+      "w": "is",
+      "start": 1,
+      "end": 1.38
+     },
+     {
+      "w": "an",
+      "start": 1.38,
+      "end": 1.48
+     },
+     {
+      "w": "old",
+      "start": 1.48,
+      "end": 1.74
+     },
+     {
+      "w": "shop",
+      "start": 1.74,
+      "end": 2
+     },
+     {
+      "w": "symbol.",
+      "start": 2,
+      "end": 2.44
+     },
+     {
+      "w": "Tomlinson",
+      "start": 2.98,
+      "end": 3.28
+     },
+     {
+      "w": "just",
+      "start": 3.28,
+      "end": 3.6
+     },
+     {
+      "w": "grabbed",
+      "start": 3.6,
+      "end": 3.94
+     },
+     {
+      "w": "the",
+      "start": 3.94,
+      "end": 4.14
+     },
+     {
+      "w": "key",
+      "start": 4.14,
+      "end": 4.4
+     },
+     {
+      "w": "almost",
+      "start": 4.4,
+      "end": 4.94
+     },
+     {
+      "w": "nobody",
+      "start": 4.94,
+      "end": 5.42
+     },
+     {
+      "w": "was",
+      "start": 5.42,
+      "end": 5.7
+     },
+     {
+      "w": "using.",
+      "start": 5.7,
+      "end": 5.96
+     }
+    ]
+   }
+  }
+ ],
+ "pronounce": {
+  "1536": "fifteen thirty six",
+  "1971": "nineteen seventy one",
+  "BBN": "bee bee en",
+  "ARPANET": "arpa net"
+ }
+}

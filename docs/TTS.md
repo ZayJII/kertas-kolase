@@ -40,6 +40,7 @@ General rules:
 - Roman numerals: after War, `World War II` two, `World War I` one. After a ruler's name, `Henry VIII` the eighth, `Louis XIV` the fourteenth. Part II, Chapter IV stay as written.
 - Titles: `Mr.` mister, `Mrs.` missus, `Ms.` miss, `Dr.` doctor, `Prof.` professor before a name; `Jr.` junior, `Sr.` senior; `Mt.` mount before a name.
 - `&` becomes "and".
+- The at sign: `@` alone is spoken "at" ("20 loaves @ 10 cents"), a handle `@name` is "at name", an address `name@host.net` is "name at host dot net". Captions keep the written `@`. Added 16 Dec 2026 for the `at` reel; rules version 2.
 - Names of people and places are never guessed. If Kokoro misreads a name, add it to the `pronounce` map of that script.
 
 Captions: one script word can become several spoken words (`10x` becomes two, `FBI` three). Each spoken word remembers the script word it came from, and the alignment merges them back, so `timing.json` still has exactly one entry per script word, with the written form. Checked in the self test and on the audio samples.
@@ -49,7 +50,7 @@ Checks and preview:
 - `python3 scripts/pronounce.py "It grew 10x."` prints the spoken text.
 - `python3 scripts/pronounce.py --script ok2` prints each scene's narration and the text sent to Kokoro.
 
-Cache: `VERSION` in `scripts/pronounce.py` is part of the scene cache key in `tts.mjs`. Bump it when a rule changes the spoken text, so the next `npm run tts -- <slug>` re-voices the scenes. Existing VO files are not touched until then.
+Cache (VERSION is 2 since the @ rule; ok2's spoken text did not change, but its next `npm run tts -- ok2` re-voices the scenes once): `VERSION` in `scripts/pronounce.py` is part of the scene cache key in `tts.mjs`. Bump it when a rule changes the spoken text, so the next `npm run tts -- <slug>` re-voices the scenes. Existing VO files are not touched until then.
 
 ## Small machines
 The target is a VM with about 1.5 CPU and 6 GB RAM. `KK_THREADS` (default 2) caps the alignment and ONNX threads. The Kokoro and Whisper models together stay well under 2 GB of RAM. Run TTS and rendering one after the other, never together (render.mjs uses one worker unless `KK_CONCURRENCY` is set).

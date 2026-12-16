@@ -14,7 +14,7 @@ Usage: pronounce.py "<text>" [--pronounce '{"O.K.": "okay"}']   prints the spoke
 """
 import re, sys, json, os
 
-VERSION = "1"  # bump when a rule changes the spoken text; tts.mjs puts it in the scene cache hash
+VERSION = "2"  # bump when a rule changes the spoken text; tts.mjs puts it in the scene cache hash
 
 # ---------------------------------------------------------------- numbers
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -255,6 +255,12 @@ def general(core, x):
                 return "the " + ordinal(ROMAN[c])
         return None
     if c == "&": return "and"
+    # the at sign: "@" alone, a handle "@name", an address "name@host.net" (captions keep the written form)
+    if c == "@": return "at"
+    if "@" in c and re.fullmatch(r"[A-Za-z0-9._+-]*@[A-Za-z0-9._-]*", c):
+        user, host = c.split("@", 1)
+        parts = ([user] if user else []) + ["at"] + ([" dot ".join(h for h in host.split(".") if h)] if host else [])
+        return " ".join(parts)
     return None
 
 def lookup_map(PRON, tok):
@@ -335,6 +341,12 @@ CASES = [
     ("Cats vs. dogs, e.g. this.", {}, "Cats versus dogs, for example this."),
     ("Dr. Smith and Mr. Jones.", {}, "doctor Smith and mister Jones."),
     ("Salt & pepper.", {}, "Salt and pepper."),
+    ("Every email has this little @ in it.", {}, "Every email has this little at in it."),
+    ("The @ sign.", {}, "The at sign."),
+    ("\"@\"", {}, "\"at\""),
+    ("Write to tomlinson@bbn.tenexa now.", {}, "Write to tomlinson at bbn dot tenexa now."),
+    ("Follow @kertas.", {}, "Follow at kertas."),
+    ("20 loaves @ 10 cents.", {}, "20 loaves at 10 cents."),
     ("Born in the 1990s and the 2000s.", {}, "Born in the nineteen nineties and the two thousands."),
     ("In the '80s.", {}, "In the eighties."),
     ("It was 20°C.", {}, "It was twenty degrees Celsius."),
@@ -360,11 +372,11 @@ def self_test():
         ok = ok and good
         bad += not ok
         print(("ok   " if ok else "FAIL ") + repr(text) + " -> " + repr(got) + ("" if got == want else "  want " + repr(want)) + ("" if good else "  ALIGNMENT BROKEN"))
-    for text in ("It grew 10x in 1839, the FBI said.", "Worth $1.5 million, see No. 5."):
+    for text in ("It grew 10x in 1839, the FBI said.", "Worth $1.5 million, see No. 5.", "The @ sign, and tomlinson@bbn.tenexa."):
         good, pairs = check_alignment(text, {})
         print(("ok   " if good else "FAIL ") + "caption alignment " + repr(text) + ": " + "; ".join(f"{a} <- {b}" for a, b in pairs))
         bad += not good
-    print(f"{len(CASES) + 2 - bad}/{len(CASES) + 2} passed")
+    print(f"{len(CASES) + 3 - bad}/{len(CASES) + 3} passed")
     return 1 if bad else 0
 
 if __name__ == "__main__":

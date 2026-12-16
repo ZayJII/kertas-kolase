@@ -1,4 +1,31 @@
 {
+ "at_envelope": {
+  "license": "own",
+  "source": "own drawing, scripts/make-at-stickers.py",
+  "author": "kertas-kolase",
+  "note": "drawn for the at reel",
+  "made": "scripts/cutout-photo.py (green, generic cut k=9)",
+  "original": "assets/green/at_envelope.png",
+  "added": "2026-12-16"
+ },
+ "at_keycap": {
+  "license": "own",
+  "source": "own drawing, scripts/make-at-stickers.py",
+  "author": "kertas-kolase",
+  "note": "drawn for the at reel",
+  "made": "scripts/cutout-photo.py (green, generic cut k=9)",
+  "original": "assets/green/at_keycap.png",
+  "added": "2026-12-16"
+ },
+ "at_terminal": {
+  "license": "own",
+  "source": "own drawing, scripts/make-at-stickers.py",
+  "author": "kertas-kolase",
+  "note": "drawn for the at reel",
+  "made": "scripts/cutout-photo.py (green, generic cut k=9)",
+  "original": "assets/green/at_terminal.png",
+  "added": "2026-12-16"
+ },
  "button": {
   "license": "own",
   "source": "scripts/make-cutouts.py (assets/green/button.png)",
