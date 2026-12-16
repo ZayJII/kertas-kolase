@@ -1,4 +1,6 @@
-# Vox-style reels: the method
+# The method behind kertas-kolase
+
+kertas-kolase follows the workflow from a guide on "vox-style" reels (named after the Vox explainer look). The guide and its wording are quoted below as the source; the look in this repo is our own digital cut-paper collage (docs/STYLES.md), not a copy of Vox. House rules that came later live in docs/SCRIPT.md (topic, script, storyboard), docs/ASSETS.md (faces and licences), docs/HUMANIZER.md and docs/TTS.md.
 
 Legend used below:
 - **[ARTICLE]** read directly from Naomi Metzger's X Article "how i make vox-style reels with claude (step by step)", posted 16 Nov 2026
@@ -57,7 +59,7 @@ These are our additions, not claims from the article:
   red stamps, map zooms with a pin dropping in, bar charts built from paper strips, halftone dots, and 8 to 12 fps "boiling" grain.
 - **Stop-motion = hold poses.** Quantise animation to 8 to 15 fps while the render stays 30 fps, and add tiny seeded wobble per held pose.
   Elements "fall" in with a bouncy spring evaluated on the quantised clock.
-- **VO-driven pacing:** take word timestamps from TTS and trigger visual cues (pin drop, highlight swipe, list item) on the spoken word. Scene length = narration length + a short tail.
+- **VO-driven pacing:** take word timestamps from TTS and trigger visual cues (pin drop, highlight swipe, list item) on the spoken word. Scene length = 0.2 s lead + narration length + 0.25 s tail.
 - **Replace image generation with code-made paper assets.** No nano banana key, no credit: textures are generated procedurally (`scripts/make-textures.py`),
   maps come from public-domain Census topojson (`us-atlas`), SFX are synthesised.
 - **Captions** in the 9:16 safe zone (top ~220 px and bottom ~380 px stay clear), 3 words per chunk, active word on a marker chip.
@@ -70,9 +72,9 @@ These are our additions, not claims from the article:
 | Article step | Here |
 |---|---|
 | 1 study references | `docs/METHOD.md` look vocabulary; frame-sampling is done by hand (`ffmpeg -vf fps=4`) when you have reference files |
-| 2-3 story + facts | write `content/<slug>/script.json`; keep sources in `docs/SOURCES.md` |
+| 2-3 story + facts | topic check and script structure in `docs/SCRIPT.md`; write `content/<slug>/script.json`; keep sources in `docs/SOURCES.md` |
 | 4 PM chat | the assistant keeps `script.json` as the locked brief; notes become a numbered list applied to it |
 | 5 audio first | `npm run tts -- <slug>` (Kokoro, local and free) |
-| 6-7 layers + images | React components in `src/components` (cut-paper background and layers, cut-paper pieces, map, chart, clipping) |
+| 6-7 layers + images | storyboard first (`content/<slug>/storyboard.md`, `npm run storyboard`); React components in `src/components`; stickers from code or licensed pictures cut into paper (`docs/ASSETS.md`) |
 | 8-9 low-quality first, batch notes | `node scripts/render.mjs <slug> --draft` and `--stills=` |
 | 10 final | `node scripts/render.mjs <slug>` |

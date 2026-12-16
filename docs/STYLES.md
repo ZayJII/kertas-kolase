@@ -7,7 +7,7 @@ kertas-kolase has exactly one look. There is no style field, no variant and no a
 - Depth: every backdrop is a stack of cut-paper pieces with shadows that grow with depth, settle-in, parallax and a tiny hand-moved jitter (`src/cutpaper/Backdrops.tsx`). No foreground scraps.
 - Paper pieces: slightly irregular scissor-cut edges, a thin lighter cut rim, soft drop shadows onto the sheet below, fibre grain on every face.
 - Text pieces: word chips are scissor-cut. Hook title lines sit on a slate teal cut-paper band that runs the full frame width, with a thin coral strip along its lower edge; the title letters are cream. The hook kicker sits on a coral strip.
-- Stickers: flat cut-paper versions in `public/cutouts-cutpaper-art/` (same file names as `public/cutouts/`, which are the source drawings). Make them again with `python3 scripts/make-cutpaper-stickers.py`.
+- Stickers: flat cut-paper versions in `public/cutouts-cutpaper-art/` (same file names as `public/cutouts/`, which are the keyed sources). Make them again with `npm run stickers`. Photos, including real faces, are always cut into paper pieces too, never shown as photos (docs/ASSETS.md).
 - Maps: cut-paper sheets, slate teal ocean, cream land, cream border, fibre.
 - Accents: stamps, pins, map years and routes, list strikes and "gone" labels are coral #C9573C. The list winner card, map tag, chart circle and marker highlights are mustard. Captions: every word sits on a slate teal chip, the active word on a coral chip, cream letters. Kinetic word chips (outro, text scenes) are slate teal with cream letters, accent words on coral.
 - Transitions: two cut-paper sheets (cream, then one in the previous backdrop's base colour) slide off upward between scenes.
@@ -34,6 +34,8 @@ All four are Google Fonts under the SIL Open Font License, loaded with `@remotio
 | cream | #E7D6BC (light #F1E6D2) |
 | coral | #C9573C |
 | ink | #1D2A33 |
+| mustard (winner card, map tag, chart circle) | #DCBD62 |
+| marker swipe | #E2C25E |
 
 Layout, fonts, captions, scene structure and timing come from the original pipeline. Narration is Kokoro only.
 

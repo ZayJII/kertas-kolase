@@ -18,7 +18,7 @@ Voice settings in script.json: `"voice": {"provider": "kokoro", "kokoro": {"voic
 Decision 16 Dec 2026: Kokoro must say what the writer means, not read symbols literally. `scripts/pronounce.py` rewrites the text that is sent to Kokoro. The script text in script.json is never changed, so captions and on-screen text keep the written form ("10x" stays "10x" on screen and is spoken "ten times").
 
 Order for every script word (split on spaces):
-1. The per-script `pronounce` map in script.json always wins (ok2: `1839` eighteen thirty nine, `1840` eighteen forty, `O.K.` okay, `O.W.` oh double-you, `K.Y.` kay why).
+1. The per-script `pronounce` map in script.json always wins (ok2: `1839` eighteen thirty nine, `1840` eighteen forty, `1963` nineteen sixty three, `O.K.` okay, `O.W.` oh double-you, `K.Y.` kay why, `Read` Reed, for the linguist Allen Walker Read).
 2. Otherwise the general rules below.
 3. Otherwise the word goes to Kokoro as written.
 
@@ -52,7 +52,7 @@ Checks and preview:
 Cache: `VERSION` in `scripts/pronounce.py` is part of the scene cache key in `tts.mjs`. Bump it when a rule changes the spoken text, so the next `npm run tts -- <slug>` re-voices the scenes. Existing VO files are not touched until then.
 
 ## Small machines
-The target is a VM with about 1.5 CPU and 6 GB RAM. `VOX_THREADS` (default 2) caps the alignment and ONNX threads. The Kokoro and Whisper models together stay well under 2 GB of RAM. Run TTS and rendering one after the other, never together (render.mjs uses one worker unless `VOX_CONCURRENCY` is set).
+The target is a VM with about 1.5 CPU and 6 GB RAM. `KK_THREADS` (default 2) caps the alignment and ONNX threads. The Kokoro and Whisper models together stay well under 2 GB of RAM. Run TTS and rendering one after the other, never together (render.mjs uses one worker unless `KK_CONCURRENCY` is set).
 
 Measured on the 8-core dev box: about 3 to 4 s of work per scene of 5 to 9 s audio, including the alignment.
 

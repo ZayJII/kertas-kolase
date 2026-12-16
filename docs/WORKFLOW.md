@@ -17,7 +17,7 @@ content/<slug>/script.json   <- you/assistant edit this only
 
 A finished reel must be at least 55 seconds and at most 70 seconds.
 
-Judge this from the video timeline, not from word count. Each scene lasts 0.2 s lead + narration length + 0.25 s tail, and the narration length already includes pauses inside the voice. Sheet wipes and sound effects play during the scene and do not add time. Pick topics that fit this range. Do not judge fit from words alone.
+Judge this from the video timeline, not from word count. Each scene lasts 0.2 s lead + narration length + 0.25 s tail (at least 1.8 s), and the narration length already includes pauses inside the voice. Sheet wipes and sound effects play during the scene and do not add time. The numbers live in `src/lib/durations.ts`; `npm run check` prints the timeline and fails outside the range, and `render.mjs` refuses such a video. How to pick a topic that fits, the script structure and the storyboard: docs/SCRIPT.md.
 
 ## script.json
 ```json
@@ -26,19 +26,19 @@ Judge this from the video timeline, not from word count. Each scene lasts 0.2 s 
   "voice": {"provider":"kokoro","kokoro":{"voice":"af_heart","speed":1.0}},
   "scenes": [ {"id":"hook","type":"hook","vo":"spoken text","props":{...}} ] }
 ```
-Scene length = narration length + 0.2 s lead + 0.35 s tail (min 1.8 s). Add `props.backdrop` (night|city|desk|hills|interior|map) to force a backdrop, or a top-level `"backdrop"` for the whole reel; otherwise it is picked from the scene (docs/BACKDROPS.md). Add `props.sfx` (`[{"name":"slap","at":0}]`, names from `public/sfx`) to change sounds.
+Scene length = narration length + 0.2 s lead + 0.25 s tail (min 1.8 s). Add `props.backdrop` (night|city|desk|hills|interior|map) to force a backdrop, or a top-level `"backdrop"` for the whole reel; otherwise it is picked from the scene (docs/BACKDROPS.md). Add `props.sfx` (`[{"name":"slap","at":0}]`, names from `public/sfx`) to change sounds.
 
 ## Scene types and props
 | type | props | notes |
 |---|---|---|
-| `hook` | `kicker`, `lines[]`, `sub`, `accentCue` | big title chips; highlighter swipes on the cue word (default "okay") |
+| `hook` | `kicker`, `lines[]`, `sub`, `accentCue`, `size` | title on a slate teal band; marker sound on the cue word (no cue: at 2 s) |
 | `map` | `focus{label,lat,lon,year}`, `from{...}`, `zoom`, `route`, `tag`, `pinCue` | US paper-cut map, camera zoom, pin drops on the spoken place name |
-| `clipping` | `source,date,headline,body,highlight,stamp,highlightCue,stampCue` | scissor-cut newspaper sheet, mustard marker highlight, coral stamp. Keep real quotes verbatim or label as paraphrase |
-| `list` | `items[{big,small,fate,winner,cue,fateCue}]` | cards fall in on the spoken word; losers get struck out, winner turns yellow |
-| `chart` | `title,bars[{label,value,color,highlight}],max,unit,note` | paper-strip bar chart, stepwise growth, circled highlight |
-| `text` | `lines[]`, `footer` | kinetic ransom-note words |
-| `world` | `pins[{label,lat,lon,cue,side}]`, `scatter[[lat,lon]]`, `scatterCue`, `camCue`, `camFrom`, `camTo` | Natural Earth world map (dark), pins pop on spoken names, dot burst on a cue, camera pushes to a target |
-| `cutout` | `lines[]`, `accent[]`, `size`, `figures[{src,x,y,w,rot,depth,cue,at,blur}]`, `stamp{text,cue,x,y}` | chroma-keyed stickers fall in with parallax depth, stamp slams with thud + shake |
+| `clipping` | `source,date,headline,body,highlight,stamp,note,highlightCue,stampCue` | scissor-cut newspaper sheet, mustard marker highlight, coral stamp on the lower right edge (the note keeps to the left of it). Cues default to the highlight text and the stamp's last word. Keep real quotes verbatim or label as a recreation |
+| `list` | `items[{big,small,fate,winner,cue,fateCue}]`, `bigSize`, `gap` | cards fall in on the spoken word; losers get struck out, the winner turns mustard. The stack ends 660 px above the frame bottom, clear of the captions |
+| `chart` | `title,bars[{label,value,color,highlight}],max,unit,note,barCues[]` | paper-strip bar chart, bars grow on their cue words, circled highlight |
+| `text` | `lines[]`, `cues[]`, `accent[]`, `footer` | kinetic word chips; line i drops on `cues[i]` (default: its first word) |
+| `world` | `pins[{label,lat,lon,cue,side}]`, `scatter[[lat,lon]]`, `scatterCue`, `camCue`, `camFrom`, `camTo` | Natural Earth world map (dark), pins pop on spoken names, dot burst on a cue, camera pushes to `camTo` (no `camTo`: it holds the whole world) |
+| `cutout` | `lines[]`, `cues[]`, `accent[]`, `size`, `figures[{src,x,y,w,rot,depth,cue,at,blur,flip}]`, `stamp{text,cue,x,y,size,rot}` | cut-paper stickers fall in with parallax depth, stamp slams with thud + shake. Never put the stamp over a face |
 
 Any scene also accepts `cutouts[{src,x,y,w,rot,depth,at,blur}]`: stickers layered behind (depth <= 1) or in front (depth > 1) of the content.
 `clipping` types its `body` out with typewriter sounds; the `highlight` phrase is marked after it has been typed.
@@ -50,10 +50,10 @@ New scene type: add a component in `src/scenes/index.tsx`, register it in `regis
 One look, the cut-paper collage (docs/STYLES.md): an adaptive cut-paper backdrop per scene (docs/BACKDROPS.md), camera push-in + drift (15 fps ticks), light vignette, VO captions with pop, light fibre grain, cut-paper sheets sliding between scenes, music bed ducked low under VO.
 
 ## Cut-outs
-`npm run textures` draws the plates in `assets/green/` and keys them to `public/cutouts/*.png` (white sticker outline included).
-Reels use cut-paper versions of these stickers from `public/cutouts-cutpaper-art/` (flat construction-paper shapes, fibre, lighter rims). After adding a new sticker to `public/cutouts/`, add a cut-paper version with the same name there too (`python3 scripts/make-cutpaper-stickers.py`), or the reel cannot load that sticker.
-Your own art: put any image on a flat green (#00ff00) background and run `python3 scripts/chromakey.py in.png public/cutouts/name.png --outline 16`.
-Free stock or generated images work the same as long as the plate is solid green (the article's step 7).
+Scripts name a sticker `cutouts/<name>.png`; reels show its cut-paper version from `public/cutouts-cutpaper-art/`. Every sticker needs a licence record in `assets/cutouts.json` (`npm run check` fails without one).
+- Demo drawings: `npm run textures` draws `assets/green/`, keys them to `public/cutouts/`; `npm run stickers` makes the cut-paper set.
+- Anything else (a photo, a picture on green, a PNG with transparency): `.venv-cutout/bin/python3 scripts/cutout-photo.py in.png name --license ... --source ...`. It removes the background, cuts the picture into paper pieces, and writes the licence record. One-time setup: `npm run setup:cutout`.
+- Real faces only from public domain, CC0, CC BY, CC BY-SA, our own pictures or with permission. Rules: docs/ASSETS.md.
 
 ## Sound
 `public/sfx`: slap (things landing), pop (pins), thud (stamp), rip (sheet wipe), type (typewriter), tick, marker (highlight), whoosh.
@@ -69,7 +69,7 @@ Spell sounds the way the TTS should say them. Put the displayed text (e.g. `O.K.
 Narration is always the local Kokoro-82M voice. `--silent` skips the audio and estimates word timings, for layout passes only.
 
 ## One look
-Every reel is the digital cut-paper collage: adaptive cut-paper backdrops, layered paper shapes, cream paper text pieces, fibre grain, lighter cut rims, soft shadows. There is no style or variant setting. See docs/STYLES.md.
+Every reel is the digital cut-paper collage: adaptive cut-paper backdrops, layered paper shapes, slate teal and coral word chips, cream paper cards, fibre grain, lighter cut rims, soft shadows. There is no style or variant setting. See docs/STYLES.md.
 
 ## Revisions (from the article's fix-list idea)
 Keep a numbered list in `docs/FIXES-<slug>.md`, apply only those edits to `script.json`, re-run tts only if `vo` text changed (cached by hash), re-render.
