@@ -5,7 +5,7 @@ Check with real frames: `npm run storyboard -- at` (out/at-storyboard.jpg).
 
 | id | type | backdrop | subject (middle) | foreground / stickers | on-screen text | cue word |
 |---|---|---|---|---|---|---|
-| hook | hook | interior | title band "WHY IS THERE AN / @ IN EVERY / EMAIL?" | envelope sticker (own drawing), top right, behind | sub chip "yours too" | symbol |
+| hook | hook | interior | title band "WHY IS THERE AN / @ IN EVERY / EMAIL?" | envelope sticker (own drawing), lower left, below the captions | no sub chip (the caption already says "yours too") | symbol |
 | shop | clipping | desk | recreated shop ledger, "@ 10 cents" marked | | ACCOUNTS, stamp EACH, note "illustration, not a real ledger" | loaves, each |
 | theories | list | interior | two cards: AD "a monks' shortcut", 1536 "jars of wine"; nobody wins or loses (contested) | | card text | monks, letter |
 | typewriter | cutout | desk (set) | @ keycap sticker | stamp LATE 1800s on the key | "Its own / key." | late, own, typewriters |
