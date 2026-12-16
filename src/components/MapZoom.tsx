@@ -83,7 +83,8 @@ export const MapZoom: React.FC<{
                     <g transform={side === "b" ? `translate(${labelW(pl.label) / 2} 110)` : `translate(${side === "r" ? 40 : -40} ${big ? -50 : -30})`}>
                       <rect x={side === "r" ? 0 : -labelW(pl.label)} y={-46} width={labelW(pl.label)} height={68} fill={C.ink} stroke={"none"} strokeWidth={0} transform={"rotate(-2)"} />
                       <text x={side === "r" ? 20 : -labelW(pl.label) + 20} y={6} fontFamily={fonts.display} fontWeight={undefined} fontSize={42} fill={C.white}>{pl.label}</text>
-                      {pl.year && <text x={side === "r" ? 20 : -labelW(pl.label) + 20} y={80} fontFamily={fonts.display} fontWeight={undefined} fontSize={74} fill={CP.coral} stroke={CP.creamLight} strokeWidth={8} paintOrder="stroke">{pl.year}</text>}
+                      {/* side "b": the label hangs centred and is tilted -2deg, so its lower edge dips; the year sits lower to stay clear of it */}
+                      {pl.year && <text x={side === "r" ? 20 : -labelW(pl.label) + 20} y={side === "b" ? 104 : 80} fontFamily={fonts.display} fontWeight={undefined} fontSize={74} fill={CP.coral} stroke={CP.creamLight} strokeWidth={8} paintOrder="stroke">{pl.year}</text>}
                     </g>
                   )}
                 </g>
