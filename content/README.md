@@ -5,7 +5,7 @@ One folder per reel: `script.json` (the only file you edit), plus generated `tim
 | slug | status | what it is |
 |---|---|---|
 | `ok2` | reference demo | "Why do we say OK?", 10 scenes, 67.6 s, inside the 55 to 70 s rule. Source-checked (docs/SOURCES.md). Root.tsx opens it by default in the studio. |
-| `at` | new reel | "Why is @ in every email address?", 9 scenes, 69.4 s, inside the 55 to 70 s rule. Source-checked (docs/SOURCES.md), own stickers (keycap, terminal, envelope), no real faces. Storyboard in content/at/storyboard.md. No video rendered yet. |
+| `at` | new reel | "Why is @ in every email address?", 9 scenes, 69.4 s, inside the 55 to 70 s rule. Source-checked (docs/SOURCES.md), own stickers (keycap, terminal, envelope), no real faces. Storyboard in content/at/storyboard.md. Video rendered locally on 16 Dec 2026: out/at.mp4 (69.37 s). |
 | `ok` | archived | v1 of the same topic: 6 scenes, about 38 s, uses N.G. and a paraphrased clipping. Kept to compare with ok2, not for publishing. `render.mjs` refuses a video of it unless `--allow-archived`. |
 | `layout-test` | test | every scene type once, silent timing, for layout stills after code changes (`npm run tts -- layout-test --silent`, then `npm run storyboard -- layout-test`). Never published. |
 

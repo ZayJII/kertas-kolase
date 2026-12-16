@@ -19,6 +19,7 @@
 - package.json: "type": "module", version 0.3.0, scripts storyboard, stickers, setup:cutout.
 
 ## Unreleased (16 Dec 2026)
+- Project map for the next agent: README now starts with the reading order, the folder map, the reel list and the local-only limits. docs/README.md indexes the docs. content/README.md now says the at video exists locally.
 - Fix rules from the `at` reel, for the next agent: `docs/FIX-RULES.md`. Covers stamps over captions during the slam, the hidden hook sticker, storyboard drift, `@` spoken as at, and three issues still in the `at` video: hook captions over a multi-line title, the LATE 1800s stamp over the keycap, and the EACH stamp hanging off the ledger.
 - New reel `at` ("Why is @ in every email address?"): 9 scenes, 69.4 s timeline with the real Kokoro voice, sources in docs/SOURCES.md, storyboard in content/at/storyboard.md. Own stickers at_keycap, at_terminal, at_envelope (scripts/make-at-stickers.py, licence own). No video rendered yet.
 - Pronunciation: `@` is spoken "at" (also `@name` and `name@host.net`), captions keep `@`. Rules VERSION 2 (ok2 re-voices once on its next tts run; its spoken text is unchanged). Self test 54/54.
