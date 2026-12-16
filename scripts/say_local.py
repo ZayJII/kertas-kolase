@@ -10,20 +10,13 @@ jobs_path, out_path = sys.argv[1:3]
 J = json.load(open(jobs_path)); V = J.get("voice", {}); PRON = J.get("pronounce", {})
 os.makedirs(J["outDir"], exist_ok=True)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pronounce import spoken_words as _spoken_words
+
 def spoken_text(text):
-    """apply the pronunciation map; return spoken words, the script-word index each came from, and the script words"""
-    words = text.split(); spoken, origin = [], []
-    for i, w in enumerate(words):
-        core = w.rstrip(",!?;:"); trail = w[len(core):]
-        core2 = core.rstrip("."); trail2 = w[len(core2):]
-        rep = PRON.get(w) or PRON.get(core) or PRON.get(core2)
-        if rep:
-            rw = rep.split()
-            if PRON.get(w) is None: rw[-1] += (trail if PRON.get(core) else trail2)
-            spoken += rw; origin += [i] * len(rw)
-        else:
-            spoken.append(w); origin.append(i)
-    return spoken, origin, words
+    """pronounce map from script.json first, then the general rules in scripts/pronounce.py (docs/TTS.md).
+    Returns spoken words, the script-word index each came from, and the script words."""
+    return _spoken_words(text, PRON)
 
 def sentences(txt):
     return [s for s in re.split(r"(?<=[.!?])\s+", txt.strip()) if s]

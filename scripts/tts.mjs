@@ -26,10 +26,12 @@ fs.mkdirSync(outDir, { recursive: true });
 const timingPath = path.join(root, "content", slug, "timing.json");
 const old = fs.existsSync(timingPath) ? JSON.parse(fs.readFileSync(timingPath, "utf8")) : { scenes: {} };
 
+// pronunciation rules version: part of the cache key so a changed rule re-voices a scene on the next tts run
+const pronVersion = (fs.readFileSync(path.join(root, "scripts", "pronounce.py"), "utf8").match(/^VERSION = "([^"]+)"/m) ?? [])[1] ?? "0";
 const timing = { slug, voice: silent ? "silent-estimate" : "kokoro:" + (kokoro.voice ?? "af_heart"), scenes: {} };
 const todo = [];
 for (const sc of script.scenes) {
-  const hash = crypto.createHash("sha1").update(JSON.stringify([sc.vo, kokoro, script.pronounce ?? null, silent])).digest("hex").slice(0, 10);
+  const hash = crypto.createHash("sha1").update(JSON.stringify([sc.vo, kokoro, script.pronounce ?? null, silent, "pron" + pronVersion])).digest("hex").slice(0, 10);
   sc._hash = hash;
   if (old.scenes[sc.id]?.hash === hash && (silent || fs.existsSync(path.join(outDir, sc.id + ".mp3")))) { timing.scenes[sc.id] = old.scenes[sc.id]; console.log("cached " + sc.id); }
   else if (silent) {

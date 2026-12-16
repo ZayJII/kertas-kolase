@@ -8,10 +8,48 @@ Run: `npm run tts -- <slug>`. `--silent` skips audio and estimates word timing, 
 Voice settings in script.json: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.1}}`. Voices that were tried: `af_heart` (default, female), `af_bella`, `am_michael`, `bf_emma`.
 
 ## How it works (`scripts/say_local.py`)
-1. The pronunciation map (`pronounce` in script.json) turns on-screen text into speakable text (`O.K.` -> `okay`, `1839` -> `eighteen thirty nine`).
+1. The pronunciation step turns the narration into speakable text: the `pronounce` map in script.json first, then the general rules in `scripts/pronounce.py` (`O.K.` -> `okay`, `1839` -> `eighteen thirty nine`, `10x` -> `ten times`). See Pronunciation below.
 2. Kokoro speaks sentence by sentence: questions a little slower with a longer pause, exclamations a bit quicker, one or two word lines slower for weight, pauses sized by punctuation.
 3. Word timings: Kokoro returns none, so the audio is force-aligned with faster-whisper (small.en, int8) and matched back to the script words (difflib). Unmatched words are interpolated. The demos align 100% of words.
 4. Output: mp3 per scene, `timing.json` and `reel.json` (script + timing). Scenes are cached by a hash of the text, the Kokoro settings and the pronunciation map.
+
+## Pronunciation
+
+Decision 16 Dec 2026: Kokoro must say what the writer means, not read symbols literally. `scripts/pronounce.py` rewrites the text that is sent to Kokoro. The script text in script.json is never changed, so captions and on-screen text keep the written form ("10x" stays "10x" on screen and is spoken "ten times").
+
+Order for every script word (split on spaces):
+1. The per-script `pronounce` map in script.json always wins (ok2: `1839` eighteen thirty nine, `1840` eighteen forty, `O.K.` okay, `O.W.` oh double-you, `K.Y.` kay why).
+2. Otherwise the general rules below.
+3. Otherwise the word goes to Kokoro as written.
+
+General rules:
+- Multipliers: `10x`, `3X`, `10×` and `10 x` become "ten times", "three times". `1x` is "once", `2x` is "twice", `2.5x` is "two point five times". A lone `x` (Model X, X-ray) is left alone.
+- Spelling letters: abbreviations that are spelled out are sent as letter names (ay, bee, see ... double-you ... zee). Listed all-caps abbreviations: FBI, CIA, USA, UK, US, EU, UN, NYC, BBC, CNN, IBM, ATM, USB, DNA, GPS, CEO, TV, DJ, IQ, VIP and similar (full list `SPELL_CAPS` in the script). Dotted abbreviations of two or three letters are spelled: `O.W.` oh double-you, `N.G.` en gee, `K.Y.` kay why, `U.S.` you ess. Acronyms read as words (NASA, NATO, laser, UNICEF) are not listed and stay as written.
+- Read as a word: `O.K.`, `o.k.` and `OK` become "okay", as in this project. `e.g.` becomes "for example", `i.e.` "that is", `vs.`/`vs` "versus". `etc.` and `Ph.D.` stay, Kokoro already reads them correctly.
+- Years: a four digit number from 1000 to 2099 is read as a year only in a year context (after in, since, by, from, until, came, the year, a month, or a day after a month, or before AD/BC): `in 1839` eighteen thirty nine, `1840` eighteen forty, `1905` nineteen oh five, `1900` nineteen hundred, `2005` two thousand five, `1066` ten sixty six. Plain counts stay as written, and "more than 1900 people" is not treated as a year.
+- Plain numbers, decimals and comma numbers are left to Kokoro, which reads them correctly.
+- Percent: `50%` fifty percent, `3.5%` three point five percent.
+- Money: `$5` five dollars, `$1` one dollar, `$5.50` five dollars and fifty cents, `$0.99` ninety nine cents, `$1.5 million` one point five million dollars, `$2 billion` two billion dollars. Same for £ and €.
+- Ordinals: `1st` first, `3rd` third, `21st` twenty first, `100th` one hundredth.
+- Number signs: `No. 5` number five, `#1` number one.
+- Clock: `10:30` ten thirty, `3:05` three oh five, `7:00` seven o'clock, `5 pm` 5 pee em, `6 am` 6 ay em.
+- Fractions: `1/2` a half, `1/3` a third, `2/3` two thirds, `1/4` a quarter, `3/4` three quarters. `24/7` twenty four seven. Dates like `7/3/1839` and `9/11` are left as written.
+- Units right after a number: km, kg, cm, mm, ml, km/h, mph, ft, lb, lbs, GB, MB, KB, TB become the full word (5 km: 5 kilometers, 1 kg: 1 kilogram).
+- Degrees: `20°C` twenty degrees Celsius, `°F` Fahrenheit.
+- Decades: `1990s` nineteen nineties, `2000s` two thousands, `'80s` eighties.
+- Roman numerals: after War, `World War II` two, `World War I` one. After a ruler's name, `Henry VIII` the eighth, `Louis XIV` the fourteenth. Part II, Chapter IV stay as written.
+- Titles: `Mr.` mister, `Mrs.` missus, `Ms.` miss, `Dr.` doctor, `Prof.` professor before a name; `Jr.` junior, `Sr.` senior; `Mt.` mount before a name.
+- `&` becomes "and".
+- Names of people and places are never guessed. If Kokoro misreads a name, add it to the `pronounce` map of that script.
+
+Captions: one script word can become several spoken words (`10x` becomes two, `FBI` three). Each spoken word remembers the script word it came from, and the alignment merges them back, so `timing.json` still has exactly one entry per script word, with the written form. Checked in the self test and on the audio samples.
+
+Checks and preview:
+- `python3 scripts/pronounce.py --self-test` runs the examples above.
+- `python3 scripts/pronounce.py "It grew 10x."` prints the spoken text.
+- `python3 scripts/pronounce.py --script ok2` prints each scene's narration and the text sent to Kokoro.
+
+Cache: `VERSION` in `scripts/pronounce.py` is part of the scene cache key in `tts.mjs`. Bump it when a rule changes the spoken text, so the next `npm run tts -- <slug>` re-voices the scenes. Existing VO files are not touched until then.
 
 ## Small machines
 The target is a VM with about 1.5 CPU and 6 GB RAM. `VOX_THREADS` (default 2) caps the alignment and ONNX threads. The Kokoro and Whisper models together stay well under 2 GB of RAM. Run TTS and rendering one after the other, never together (render.mjs uses one worker unless `VOX_CONCURRENCY` is set).

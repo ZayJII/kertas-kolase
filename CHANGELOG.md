@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (16 Dec 2026)
+- Pronunciation rules for Kokoro (scripts/pronounce.py, used by say_local.py): 10x and 10× are spoken "ten times", spelled abbreviations (FBI, USA, O.W., N.G.) are said letter by letter, O.K. stays "okay", and years in a year context, money, percent, ordinals, No. 5, #1, clock times, fractions, units, degrees, decades, roman numerals, titles, vs., e.g. and & are read the natural way. The pronounce map in script.json still wins, names are not guessed, and captions keep one entry per written script word. Scene cache key includes the rules version. Self test: python3 scripts/pronounce.py --self-test. Rules in docs/TTS.md.
 - Duration rule: a finished reel is at least 55 seconds and at most 70 seconds, measured from the timeline (scene lead, narration including pauses, and tail), not from word count.
 - Fonts, poster condensed (user choice, option 4 of the font study): Anton replaces Archivo Black for titles, captions, kinetic words, map labels and stamps. Special Elite, Playfair Display 900 and Oswald stay. Hook title on a full width slate teal band with a coral strip below, cream letters, coral kicker. Captions on slate teal chips, active word on coral. Kinetic word chips slate teal, accent on coral. Recorded in docs/STYLES.md.
 

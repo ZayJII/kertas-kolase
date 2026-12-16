@@ -11,6 +11,7 @@
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
     "lint:selftest": "node scripts/humanize.mjs --self-test",
+    "pronounce:test": "python3 scripts/pronounce.py --self-test",
     "humanize": "node scripts/humanize.mjs",
     "demo:backdrops": "remotion render src/index.ts BackdropTour out/backdrop-tour.mp4 --concurrency=1"
   },
