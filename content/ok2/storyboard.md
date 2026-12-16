@@ -12,7 +12,7 @@ Timeline 67.57 s (rule 55 to 70 s), 10 scenes, 186 words, Kokoro af_heart at spe
 | 5 | others | list | interior | three cards O.W., K.Y., O.K. | none | "oll wright", "know yuse", "oll korrect", GONE, STILL HERE | died, somehow |
 | 6 | vanburen | map | city | map Boston to Kinderhook, dashed route; Boston label right, Kinderhook label below its pin | tag card centred at the bottom of the map | KINDERHOOK 1840, BOSTON, "OLD KINDERHOOK" = O.K. | kinderhook |
 | 7 | rivals | text | desk | kinetic words | footer chip | A JAB / AT JACKSON. / rival papers, 1840 | jab, jackson |
-| 8 | lost | cutout | city | Van Buren as a cut-paper portrait (public domain Brady daguerreotype), right of centre | O.K. Club buttons, all inside the frame, the small one right of HE LOST. (clear of the headline); coral LOST 1840 stamp on the left, off the face | HE LOST. / THE WORD STUCK. | lost, word, election (stamp) |
+| 8 | lost | cutout | city | Van Buren as a cut-paper portrait (public domain Brady daguerreotype), right of centre | O.K. Club buttons, all inside the frame, the small one right of HE LOST. (clear of the headline); coral LOST 1840 stamp on the left, off the face | HE LOST. / THE WORD STUCK. | lost, the, election (stamp) |
 | 9 | guesses | list | desk | three cards OKEH, O.K., 1839 | none | "a Choctaw word", "biscuit brand", "Boston paper", NOPE, FOUND IT | choctaw, biscuit, then, linguist, found |
 | 10 | outro | text | interior | kinetic words | footer chip | A JOKE / FROM 1839. / O.K. · since 1839 | repeating, newspaper |
 

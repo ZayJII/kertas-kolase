@@ -22,7 +22,7 @@ npm run textures          # regenerate textures/sfx/cutouts/music (already commi
 bash scripts/setup-tts.sh # one-time: local TTS venv + Kokoro weights (~350 MB, gitignored)
 ```
 
-**Kokoro is the only narrator.** It is free, local and CPU only, so no API key or account is needed. Pick the voice per reel in `script.json`: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.1}}`.
+**Kokoro is the only narrator.** It is free, local and CPU only, so no API key or account is needed. Pick the voice per reel in `script.json`: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.0}}`.
 
 **Small machines (about 1.5 CPU, 6 GB RAM):** rendering uses one worker (`KK_CONCURRENCY=n` raises it on a bigger machine; 3 workers ran Chrome out of memory on a 16 GB box with other jobs running) and alignment uses `KK_THREADS` (default 2) threads. Run `npm run tts` and `render.mjs` one after the other, never together.
 

@@ -5,7 +5,7 @@ Decision 16 Dec 2026: the pipeline has one narrator, **Kokoro-82M** via kokoro-o
 Setup once: `bash scripts/setup-tts.sh` (creates `.venv-tts`, downloads about 350 MB of Kokoro files into `models/`, both git-ignored).
 Run: `npm run tts -- <slug>`. `--silent` skips audio and estimates word timing, for layout passes only. Any other `--provider` or `voice.provider` is refused.
 
-Voice settings in script.json: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.1}}`. Voices that were tried: `af_heart` (default, female), `af_bella`, `am_michael`, `bf_emma`.
+Voice settings in script.json: `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.0}}`. Voices that were tried: `af_heart` (default, female), `af_bella`, `am_michael`, `bf_emma`.
 
 ## How it works (`scripts/say_local.py`)
 1. The pronunciation step turns the narration into speakable text: the `pronounce` map in script.json first, then the general rules in `scripts/pronounce.py` (`O.K.` -> `okay`, `1839` -> `eighteen thirty nine`, `10x` -> `ten times`). See Pronunciation below.
