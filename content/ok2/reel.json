@@ -1,0 +1,902 @@
+{
+ "slug": "ok2",
+ "title": "Why do we say OK? (v2)",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "topic": "origin of a word",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "vo": "You say it like a hundred times a day. Okay. But where did that word even come from?",
+   "props": {
+    "kicker": "WHY DO WE SAY",
+    "lines": [
+     "O.K.?"
+    ],
+    "sub": "a hundred times a day",
+    "cutouts": [
+     {
+      "src": "cutouts/newspaper.png",
+      "x": 700,
+      "y": 70,
+      "w": 380,
+      "rot": 12,
+      "depth": 0.7,
+      "blur": 2,
+      "at": 14
+     }
+    ]
+   },
+   "timing": {
+    "hash": "ee13ae3042",
+    "audio": "vo/ok2/hook.mp3",
+    "voEnd": 5.14,
+    "words": [
+     {
+      "w": "You",
+      "start": 0,
+      "end": 0.16
+     },
+     {
+      "w": "say",
+      "start": 0.16,
+      "end": 0.42
+     },
+     {
+      "w": "it",
+      "start": 0.42,
+      "end": 0.6
+     },
+     {
+      "w": "like",
+      "start": 0.6,
+      "end": 0.78
+     },
+     {
+      "w": "a",
+      "start": 0.78,
+      "end": 0.92
+     },
+     {
+      "w": "hundred",
+      "start": 0.92,
+      "end": 1.24
+     },
+     {
+      "w": "times",
+      "start": 1.24,
+      "end": 1.56
+     },
+     {
+      "w": "a",
+      "start": 1.56,
+      "end": 1.74
+     },
+     {
+      "w": "day.",
+      "start": 1.74,
+      "end": 1.94
+     },
+     {
+      "w": "Okay.",
+      "start": 2.42,
+      "end": 2.82
+     },
+     {
+      "w": "But",
+      "start": 3.42,
+      "end": 3.62
+     },
+     {
+      "w": "where",
+      "start": 3.62,
+      "end": 3.74
+     },
+     {
+      "w": "did",
+      "start": 3.74,
+      "end": 3.88
+     },
+     {
+      "w": "that",
+      "start": 3.88,
+      "end": 4.06
+     },
+     {
+      "w": "word",
+      "start": 4.06,
+      "end": 4.32
+     },
+     {
+      "w": "even",
+      "start": 4.32,
+      "end": 4.6
+     },
+     {
+      "w": "come",
+      "start": 4.6,
+      "end": 4.88
+     },
+     {
+      "w": "from?",
+      "start": 4.88,
+      "end": 5.14
+     }
+    ]
+   }
+  },
+  {
+   "id": "world",
+   "type": "world",
+   "vo": "People get it in Jakarta. They get it in Lagos too. Pretty much anywhere.",
+   "props": {
+    "pins": [
+     {
+      "label": "JAKARTA",
+      "lat": -6.2,
+      "lon": 106.8,
+      "cue": "jakarta",
+      "side": "b"
+     },
+     {
+      "label": "LAGOS",
+      "lat": 6.52,
+      "lon": 3.38,
+      "cue": "lagos",
+      "side": "l"
+     }
+    ],
+    "scatter": [
+     [
+      35.68,
+      139.69
+     ],
+     [
+      51.5,
+      -0.12
+     ],
+     [
+      -33.87,
+      151.2
+     ],
+     [
+      19.43,
+      -99.13
+     ],
+     [
+      28.61,
+      77.2
+     ],
+     [
+      30.04,
+      31.24
+     ],
+     [
+      55.75,
+      37.62
+     ],
+     [
+      -26.2,
+      28.04
+     ],
+     [
+      37.57,
+      126.98
+     ],
+     [
+      48.85,
+      2.35
+     ],
+     [
+      -12.05,
+      -77.04
+     ],
+     [
+      41,
+      29
+     ]
+    ],
+    "scatterCue": "anywhere",
+    "camCue": "anywhere",
+    "camTo": {
+     "lat": 42.3,
+     "lon": -71,
+     "zoom": 2.6
+    }
+   },
+   "timing": {
+    "hash": "d60919f3a8",
+    "audio": "vo/ok2/world.mp3",
+    "voEnd": 4.62,
+    "words": [
+     {
+      "w": "People",
+      "start": 0,
+      "end": 0.3
+     },
+     {
+      "w": "get",
+      "start": 0.3,
+      "end": 0.52
+     },
+     {
+      "w": "it",
+      "start": 0.52,
+      "end": 0.68
+     },
+     {
+      "w": "in",
+      "start": 0.68,
+      "end": 0.94
+     },
+     {
+      "w": "Jakarta.",
+      "start": 0.94,
+      "end": 1.32
+     },
+     {
+      "w": "They",
+      "start": 2.02,
+      "end": 2.12
+     },
+     {
+      "w": "get",
+      "start": 2.12,
+      "end": 2.3
+     },
+     {
+      "w": "it",
+      "start": 2.3,
+      "end": 2.44
+     },
+     {
+      "w": "in",
+      "start": 2.44,
+      "end": 2.56
+     },
+     {
+      "w": "Lagos",
+      "start": 2.56,
+      "end": 2.88
+     },
+     {
+      "w": "too.",
+      "start": 2.88,
+      "end": 3.2
+     },
+     {
+      "w": "Pretty",
+      "start": 3.78,
+      "end": 3.94
+     },
+     {
+      "w": "much",
+      "start": 3.94,
+      "end": 4.2
+     },
+     {
+      "w": "anywhere.",
+      "start": 4.2,
+      "end": 4.62
+     }
+    ]
+   }
+  },
+  {
+   "id": "boston",
+   "type": "map",
+   "vo": "It starts in Boston, in 1839. Newspaper writers there loved misspelling things on purpose, and then shortening them.",
+   "props": {
+    "focus": {
+     "label": "BOSTON",
+     "year": "1839",
+     "lat": 42.36,
+     "lon": -71.06
+    },
+    "zoom": 5.5
+   },
+   "timing": {
+    "hash": "f96d10b05d",
+    "audio": "vo/ok2/boston.mp3",
+    "voEnd": 7.32,
+    "words": [
+     {
+      "w": "It",
+      "start": 0,
+      "end": 0.12
+     },
+     {
+      "w": "starts",
+      "start": 0.12,
+      "end": 0.36
+     },
+     {
+      "w": "in",
+      "start": 0.36,
+      "end": 0.56
+     },
+     {
+      "w": "Boston,",
+      "start": 0.56,
+      "end": 0.98
+     },
+     {
+      "w": "in",
+      "start": 0.98,
+      "end": 1.46
+     },
+     {
+      "w": "1839.",
+      "start": 1.46,
+      "end": 2.9
+     },
+     {
+      "w": "Newspaper",
+      "start": 2.9,
+      "end": 3.16
+     },
+     {
+      "w": "writers",
+      "start": 3.16,
+      "end": 3.72
+     },
+     {
+      "w": "there",
+      "start": 3.72,
+      "end": 4
+     },
+     {
+      "w": "loved",
+      "start": 4,
+      "end": 4.34
+     },
+     {
+      "w": "misspelling",
+      "start": 4.34,
+      "end": 4.9
+     },
+     {
+      "w": "things",
+      "start": 4.9,
+      "end": 5.28
+     },
+     {
+      "w": "on",
+      "start": 5.28,
+      "end": 5.46
+     },
+     {
+      "w": "purpose,",
+      "start": 5.46,
+      "end": 5.82
+     },
+     {
+      "w": "and",
+      "start": 6.13,
+      "end": 6.48
+     },
+     {
+      "w": "then",
+      "start": 6.48,
+      "end": 6.64
+     },
+     {
+      "w": "shortening",
+      "start": 6.64,
+      "end": 7.14
+     },
+     {
+      "w": "them.",
+      "start": 7.14,
+      "end": 7.32
+     }
+    ]
+   }
+  },
+  {
+   "id": "clipping",
+   "type": "clipping",
+   "vo": "One of those jokes was the letters O and K. Short for oll korrect. Meaning, you know, all correct.",
+   "props": {
+    "source": "RECREATION",
+    "date": "23 MAR 1839",
+    "headline": "BOSTON MORNING POST",
+    "body": "\"...would have the 'contribution box,' et ceteras, o.k., all correct, and cause the corks to fly, like sparks, upward.\"",
+    "highlight": "o.k.",
+    "stamp": "ALL CORRECT",
+    "note": "illustration: text as transcribed by Allen Walker Read"
+   },
+   "timing": {
+    "hash": "967b313a2e",
+    "audio": "vo/ok2/clipping.mp3",
+    "voEnd": 5.72,
+    "words": [
+     {
+      "w": "One",
+      "start": 0,
+      "end": 0.14
+     },
+     {
+      "w": "of",
+      "start": 0.14,
+      "end": 0.26
+     },
+     {
+      "w": "those",
+      "start": 0.26,
+      "end": 0.46
+     },
+     {
+      "w": "jokes",
+      "start": 0.46,
+      "end": 0.8
+     },
+     {
+      "w": "was",
+      "start": 0.8,
+      "end": 1.14
+     },
+     {
+      "w": "the",
+      "start": 1.14,
+      "end": 1.28
+     },
+     {
+      "w": "letters",
+      "start": 1.28,
+      "end": 1.5
+     },
+     {
+      "w": "O",
+      "start": 1.5,
+      "end": 1.84
+     },
+     {
+      "w": "and",
+      "start": 1.84,
+      "end": 2.04
+     },
+     {
+      "w": "K.",
+      "start": 2.04,
+      "end": 2.3
+     },
+     {
+      "w": "Short",
+      "start": 2.7,
+      "end": 2.96
+     },
+     {
+      "w": "for",
+      "start": 2.96,
+      "end": 3.2
+     },
+     {
+      "w": "oll",
+      "start": 3.2,
+      "end": 3.505
+     },
+     {
+      "w": "korrect.",
+      "start": 3.505,
+      "end": 4.32
+     },
+     {
+      "w": "Meaning,",
+      "start": 4.32,
+      "end": 4.64
+     },
+     {
+      "w": "you",
+      "start": 4.76,
+      "end": 4.9
+     },
+     {
+      "w": "know,",
+      "start": 4.9,
+      "end": 5.08
+     },
+     {
+      "w": "all",
+      "start": 5.28,
+      "end": 5.4
+     },
+     {
+      "w": "correct.",
+      "start": 5.4,
+      "end": 5.72
+     }
+    ]
+   }
+  },
+  {
+   "id": "others",
+   "type": "list",
+   "vo": "Other ones were O.W. for oll wright, and K.Y. for know yuse. Those died out. O.K. somehow did not.",
+   "props": {
+    "items": [
+     {
+      "big": "O.W.",
+      "small": "\"oll wright\"",
+      "fate": "gone",
+      "fateCue": "died"
+     },
+     {
+      "big": "K.Y.",
+      "small": "\"know yuse\"",
+      "fate": "gone",
+      "fateCue": "died"
+     },
+     {
+      "big": "O.K.",
+      "small": "\"oll korrect\"",
+      "fate": "still here",
+      "winner": true,
+      "fateCue": "somehow"
+     }
+    ]
+   },
+   "timing": {
+    "hash": "56495f141e",
+    "audio": "vo/ok2/others.mp3",
+    "voEnd": 6.6,
+    "words": [
+     {
+      "w": "Other",
+      "start": 0,
+      "end": 0.22
+     },
+     {
+      "w": "ones",
+      "start": 0.22,
+      "end": 0.46
+     },
+     {
+      "w": "were",
+      "start": 0.46,
+      "end": 0.7
+     },
+     {
+      "w": "O.W.",
+      "start": 0.7,
+      "end": 1.22
+     },
+     {
+      "w": "for",
+      "start": 1.22,
+      "end": 1.52
+     },
+     {
+      "w": "oll",
+      "start": 1.52,
+      "end": 1.784
+     },
+     {
+      "w": "wright,",
+      "start": 1.784,
+      "end": 2.4
+     },
+     {
+      "w": "and",
+      "start": 2.4,
+      "end": 2.5
+     },
+     {
+      "w": "K.Y.",
+      "start": 2.5,
+      "end": 3.04
+     },
+     {
+      "w": "for",
+      "start": 3.04,
+      "end": 3.2
+     },
+     {
+      "w": "know",
+      "start": 3.2,
+      "end": 3.644
+     },
+     {
+      "w": "yuse.",
+      "start": 3.644,
+      "end": 4.2
+     },
+     {
+      "w": "Those",
+      "start": 4.2,
+      "end": 4.38
+     },
+     {
+      "w": "died",
+      "start": 4.38,
+      "end": 4.68
+     },
+     {
+      "w": "out.",
+      "start": 4.68,
+      "end": 5
+     },
+     {
+      "w": "O.K.",
+      "start": 5,
+      "end": 5.74
+     },
+     {
+      "w": "somehow",
+      "start": 5.74,
+      "end": 6.18
+     },
+     {
+      "w": "did",
+      "start": 6.18,
+      "end": 6.34
+     },
+     {
+      "w": "not.",
+      "start": 6.34,
+      "end": 6.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "vanburen",
+   "type": "map",
+   "vo": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started O.K. Clubs.",
+   "props": {
+    "from": {
+     "label": "BOSTON",
+     "lat": 42.36,
+     "lon": -71.06
+    },
+    "focus": {
+     "label": "KINDERHOOK",
+     "year": "1840",
+     "lat": 42.4,
+     "lon": -73.7
+    },
+    "zoom": 6,
+    "route": true,
+    "tag": "\"OLD KINDERHOOK\" = O.K."
+   },
+   "timing": {
+    "hash": "4562900ffc",
+    "audio": "vo/ok2/vanburen.mp3",
+    "voEnd": 6.3,
+    "words": [
+     {
+      "w": "Then",
+      "start": 0,
+      "end": 0.26
+     },
+     {
+      "w": "came",
+      "start": 0.26,
+      "end": 0.48
+     },
+     {
+      "w": "1840.",
+      "start": 0.48,
+      "end": 2.1
+     },
+     {
+      "w": "President",
+      "start": 2.1,
+      "end": 2.1
+     },
+     {
+      "w": "Van",
+      "start": 2.1,
+      "end": 2.38
+     },
+     {
+      "w": "Buren",
+      "start": 2.38,
+      "end": 2.68
+     },
+     {
+      "w": "was",
+      "start": 2.68,
+      "end": 3
+     },
+     {
+      "w": "from",
+      "start": 3,
+      "end": 3.22
+     },
+     {
+      "w": "Kinderhook,",
+      "start": 3.22,
+      "end": 3.74
+     },
+     {
+      "w": "New",
+      "start": 3.92,
+      "end": 4.02
+     },
+     {
+      "w": "York,",
+      "start": 4.02,
+      "end": 4.32
+     },
+     {
+      "w": "and",
+      "start": 4.72,
+      "end": 4.84
+     },
+     {
+      "w": "his",
+      "start": 4.84,
+      "end": 5
+     },
+     {
+      "w": "fans",
+      "start": 5,
+      "end": 5.3
+     },
+     {
+      "w": "started",
+      "start": 5.3,
+      "end": 5.68
+     },
+     {
+      "w": "O.K.",
+      "start": 5.68,
+      "end": 6.04
+     },
+     {
+      "w": "Clubs.",
+      "start": 6.04,
+      "end": 6.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "type": "cutout",
+   "vo": "He lost that election. The word hung around anyway, and here we are.",
+   "props": {
+    "lines": [
+     "He lost.",
+     "The word stayed."
+    ],
+    "accent": [
+     "stayed."
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/gentleman.png",
+      "x": 230,
+      "y": 820,
+      "w": 660,
+      "rot": -2,
+      "at": 10,
+      "depth": 1
+     },
+     {
+      "src": "cutouts/button.png",
+      "x": 40,
+      "y": 760,
+      "w": 300,
+      "rot": -14,
+      "at": 34,
+      "depth": 1.4,
+      "seed": 4
+     },
+     {
+      "src": "cutouts/button.png",
+      "x": 790,
+      "y": 940,
+      "w": 240,
+      "rot": 13,
+      "at": 44,
+      "depth": 1.7,
+      "seed": 8,
+      "blur": 1
+     },
+     {
+      "src": "cutouts/button.png",
+      "x": 760,
+      "y": 690,
+      "w": 170,
+      "rot": 6,
+      "at": 54,
+      "depth": 0.8,
+      "seed": 12
+     }
+    ],
+    "stamp": {
+     "text": "LOST 1840",
+     "cue": "election",
+     "x": 150,
+     "y": 1060
+    }
+   },
+   "timing": {
+    "hash": "a042457cd5",
+    "audio": "vo/ok2/outro.mp3",
+    "voEnd": 3.88,
+    "words": [
+     {
+      "w": "He",
+      "start": 0,
+      "end": 0.18
+     },
+     {
+      "w": "lost",
+      "start": 0.18,
+      "end": 0.4
+     },
+     {
+      "w": "that",
+      "start": 0.4,
+      "end": 0.68
+     },
+     {
+      "w": "election.",
+      "start": 0.68,
+      "end": 1.1
+     },
+     {
+      "w": "The",
+      "start": 1.66,
+      "end": 1.76
+     },
+     {
+      "w": "word",
+      "start": 1.76,
+      "end": 1.94
+     },
+     {
+      "w": "hung",
+      "start": 1.94,
+      "end": 2.2
+     },
+     {
+      "w": "around",
+      "start": 2.2,
+      "end": 2.44
+     },
+     {
+      "w": "anyway,",
+      "start": 2.44,
+      "end": 2.78
+     },
+     {
+      "w": "and",
+      "start": 3.26,
+      "end": 3.34
+     },
+     {
+      "w": "here",
+      "start": 3.34,
+      "end": 3.52
+     },
+     {
+      "w": "we",
+      "start": 3.52,
+      "end": 3.68
+     },
+     {
+      "w": "are.",
+      "start": 3.68,
+      "end": 3.88
+     }
+    ]
+   }
+  }
+ ],
+ "pronounce": {
+  "1839": "eighteen thirty nine",
+  "1840": "eighteen forty",
+  "O.K.": "okay",
+  "O.W.": "oh double-you",
+  "K.Y.": "kay why"
+ }
+}

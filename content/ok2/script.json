@@ -1,0 +1,270 @@
+{
+  "slug": "ok2",
+  "title": "Why do we say OK? (v2)",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "provider": "kokoro",
+    "kokoro": {
+      "voice": "af_heart",
+      "speed": 1
+    }
+  },
+  "topic": "origin of a word",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "vo": "You say it like a hundred times a day. Okay. But where did that word even come from?",
+      "props": {
+        "kicker": "WHY DO WE SAY",
+        "lines": [
+          "O.K.?"
+        ],
+        "sub": "a hundred times a day",
+        "cutouts": [
+          {
+            "src": "cutouts/newspaper.png",
+            "x": 700,
+            "y": 70,
+            "w": 380,
+            "rot": 12,
+            "depth": 0.7,
+            "blur": 2,
+            "at": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "world",
+      "type": "world",
+      "vo": "People get it in Jakarta. They get it in Lagos too. Pretty much anywhere.",
+      "props": {
+        "pins": [
+          {
+            "label": "JAKARTA",
+            "lat": -6.2,
+            "lon": 106.8,
+            "cue": "jakarta",
+            "side": "b"
+          },
+          {
+            "label": "LAGOS",
+            "lat": 6.52,
+            "lon": 3.38,
+            "cue": "lagos",
+            "side": "l"
+          }
+        ],
+        "scatter": [
+          [
+            35.68,
+            139.69
+          ],
+          [
+            51.5,
+            -0.12
+          ],
+          [
+            -33.87,
+            151.2
+          ],
+          [
+            19.43,
+            -99.13
+          ],
+          [
+            28.61,
+            77.2
+          ],
+          [
+            30.04,
+            31.24
+          ],
+          [
+            55.75,
+            37.62
+          ],
+          [
+            -26.2,
+            28.04
+          ],
+          [
+            37.57,
+            126.98
+          ],
+          [
+            48.85,
+            2.35
+          ],
+          [
+            -12.05,
+            -77.04
+          ],
+          [
+            41,
+            29
+          ]
+        ],
+        "scatterCue": "anywhere",
+        "camCue": "anywhere",
+        "camTo": {
+          "lat": 42.3,
+          "lon": -71,
+          "zoom": 2.6
+        }
+      }
+    },
+    {
+      "id": "boston",
+      "type": "map",
+      "vo": "It starts in Boston, in 1839. Newspaper writers there loved misspelling things on purpose, and then shortening them.",
+      "props": {
+        "focus": {
+          "label": "BOSTON",
+          "year": "1839",
+          "lat": 42.36,
+          "lon": -71.06
+        },
+        "zoom": 5.5
+      }
+    },
+    {
+      "id": "clipping",
+      "type": "clipping",
+      "vo": "One of those jokes was the letters O and K. Short for oll korrect. Meaning, you know, all correct.",
+      "props": {
+        "source": "RECREATION",
+        "date": "23 MAR 1839",
+        "headline": "BOSTON MORNING POST",
+        "body": "\"...would have the 'contribution box,' et ceteras, o.k., all correct, and cause the corks to fly, like sparks, upward.\"",
+        "highlight": "o.k.",
+        "stamp": "ALL CORRECT",
+        "note": "illustration: text as transcribed by Allen Walker Read"
+      }
+    },
+    {
+      "id": "others",
+      "type": "list",
+      "vo": "Other ones were O.W. for oll wright, and K.Y. for know yuse. Those died out. O.K. somehow did not.",
+      "props": {
+        "items": [
+          {
+            "big": "O.W.",
+            "small": "\"oll wright\"",
+            "fate": "gone",
+            "fateCue": "died"
+          },
+          {
+            "big": "K.Y.",
+            "small": "\"know yuse\"",
+            "fate": "gone",
+            "fateCue": "died"
+          },
+          {
+            "big": "O.K.",
+            "small": "\"oll korrect\"",
+            "fate": "still here",
+            "winner": true,
+            "fateCue": "somehow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vanburen",
+      "type": "map",
+      "vo": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started O.K. Clubs.",
+      "props": {
+        "from": {
+          "label": "BOSTON",
+          "lat": 42.36,
+          "lon": -71.06
+        },
+        "focus": {
+          "label": "KINDERHOOK",
+          "year": "1840",
+          "lat": 42.4,
+          "lon": -73.7
+        },
+        "zoom": 6,
+        "route": true,
+        "tag": "\"OLD KINDERHOOK\" = O.K."
+      }
+    },
+    {
+      "id": "outro",
+      "type": "cutout",
+      "vo": "He lost that election. The word hung around anyway, and here we are.",
+      "props": {
+        "lines": [
+          "He lost.",
+          "The word stayed."
+        ],
+        "accent": [
+          "stayed."
+        ],
+        "size": 135,
+        "figures": [
+          {
+            "src": "cutouts/gentleman.png",
+            "x": 230,
+            "y": 820,
+            "w": 660,
+            "rot": -2,
+            "at": 10,
+            "depth": 1
+          },
+          {
+            "src": "cutouts/button.png",
+            "x": 40,
+            "y": 760,
+            "w": 300,
+            "rot": -14,
+            "at": 34,
+            "depth": 1.4,
+            "seed": 4
+          },
+          {
+            "src": "cutouts/button.png",
+            "x": 790,
+            "y": 940,
+            "w": 240,
+            "rot": 13,
+            "at": 44,
+            "depth": 1.7,
+            "seed": 8,
+            "blur": 1
+          },
+          {
+            "src": "cutouts/button.png",
+            "x": 760,
+            "y": 690,
+            "w": 170,
+            "rot": 6,
+            "at": 54,
+            "depth": 0.8,
+            "seed": 12
+          }
+        ],
+        "stamp": {
+          "text": "LOST 1840",
+          "cue": "election",
+          "x": 150,
+          "y": 1060
+        }
+      }
+    }
+  ],
+  "pronounce": {
+    "1839": "eighteen thirty nine",
+    "1840": "eighteen forty",
+    "O.K.": "okay",
+    "O.W.": "oh double-you",
+    "K.Y.": "kay why"
+  }
+}

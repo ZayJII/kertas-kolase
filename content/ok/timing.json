@@ -1,0 +1,568 @@
+{
+ "slug": "ok",
+ "voice": "kokoro:af_heart",
+ "scenes": {
+  "hook": {
+   "hash": "e4b44ce16e",
+   "audio": "vo/ok/hook.mp3",
+   "voEnd": 5.14,
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.16
+    },
+    {
+     "w": "say",
+     "start": 0.16,
+     "end": 0.42
+    },
+    {
+     "w": "it",
+     "start": 0.42,
+     "end": 0.6
+    },
+    {
+     "w": "like",
+     "start": 0.6,
+     "end": 0.78
+    },
+    {
+     "w": "a",
+     "start": 0.78,
+     "end": 0.92
+    },
+    {
+     "w": "hundred",
+     "start": 0.92,
+     "end": 1.24
+    },
+    {
+     "w": "times",
+     "start": 1.24,
+     "end": 1.56
+    },
+    {
+     "w": "a",
+     "start": 1.56,
+     "end": 1.74
+    },
+    {
+     "w": "day.",
+     "start": 1.74,
+     "end": 1.94
+    },
+    {
+     "w": "Okay.",
+     "start": 2.42,
+     "end": 2.82
+    },
+    {
+     "w": "But",
+     "start": 3.42,
+     "end": 3.62
+    },
+    {
+     "w": "where",
+     "start": 3.62,
+     "end": 3.74
+    },
+    {
+     "w": "did",
+     "start": 3.74,
+     "end": 3.88
+    },
+    {
+     "w": "that",
+     "start": 3.88,
+     "end": 4.06
+    },
+    {
+     "w": "word",
+     "start": 4.06,
+     "end": 4.32
+    },
+    {
+     "w": "even",
+     "start": 4.32,
+     "end": 4.6
+    },
+    {
+     "w": "come",
+     "start": 4.6,
+     "end": 4.88
+    },
+    {
+     "w": "from?",
+     "start": 4.88,
+     "end": 5.14
+    }
+   ]
+  },
+  "boston": {
+   "hash": "1009ce7af6",
+   "audio": "vo/ok/boston.mp3",
+   "voEnd": 8.34,
+   "words": [
+    {
+     "w": "It",
+     "start": 0,
+     "end": 0.12
+    },
+    {
+     "w": "starts",
+     "start": 0.12,
+     "end": 0.38
+    },
+    {
+     "w": "in",
+     "start": 0.38,
+     "end": 0.62
+    },
+    {
+     "w": "Boston,",
+     "start": 0.62,
+     "end": 1.04
+    },
+    {
+     "w": "in",
+     "start": 1.04,
+     "end": 1.6
+    },
+    {
+     "w": "1839.",
+     "start": 1.6,
+     "end": 3.9
+    },
+    {
+     "w": "Newspaper",
+     "start": 3.9,
+     "end": 4.14
+    },
+    {
+     "w": "writers",
+     "start": 4.14,
+     "end": 4.72
+    },
+    {
+     "w": "there",
+     "start": 4.72,
+     "end": 5
+    },
+    {
+     "w": "loved",
+     "start": 5,
+     "end": 5.34
+    },
+    {
+     "w": "misspelling",
+     "start": 5.34,
+     "end": 5.9
+    },
+    {
+     "w": "things",
+     "start": 5.9,
+     "end": 6.3
+    },
+    {
+     "w": "on",
+     "start": 6.3,
+     "end": 6.48
+    },
+    {
+     "w": "purpose,",
+     "start": 6.48,
+     "end": 6.82
+    },
+    {
+     "w": "and",
+     "start": 7.14,
+     "end": 7.48
+    },
+    {
+     "w": "then",
+     "start": 7.48,
+     "end": 7.64
+    },
+    {
+     "w": "shortening",
+     "start": 7.64,
+     "end": 8.16
+    },
+    {
+     "w": "them.",
+     "start": 8.16,
+     "end": 8.34
+    }
+   ]
+  },
+  "clipping": {
+   "hash": "73632838ae",
+   "audio": "vo/ok/clipping.mp3",
+   "voEnd": 5.72,
+   "words": [
+    {
+     "w": "One",
+     "start": 0,
+     "end": 0.14
+    },
+    {
+     "w": "of",
+     "start": 0.14,
+     "end": 0.26
+    },
+    {
+     "w": "those",
+     "start": 0.26,
+     "end": 0.46
+    },
+    {
+     "w": "jokes",
+     "start": 0.46,
+     "end": 0.8
+    },
+    {
+     "w": "was",
+     "start": 0.8,
+     "end": 1.14
+    },
+    {
+     "w": "the",
+     "start": 1.14,
+     "end": 1.28
+    },
+    {
+     "w": "letters",
+     "start": 1.28,
+     "end": 1.5
+    },
+    {
+     "w": "O",
+     "start": 1.5,
+     "end": 1.84
+    },
+    {
+     "w": "and",
+     "start": 1.84,
+     "end": 2.04
+    },
+    {
+     "w": "K.",
+     "start": 2.04,
+     "end": 2.3
+    },
+    {
+     "w": "Short",
+     "start": 2.7,
+     "end": 2.96
+    },
+    {
+     "w": "for",
+     "start": 2.96,
+     "end": 3.2
+    },
+    {
+     "w": "oll",
+     "start": 3.2,
+     "end": 3.505
+    },
+    {
+     "w": "korrect.",
+     "start": 3.505,
+     "end": 4.32
+    },
+    {
+     "w": "Meaning,",
+     "start": 4.32,
+     "end": 4.64
+    },
+    {
+     "w": "you",
+     "start": 4.76,
+     "end": 4.9
+    },
+    {
+     "w": "know,",
+     "start": 4.9,
+     "end": 5.08
+    },
+    {
+     "w": "all",
+     "start": 5.28,
+     "end": 5.4
+    },
+    {
+     "w": "correct.",
+     "start": 5.4,
+     "end": 5.72
+    }
+   ]
+  },
+  "others": {
+   "hash": "2822b7ff26",
+   "audio": "vo/ok/others.mp3",
+   "voEnd": 8.42,
+   "words": [
+    {
+     "w": "Other",
+     "start": 0,
+     "end": 0.28
+    },
+    {
+     "w": "ones",
+     "start": 0.28,
+     "end": 0.5
+    },
+    {
+     "w": "were",
+     "start": 0.5,
+     "end": 0.68
+    },
+    {
+     "w": "N.G.",
+     "start": 0.68,
+     "end": 1.96
+    },
+    {
+     "w": "for",
+     "start": 1.96,
+     "end": 2.04
+    },
+    {
+     "w": "no",
+     "start": 2.04,
+     "end": 2.24
+    },
+    {
+     "w": "go,",
+     "start": 2.24,
+     "end": 2.42
+    },
+    {
+     "w": "and",
+     "start": 2.42,
+     "end": 3.02
+    },
+    {
+     "w": "K.Y.",
+     "start": 3.02,
+     "end": 3.82
+    },
+    {
+     "w": "for",
+     "start": 3.82,
+     "end": 3.94
+    },
+    {
+     "w": "know",
+     "start": 3.94,
+     "end": 4.438
+    },
+    {
+     "w": "yuse.",
+     "start": 4.438,
+     "end": 5.06
+    },
+    {
+     "w": "Those",
+     "start": 5.06,
+     "end": 5.24
+    },
+    {
+     "w": "died",
+     "start": 5.24,
+     "end": 5.56
+    },
+    {
+     "w": "out.",
+     "start": 5.56,
+     "end": 5.88
+    },
+    {
+     "w": "O.K.",
+     "start": 5.88,
+     "end": 7.5
+    },
+    {
+     "w": "somehow",
+     "start": 7.5,
+     "end": 7.88
+    },
+    {
+     "w": "did",
+     "start": 7.88,
+     "end": 8.16
+    },
+    {
+     "w": "not.",
+     "start": 8.16,
+     "end": 8.42
+    }
+   ]
+  },
+  "vanburen": {
+   "hash": "79265d0fce",
+   "audio": "vo/ok/vanburen.mp3",
+   "voEnd": 7.96,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "w": "came",
+     "start": 0.22,
+     "end": 0.5
+    },
+    {
+     "w": "1840.",
+     "start": 0.5,
+     "end": 1.5
+    },
+    {
+     "w": "President",
+     "start": 2.66,
+     "end": 2.88
+    },
+    {
+     "w": "Van",
+     "start": 2.88,
+     "end": 3.18
+    },
+    {
+     "w": "Buren",
+     "start": 3.18,
+     "end": 3.48
+    },
+    {
+     "w": "was",
+     "start": 3.48,
+     "end": 3.76
+    },
+    {
+     "w": "from",
+     "start": 3.76,
+     "end": 3.96
+    },
+    {
+     "w": "Kinderhook,",
+     "start": 3.96,
+     "end": 4.4
+    },
+    {
+     "w": "New",
+     "start": 4.54,
+     "end": 4.62
+    },
+    {
+     "w": "York,",
+     "start": 4.62,
+     "end": 4.94
+    },
+    {
+     "w": "and",
+     "start": 5.38,
+     "end": 5.4
+    },
+    {
+     "w": "his",
+     "start": 5.4,
+     "end": 5.56
+    },
+    {
+     "w": "fans",
+     "start": 5.56,
+     "end": 5.84
+    },
+    {
+     "w": "started",
+     "start": 5.84,
+     "end": 6.22
+    },
+    {
+     "w": "O.K.",
+     "start": 6.22,
+     "end": 7.66
+    },
+    {
+     "w": "Clubs.",
+     "start": 7.66,
+     "end": 7.96
+    }
+   ]
+  },
+  "outro": {
+   "hash": "67dc5a1ab6",
+   "audio": "vo/ok/outro.mp3",
+   "voEnd": 3.88,
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.18
+    },
+    {
+     "w": "lost",
+     "start": 0.18,
+     "end": 0.4
+    },
+    {
+     "w": "that",
+     "start": 0.4,
+     "end": 0.68
+    },
+    {
+     "w": "election.",
+     "start": 0.68,
+     "end": 1.1
+    },
+    {
+     "w": "The",
+     "start": 1.66,
+     "end": 1.76
+    },
+    {
+     "w": "word",
+     "start": 1.76,
+     "end": 1.94
+    },
+    {
+     "w": "hung",
+     "start": 1.94,
+     "end": 2.2
+    },
+    {
+     "w": "around",
+     "start": 2.2,
+     "end": 2.44
+    },
+    {
+     "w": "anyway,",
+     "start": 2.44,
+     "end": 2.78
+    },
+    {
+     "w": "and",
+     "start": 3.26,
+     "end": 3.34
+    },
+    {
+     "w": "here",
+     "start": 3.34,
+     "end": 3.52
+    },
+    {
+     "w": "we",
+     "start": 3.52,
+     "end": 3.68
+    },
+    {
+     "w": "are.",
+     "start": 3.68,
+     "end": 3.88
+    }
+   ]
+  }
+ }
+}

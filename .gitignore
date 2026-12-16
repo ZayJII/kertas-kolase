@@ -1,0 +1,35 @@
+# dependencies and local environments
+node_modules
+.venv/
+.venv*/
+.venv-tts/
+
+# TTS / ML model weights (downloaded by scripts/setup-tts.sh)
+models/
+
+# renders, stills, logs
+out/
+*.log
+
+# generated voiceover caches (rebuilt by `npm run tts`)
+public/vo/
+content/**/vo/
+
+# large media caches / scratch renders (keep committed procedural
+# assets in public/sfx and public/music — those are small and required)
+*.mp4
+*.MP4
+
+# secrets
+.env
+.env.*
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
