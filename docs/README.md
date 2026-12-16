@@ -11,6 +11,7 @@ Read these from the root `README.md` first. This folder holds the rules.
 | `HUMANIZER.md` | wording rules: no dash punctuation, no AI-sounding phrasing |
 | `TTS.md` | Kokoro voice, speed, pronunciation, including `@` spoken as "at" |
 | `ASSETS.md` | stickers, real faces, licences, placement inside the frame |
+| `IMAGE-PROMPTS.md` | prompts for AI image generators: when to use them, palette, templates, steps after generation, checklist |
 | `BACKDROPS.md` | the six adaptive backdrops and how a scene picks one |
 | `STYLES.md` | the one look: cut-paper collage, palette, fonts |
 | `SOURCES.md` | fact sources for the reels |

@@ -71,7 +71,9 @@ for (const sc of s.scenes) {
 const root = path.resolve(import.meta.dirname, "..");
 const regPath = path.join(root, "assets", "cutouts.json");
 const reg = fs.existsSync(regPath) ? JSON.parse(fs.readFileSync(regPath, "utf8")) : {};
-const LICENCES = ["own", "public-domain", "cc0", "cc-by", "cc-by-sa", "permission"];
+const LICENCES = ["own", "public-domain", "cc0", "cc-by", "cc-by-sa", "permission", "ai-generated"];
+// ai-generated needs a note naming the tool, the date (YYYY-MM-DD) and the prompt file (docs/IMAGE-PROMPTS.md)
+const aiNoteOk = (rec) => { const n = String(rec.note ?? ""); return /tool\s*:\s*[^,;]+/i.test(n) && /\b\d{4}-\d{2}-\d{2}\b/.test(n) && /prompt\s*:\s*\S+\.(txt|md)\b/i.test(n); };
 for (const sc of s.scenes) for (const c of [...(sc.props?.cutouts ?? []), ...(sc.props?.figures ?? [])]) {
   const src = String(c.src ?? "");
   const file = src.startsWith("cutouts/") ? src.replace("cutouts/", "cutouts-cutpaper-art/") : src;
@@ -80,6 +82,7 @@ for (const sc of s.scenes) for (const c of [...(sc.props?.cutouts ?? []), ...(sc
   const rec = reg[name];
   if (!rec) errs.push(sc.id + ": sticker " + name + " has no licence record in assets/cutouts.json (docs/ASSETS.md)");
   else if (!LICENCES.includes(rec.license)) errs.push(sc.id + ": sticker " + name + " licence " + rec.license + " is not allowed (docs/ASSETS.md)");
+  else if (rec.license === "ai-generated" && !aiNoteOk(rec)) errs.push(sc.id + ": sticker " + name + " is ai-generated but its note does not name the tool, the date and the prompt file, e.g. 'tool: <generator>, 2026-12-17, prompt: assets/prompts/" + name + ".txt' (docs/IMAGE-PROMPTS.md)");
   // inside the 1080x1920 frame (PNG size from its header; the drop-in jitter is a few px, so allow 10)
   const png = path.join(root, "public", file);
   if (fs.existsSync(png) && typeof c.x === "number" && typeof c.y === "number" && typeof c.w === "number") {

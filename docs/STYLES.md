@@ -39,5 +39,7 @@ All four are Google Fonts under the SIL Open Font License, loaded with `@remotio
 
 Layout, fonts, captions, scene structure and timing come from the original pipeline. Narration is Kokoro only.
 
+New pictures from an AI image generator must follow this look. Prompts, palette words and the check against the existing stickers: docs/IMAGE-PROMPTS.md.
+
 ## Removed looks
 These came along in the copy from vox-reels and were removed so nothing mixes with the collage: blueprint (Coret Cetak Biru), the older torn-paper vox look, the older papercut variant, the karton (cardboard) variant, and the adaptive style pick between vox and blueprint (`scripts/style-choose.mjs`).

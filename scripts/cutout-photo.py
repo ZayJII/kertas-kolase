@@ -15,7 +15,8 @@ Writes:
   public/cutouts-cutpaper-art/<name>.png the flat cut-paper version that reels show (scripts/make-cutpaper-stickers.py, generic path)
   assets/cutouts.json                    one record per sticker: licence, source, author, date, how it was made
 
-Licence ids allowed (docs/ASSETS.md): own, public-domain, cc0, cc-by, cc-by-sa, permission (needs --note saying who allowed it).
+Licence ids allowed (docs/ASSETS.md): own, public-domain, cc0, cc-by, cc-by-sa, permission (needs --note saying who allowed it),
+ai-generated (needs --note naming the tool, the date and the prompt file, docs/IMAGE-PROMPTS.md).
 Anything else (unknown, a random download, cc-by-nc, cc-by-nd, editorial only) is refused.
 Real faces are always turned into flat paper pieces; the photo itself is never shown in a reel.
 """
@@ -26,7 +27,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-ALLOWED = ("own", "public-domain", "cc0", "cc-by", "cc-by-sa", "permission")
+ALLOWED = ("own", "public-domain", "cc0", "cc-by", "cc-by-sa", "permission", "ai-generated")
 NEEDS_CREDIT = ("cc-by", "cc-by-sa")
 
 def get_mask(img, how, model):
@@ -57,6 +58,11 @@ def main():
         sys.exit("refused: licence '%s' is not allowed. Allowed: %s (docs/ASSETS.md)" % (a.license, ", ".join(ALLOWED)))
     if lic == "permission" and not a.note:
         sys.exit("refused: --license permission needs --note saying who gave permission and when")
+    if lic == "ai-generated":
+        import re
+        n = a.note
+        if not (re.search(r"tool\s*:\s*[^,;]+", n, re.I) and re.search(r"\b\d{4}-\d{2}-\d{2}\b", n) and re.search(r"prompt\s*:\s*\S+\.(txt|md)\b", n, re.I)):
+            sys.exit("refused: --license ai-generated needs --note naming the tool, the date and the prompt file, e.g. 'tool: <generator>, 2026-12-17, prompt: assets/prompts/%s.txt' (docs/IMAGE-PROMPTS.md)" % a.name)
     if lic in NEEDS_CREDIT and not a.author:
         sys.exit("refused: %s needs --author for the credit line" % lic)
     if not a.name.replace("_", "").replace("-", "").isalnum():
