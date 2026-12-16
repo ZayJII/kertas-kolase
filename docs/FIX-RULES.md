@@ -2,7 +2,7 @@
 
 Written 16 Dec 2026 from the reel `at` ("Why is @ in every email address?"), including the finished video `out/at.mp4`. Another agent picking up this repo should read this before writing or checking a reel.
 
-`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames taken from the video when a video exists. Check the moment a stamp slams (it starts at 2.2x) and every moment a caption is on screen, not only the settled frame.
+`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames taken from the video when a video exists. Check the moment a stamp slams (a cutout stamp starts at 2.2x, a clipping stamp at 1.9x) and every moment a caption is on screen, not only the settled frame.
 
 Caption band: captions sit with `bottom = SAFE.bottom + 40` (SAFE.bottom is 380), so a one-line caption occupies about y 1378 to 1500 of the 1080x1920 frame. A wrapped second line grows upward from there. Keep stamps, stickers and titles out of that band, including while a stamp is at 2.2x.
 

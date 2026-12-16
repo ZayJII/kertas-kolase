@@ -56,7 +56,7 @@ Before building scenes, write `content/<slug>/storyboard.md`: one row per scene 
 
 Rules for a frame:
 - Layers back to front: backdrop, subject, foreground stickers, then text, captions and grain. Keep the middle third for the subject.
-- Text stays inside the safe zone: 220 px from the top, 380 px from the bottom, 70 px from the sides. Captions sit just above the bottom zone (about y 1380 to 1500), so cards, stamps and stickers keep clear of that band. Stacked cards end at least 660 px above the frame bottom.
+- Text stays inside the safe zone: 220 px from the top, 380 px from the bottom, 70 px from the sides. Captions sit just above the bottom zone (about y 1378 to 1500), so cards, stamps and stickers keep clear of that band. Stacked cards end at least 660 px above the frame bottom.
 - Stamps never cover a face, a note or a source line. A stamp belongs on a body, a card edge or empty paper.
 - Map labels must stay inside the map card. The map flips a side label that would run off the edge at the final camera position; still check the still.
 - No two scenes in a row with the same picture idea. Vary backdrops (the picker does this) and scene types.

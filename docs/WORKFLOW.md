@@ -72,4 +72,4 @@ Narration is always the local Kokoro-82M voice. `--silent` skips the audio and e
 Every reel is the digital cut-paper collage: adaptive cut-paper backdrops, layered paper shapes, slate teal and coral word chips, cream paper cards, fibre grain, lighter cut rims, soft shadows. There is no style or variant setting. See docs/STYLES.md.
 
 ## Revisions (from the article's fix-list idea)
-Keep a numbered list in `docs/FIXES-<slug>.md`, apply only those edits to `script.json`, re-run tts only if `vo` text changed (cached by hash), re-render.
+Keep a numbered list of the fixes, apply only those edits to `script.json`, re-run tts only if `vo` text changed (cached by hash), re-render. Layout problems found on a finished reel, and the rules that stop them, are recorded in `docs/FIX-RULES.md` (analysis before and after render: `docs/ANALYSIS.md`).

@@ -21,7 +21,7 @@ Read in this order before writing or checking a reel:
 7. `docs/ASSETS.md` before using any picture, and always before a real face.
 8. `content/README.md`: which reel is the reference, which is archived, which is a test.
 
-`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames from the video when a video exists. Check the stamp slam (it starts at 2.2x) and every moment a caption is on screen. The full procedure, with the exact stills and frames to take, is in `docs/ANALYSIS.md`. After a video exists, `npm run analyze -- <slug>` checks the file and builds a contact sheet.
+`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames from the video when a video exists. Check the stamp slam (a cutout stamp starts at 2.2x, a clipping stamp at 1.9x) and every moment a caption is on screen. The full procedure, with the exact stills and frames to take, is in `docs/ANALYSIS.md`. After a video exists, `npm run analyze -- <slug>` checks the file and builds a contact sheet.
 
 ## Folder map
 
@@ -50,7 +50,7 @@ Read in this order before writing or checking a reel:
 
 | slug | status | video |
 |---|---|---|
-| `ok2` | reference demo, "Why do we say OK?", 67.6 s | `out/ok2.mp4` exists locally |
+| `ok2` | reference demo, "Why do we say OK?", 67.57 s | `out/ok2.mp4` exists locally, but it is outdated: 42.87 s, from an older version of the script. Render a new one only when the user asks |
 | `at` | "Why is @ in every email address?", 9 scenes, 69.37 s | `out/at.mp4` exists locally, rendered 16 Dec 2026 |
 | `ok` | archived v1 of the OK topic, about 38 s, not for publishing | none |
 | `layout-test` | every scene type, silent timing, layout stills only | never published |
@@ -77,6 +77,7 @@ Needs Node 18+, Python 3.10+, and ffmpeg on PATH.
 
 ```bash
 npm install
+python3 -c "import PIL"   # Pillow, used by storyboard and analyze contact sheets (install with pip if missing)
 npm run textures          # regenerate textures/sfx/cutouts/music (already committed)
 bash scripts/setup-tts.sh # one-time: local TTS venv + Kokoro weights (~350 MB, gitignored)
 ```
@@ -139,3 +140,15 @@ Demo facts and source notes: `docs/SOURCES.md`. TTS details: `docs/TTS.md`.
 ## What is not in this repo
 
 `node_modules/`, `.venv*` (`.venv-tts`, `.venv-cutout`), `models/`, `out/` (renders, stills, storyboards), `public/vo/` (generated voice-over), `.env*`, and `__pycache__/` are gitignored. Keep the repo free of keys and of large media caches.
+
+What a fresh clone needs, and how to get it:
+
+| missing | needed for | how to get it |
+|---|---|---|
+| `node_modules/` | everything in Remotion | `npm install` |
+| Pillow for the system `python3` | `npm run storyboard`, `npm run analyze` (contact sheets) | install Pillow with pip if `python3 -c "import PIL"` fails |
+| `.venv-tts/`, `models/kokoro-v1.0.onnx`, `models/voices-v1.0.bin` | `npm run tts` | `bash scripts/setup-tts.sh` |
+| faster-whisper `small.en` model | word timings in `npm run tts` | downloaded on the first TTS run into `~/.cache/huggingface` |
+| `public/vo/<slug>/*.mp3` | video renders and listening | `npm run tts -- <slug>`. `timing.json` and `reel.json` are committed, so `npm run check`, stills and storyboards work without the audio |
+| `.venv-cutout/`, rembg model in `~/.rembg`, `models/face_detection_yunet_2023mar.onnx` | photo and face cut-outs only | `npm run setup:cutout` (see `docs/ASSETS.md`) |
+| `out/` | nothing, it is output | created by stills, storyboards, renders and `npm run analyze` |
