@@ -44,7 +44,7 @@ npm run studio                                  # live Remotion preview
 
 `render.mjs` refuses a video if any dash punctuation remains in narration or on-screen text, if the slop score is at or above the refuse line (`--allow-slop`), if reel.json is stale (`--allow-stale`), if the timeline is outside 55 to 70 s (`--allow-duration`), if the reel is archived or a test (`--allow-archived`), or if the timing is a silent estimate (`--allow-silent`). Stills are always allowed. Scene length is 0.2 s lead + narration + 0.25 s tail (`src/lib/durations.ts`).
 
-Before writing a new reel, read `docs/SCRIPT.md` (topic fit, script structure, storyboard) and, for any picture of a real person, `docs/ASSETS.md`.
+Before writing a new reel, read `docs/SCRIPT.md` (topic fit, script structure, storyboard), `docs/FIX-RULES.md` (layout problems found on the `at` reel and the rules that stop them), and, for any picture of a real person, `docs/ASSETS.md`.
 
 ## Text rules (humanizer)
 
