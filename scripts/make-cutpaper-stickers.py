@@ -4,7 +4,9 @@
 Reads the original sticker art in public/cutouts/*.png, splits each
 into flat colour regions, and redraws them as flat construction-paper pieces: muted retro palette, fine fibre grain,
 thin lighter cut rims and soft shadows between pieces. Output: public/cutouts-cutpaper-art/<name>.png, same size.
-public/cutouts is never written.
+public/cutouts is never written. The seven demo drawings have hand-tuned piece maps; every other file (a photo cut-out,
+a new drawing) goes through stylize_generic, which posterizes it into flat paper pieces in the house palette.
+Photos come in through scripts/cutout-photo.py, which also records the licence (docs/ASSETS.md).
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,7 +205,87 @@ def big(m, minpx):
     if n == 0: return m
     sz = ndimage.sum(m, lab, range(1, n + 1))
     return np.isin(lab, [i + 1 for i, v in enumerate(sz) if v >= minpx])
-def build_sticker(n):
+# ---- generic path: any sticker without a hand-tuned branch above (photos, new drawings) ----
+PALETTE = ["ink", "teal", "blue", "blueLight", "sage", "khaki", "coral", "mustard", "skin", "hair", "cream"]
+
+def kmeans(X, k, iters=12, seed=3):
+    rng = np.random.default_rng(seed)
+    C = X[rng.choice(len(X), k, replace=False)].astype(float)
+    for _ in range(iters):
+        d = ((X[:, None, :] - C[None]) ** 2).sum(-1)
+        lab = d.argmin(1)
+        for j in range(k):
+            if (lab == j).any(): C[j] = X[lab == j].mean(0)
+    return C, lab
+
+def nearest_paper(c):
+    """closest palette paper to an rgb colour (weighted rgb distance, luminance counts most)"""
+    best, bd = None, 1e18
+    for n in PALETTE:
+        p = np.array(CP[n], float)
+        d = 2 * (p[0] - c[0]) ** 2 + 4 * (p[1] - c[1]) ** 2 + 3 * (p[2] - c[2]) ** 2
+        if d < bd: best, bd = n, d
+    return best
+
+TONE_RAMP = ("ink", "teal", "skin", "cream")
+TONE_CUTS = (0.07, 0.42, 0.72)  # normalised brightness where one paper ends and the next starts
+
+def stylize_generic(A, k=9, minpx=None, tones=None):
+    """Posterize any RGBA cut-out into k flat construction-paper pieces in the house palette.
+    The opaque area becomes a cream backing piece (the white sticker rim of a real cut-out), every colour cluster
+    becomes one paper piece with a cut rim and shadow, biggest pieces first. Faces end up as flat paper shapes,
+    never photographic."""
+    H, W = A.shape[:2]; rgb = A[..., :3].astype(float); op = A[..., 3] > 128
+    minpx = minpx or max(40, int(op.sum() * 0.002))
+    # tones=None: decide from the picture (low colour = photo tonal cut); True/False forces it
+    photo = A.shape[0] * A.shape[1] > 0 and (sat(rgb)[op].mean() < 22 if tones is None else tones)
+    small = ndimage.median_filter(rgb, size=(7, 7, 1) if photo else (5, 5, 1))
+    if photo:
+        # black-and-white or washed-out photo: cut it by brightness bands instead of colour, dark to light,
+        # into a fixed tonal ramp of papers. Mid-light tones become skin paper, so faces stay readable.
+        L = ndimage.gaussian_filter(small.mean(-1), 2.0)
+        ramp = TONE_RAMP
+        lo, hi = np.percentile(L[op], [2, 98])
+        Ln = np.clip((L - lo) / max(hi - lo, 1), 0, 1)
+        lab = np.digitize(Ln, TONE_CUTS)
+        names = list(ramp)
+    else:
+        X = small[op]
+        if len(X) > 60000: X = X[np.random.default_rng(1).choice(len(X), 60000, replace=False)]
+        C, _ = kmeans(X, k)
+        d = ((small[..., None, :] - C[None, None]) ** 2).sum(-1); lab = d.argmin(-1)
+        names = [nearest_paper(c) for c in C]
+    # clusters that land on the same paper become one piece; then a majority vote over a blur
+    # removes speckle, so every region reads as one cut shape
+    uniq = sorted(set(names), key=names.index)
+    votes = np.stack([ndimage.gaussian_filter(np.isin(lab, [j for j, n in enumerate(names) if n == u]).astype(float), 3.0 if photo else 2.5) for u in uniq], -1)
+    paper = votes.argmax(-1)
+    cv = Canvas(H, W)
+    cv.piece(op, CP["cream"], shadow=False)
+    inner = ndimage.binary_erosion(op, iterations=6)
+    order = sorted(range(len(uniq)), key=lambda j: -int(((paper == j) & inner).sum()))
+    used = {}
+    for j in order:
+        m = (paper == j) & inner
+        m = big(ndimage.binary_opening(m, iterations=1), minpx)
+        if not m.any(): continue
+        used[uniq[j]] = int(m.sum())
+        cv.piece(m, CP[uniq[j]], rim=m.sum() > minpx * 4)
+    if photo:
+        # fine dark lines (eyes, brows, mouth, buttons) on the light papers, cut as small ink pieces on top
+        Lf = ndimage.gaussian_filter(rgb.mean(-1), 1.2)
+        local = Lf - ndimage.gaussian_filter(Lf, 9)
+        light = np.isin(paper, [uniq.index(n) for n in ("skin", "cream") if n in uniq])
+        feat = big(ndimage.binary_opening(light & inner & (local < -0.09 * max(hi - lo, 1)), iterations=1), max(12, minpx // 8))
+        if feat.any(): cv.piece(feat, CP["ink"], shadow=False, rim=False, soft=0.7); used["ink lines"] = int(feat.sum())
+    return cv.image(), used
+
+# hand-tuned pieces for the demo drawings made by scripts/make-cutouts.py; anything else goes through stylize_generic
+HAND = ("dress_long", "dress_sleeveless", "gentleman", "razor", "button", "magazine", "newspaper")
+
+def build_sticker(n, generic=False):
+    if generic or n not in HAND:
+        return stylize_generic(load(n))[0]
     A = load(n); H, W = A.shape[:2]; rgb = A[..., :3]
     op, border = split_border(A); inner = op & ~border
     L = lum(rgb); S = sat(rgb); R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
@@ -297,8 +379,13 @@ def build_sticker(n):
 
 
 if __name__ == "__main__":
+    # usage: make-cutpaper-stickers.py [name ...] [--generic] [--out DIR]
+    #   names default to every public/cutouts/*.png. --generic forces the generic stylizer (to preview it on a demo drawing).
+    args = sys.argv[1:]
+    generic = "--generic" in args
     out = os.path.join(ROOT, "cutouts-cutpaper-art")
+    if "--out" in args: out = os.path.abspath(os.path.join(os.path.dirname(HERE), args[args.index("--out") + 1])); args = [a for a in args if a not in ("--out", out)]
+    names = [a for a in args if not a.startswith("--") and not os.path.isabs(a) and "/" not in a] or [f[:-4] for f in sorted(os.listdir(os.path.join(ROOT, "cutouts"))) if f.endswith(".png")]
     os.makedirs(out, exist_ok=True)
-    names = sys.argv[1:] or [f[:-4] for f in sorted(os.listdir(os.path.join(ROOT, "cutouts"))) if f.endswith(".png")]
     for n in names:
-        build_sticker(n).save(os.path.join(out, f"{n}.png")); print(n)
+        build_sticker(n, generic).save(os.path.join(out, f"{n}.png")); print(n, "generic" if generic or n not in HAND else "hand-tuned")
