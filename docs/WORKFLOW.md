@@ -12,6 +12,13 @@ content/<slug>/script.json   <- you/assistant edit this only
         | node scripts/render.mjs <slug>                  final 1080x1920 -> out/<slug>.mp4
 ```
 
+
+## Duration (rule, 16 Dec 2026)
+
+A finished reel must be at least 55 seconds and at most 70 seconds.
+
+Judge this from the video timeline, not from word count. Each scene lasts 0.2 s lead + narration length + 0.25 s tail, and the narration length already includes pauses inside the voice. Sheet wipes and sound effects play during the scene and do not add time. Pick topics that fit this range. Do not judge fit from words alone.
+
 ## script.json
 ```json
 { "slug": "ok", "title": "...", "format": {"width":1080,"height":1920,"fps":30},

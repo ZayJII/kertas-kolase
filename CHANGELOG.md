@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (16 Dec 2026)
+- Duration rule: a finished reel is at least 55 seconds and at most 70 seconds, measured from the timeline (scene lead, narration including pauses, and tail), not from word count.
 - Fonts, poster condensed (user choice, option 4 of the font study): Anton replaces Archivo Black for titles, captions, kinetic words, map labels and stamps. Special Elite, Playfair Display 900 and Oswald stay. Hook title on a full width slate teal band with a coral strip below, cream letters, coral kicker. Captions on slate teal chips, active word on coral. Kinetic word chips slate teal, accent on coral. Recorded in docs/STYLES.md.
 
 ## kertas-kolase 0.2.0 (16 Dec 2026)
