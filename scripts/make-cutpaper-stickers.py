@@ -11,7 +11,6 @@ Photos come in through scripts/cutout-photo.py, which also records the licence (
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(HERE), "public")  # textures and cutouts live under public/
-os.chdir(ROOT)
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -195,7 +194,7 @@ class Canvas:
         return Image.fromarray(np.dstack([np.clip(s.rgb, 0, 255), np.clip(s.a * 255, 0, 255)]).astype(np.uint8), "RGBA")
 
 def load(n):
-    return np.asarray(Image.open(f"cutouts/{n}.png").convert("RGBA")).astype(int)
+    return np.asarray(Image.open(os.path.join(ROOT, "cutouts", n + ".png")).convert("RGBA")).astype(int)
 
 def lum(rgb): return rgb.mean(-1)
 def sat(rgb): return rgb.max(-1) - rgb.min(-1)

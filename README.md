@@ -72,7 +72,7 @@ Every scene also gets an adaptive cut-paper backdrop (night, city, desk, hills, 
 - **Maps**: `us-atlas` (US Census Bureau boundaries, ISC) and `world-atlas` (Natural Earth, public domain) via TopoJSON.
 - **Fonts**: Google Fonts, SIL Open Font License: Anton (titles and captions), Special Elite, Playfair Display, Oswald. Chosen 16 Dec 2026, see `docs/STYLES.md`.
 - **Textures, SFX, music, demo stickers**: generated in this repo (`scripts/make-*.py`); no third-party stock.
-- **Photo stickers**: only public domain, CC0, CC BY, CC BY-SA, own or with permission, recorded in `assets/cutouts.json` and turned into cut paper (`docs/ASSETS.md`). `vanburen_brady`: Mathew Brady studio, public domain, Wikimedia Commons. Background removal: rembg (MIT) with u2net_human_seg, in a separate `.venv-cutout`.
+- **Photo stickers**: only public domain, CC0, CC BY, CC BY-SA, own or with permission, recorded in `assets/cutouts.json` and turned into cut paper (`docs/ASSETS.md`). `vanburen_brady`: Mathew Brady studio, public domain, Wikimedia Commons. Background removal: rembg (MIT) with u2net_human_seg; face landmarks for portrait cut-outs: YuNet (OpenCV Zoo, MIT); both in a separate `.venv-cutout`.
 
 Demo facts and source notes: `docs/SOURCES.md`. TTS details: `docs/TTS.md`.
 

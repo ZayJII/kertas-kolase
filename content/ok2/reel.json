@@ -201,13 +201,7 @@
       29
      ]
     ],
-    "scatterCue": "anywhere",
-    "camCue": "anywhere",
-    "camTo": {
-     "lat": 42.3,
-     "lon": -71,
-     "zoom": 2.6
-    }
+    "scatterCue": "anywhere"
    },
    "timing": {
     "hash": "ee2d1fd8a6",
@@ -922,10 +916,10 @@
     "size": 135,
     "figures": [
      {
-      "src": "cutouts/gentleman.png",
-      "x": 400,
-      "y": 840,
-      "w": 600,
+      "src": "cutouts/vanburen_brady.png",
+      "x": 380,
+      "y": 810,
+      "w": 640,
       "rot": -2,
       "at": 10,
       "depth": 1
@@ -942,9 +936,9 @@
      },
      {
       "src": "cutouts/button.png",
-      "x": 860,
-      "y": 1210,
-      "w": 200,
+      "x": 810,
+      "y": 1230,
+      "w": 170,
       "rot": 13,
       "at": 44,
       "depth": 1.7,
@@ -953,9 +947,9 @@
      },
      {
       "src": "cutouts/button.png",
-      "x": 880,
-      "y": 700,
-      "w": 160,
+      "x": 830,
+      "y": 690,
+      "w": 150,
       "rot": 6,
       "at": 54,
       "depth": 0.8,

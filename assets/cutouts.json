@@ -59,8 +59,9 @@
   "license": "public-domain",
   "source": "https://commons.wikimedia.org/wiki/File:Martin_Van_Buren_by_Mathew_Brady_c1855-58.jpg",
   "author": "Mathew Brady (studio), c. 1855-58",
-  "note": "cropped to head and shoulders",
-  "made": "scripts/cutout-photo.py (rembg:u2net_human_seg, generic cut-paper, k=9)",
+  "note": "daguerreotype, cropped to head and shoulders",
+  "made": "scripts/cutout-photo.py (rembg:u2net_human_seg, portrait cut, crop 0,0,1,0.55)",
+  "original": "assets/originals/vanburen_brady.jpg",
   "added": "2026-12-16"
  }
 }

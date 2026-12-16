@@ -32,7 +32,7 @@ Scene length = narration length + 0.2 s lead + 0.25 s tail (min 1.8 s). Add `pro
 | type | props | notes |
 |---|---|---|
 | `hook` | `kicker`, `lines[]`, `sub`, `accentCue`, `size` | title on a slate teal band; marker sound on the cue word (no cue: at 2 s) |
-| `map` | `focus{label,lat,lon,year}`, `from{...}`, `zoom`, `route`, `tag`, `pinCue` | US paper-cut map, camera zoom, pin drops on the spoken place name |
+| `map` | `focus{label,lat,lon,year,side}`, `from{...,side}`, `zoom`, `route`, `tag`, `pinCue` | US paper-cut map, camera zoom, pin drops on the spoken place name. With `from`: start label right, destination label below (override with `side`); side labels flip if they would leave the map. The tag is centred at the bottom |
 | `clipping` | `source,date,headline,body,highlight,stamp,note,highlightCue,stampCue` | scissor-cut newspaper sheet, mustard marker highlight, coral stamp on the lower right edge (the note keeps to the left of it). Cues default to the highlight text and the stamp's last word. Keep real quotes verbatim or label as a recreation |
 | `list` | `items[{big,small,fate,winner,cue,fateCue}]`, `bigSize`, `gap` | cards fall in on the spoken word; losers get struck out, the winner turns mustard. The stack ends 660 px above the frame bottom, clear of the captions |
 | `chart` | `title,bars[{label,value,color,highlight}],max,unit,note,barCues[]` | paper-strip bar chart, bars grow on their cue words, circled highlight |
@@ -52,7 +52,7 @@ One look, the cut-paper collage (docs/STYLES.md): an adaptive cut-paper backdrop
 ## Cut-outs
 Scripts name a sticker `cutouts/<name>.png`; reels show its cut-paper version from `public/cutouts-cutpaper-art/`. Every sticker needs a licence record in `assets/cutouts.json` (`npm run check` fails without one).
 - Demo drawings: `npm run textures` draws `assets/green/`, keys them to `public/cutouts/`; `npm run stickers` makes the cut-paper set.
-- Anything else (a photo, a picture on green, a PNG with transparency): `.venv-cutout/bin/python3 scripts/cutout-photo.py in.png name --license ... --source ...`. It removes the background, cuts the picture into paper pieces, and writes the licence record. One-time setup: `npm run setup:cutout`.
+- Anything else (a photo, a picture on green, a PNG with transparency): `.venv-cutout/bin/python3 scripts/cutout-photo.py in.png name --license ... --source ...`. It removes the background, cuts the picture into paper pieces (portrait mode for faces), and writes the licence record. One-time setup: `npm run setup:cutout`.
 - Real faces only from public domain, CC0, CC BY, CC BY-SA, our own pictures or with permission. Rules: docs/ASSETS.md.
 
 ## Sound

@@ -4,6 +4,11 @@
 usage (run with the cut-out venv, see scripts/setup-cutout.sh):
   .venv-cutout/bin/python3 scripts/cutout-photo.py <image> <name> --license <id> --source <url or note> [--author "..."]
         [--mask auto|alpha|green|rembg] [--model u2net_human_seg] [--k 9] [--outline 16] [--note "..."]
+        [--crop x0,y0,x1,y1] [--portrait auto|on|off]
+
+  --crop     fractions of the picture to keep before cutting (0,0,1,0.55 = top 55%, head and shoulders)
+  --portrait auto (default): when a face is found, cut it with scripts/cutpaper_portrait.py so brows, eyes, nose,
+             mouth, hair and coat stay readable. off: the generic cut (fine for objects, bad for faces).
 
 Writes:
   public/cutouts/<name>.png              the keyed source (transparent background, cream sticker rim)
@@ -45,6 +50,7 @@ def main():
     ap.add_argument("--mask", default="auto", choices=["auto", "alpha", "green", "rembg"])
     ap.add_argument("--model", default="u2net_human_seg"); ap.add_argument("--k", type=int, default=9)
     ap.add_argument("--outline", type=int, default=16)
+    ap.add_argument("--crop", default=""); ap.add_argument("--portrait", default="auto", choices=["auto", "on", "off"])
     a = ap.parse_args()
     lic = a.license.lower()
     if lic not in ALLOWED:
@@ -55,7 +61,11 @@ def main():
         sys.exit("refused: %s needs --author for the credit line" % lic)
     if not a.name.replace("_", "").replace("-", "").isalnum():
         sys.exit("name must be letters, digits, _ or -")
-    img = Image.open(a.src)
+    src_abs = os.path.abspath(a.src)
+    img = Image.open(src_abs)
+    if a.crop:
+        x0, y0, x1, y1 = [float(v) for v in a.crop.split(",")]
+        W0, H0 = img.size; img = img.crop((int(x0 * W0), int(y0 * H0), int(x1 * W0), int(y1 * H0)))
     keyed, how = get_mask(img, a.mask, a.model)
     from chromakey import sticker
     al = np.asarray(keyed)[..., 3]
@@ -67,16 +77,25 @@ def main():
     keyed.save(src_out)
     import importlib
     mk = importlib.import_module("make-cutpaper-stickers")
-    art, used = mk.stylize_generic(np.asarray(keyed.convert("RGBA")).astype(int), k=a.k)
+    A = np.asarray(keyed.convert("RGBA"))
+    face = None
+    if a.portrait != "off":
+        from cutpaper_portrait import detect_face, stylize_portrait
+        face = detect_face(A)
+        if a.portrait == "on" and face is None: sys.exit("no face found: use --portrait off, or a sharper, more frontal picture")
+    if face:
+        art, used = stylize_portrait(A.astype(int), face, outline=a.outline); how += ", portrait cut"
+    else:
+        art, used = mk.stylize_generic(A.astype(int), k=a.k); how += ", generic cut k=" + str(a.k)
     art_out = os.path.join(REPO, "public", "cutouts-cutpaper-art", a.name + ".png")
     art.save(art_out)
     reg_path = os.path.join(REPO, "assets", "cutouts.json")
     reg = json.load(open(reg_path)) if os.path.exists(reg_path) else {}
     reg[a.name] = {"license": lic, "source": a.source, "author": a.author, "note": a.note,
-                   "made": "scripts/cutout-photo.py (" + how + ", generic cut-paper, k=" + str(a.k) + ")",
+                   "made": "scripts/cutout-photo.py (" + how + (", crop " + a.crop if a.crop else "") + ")", "original": os.path.relpath(src_abs, REPO) if src_abs.startswith(REPO) else a.src,
                    "added": datetime.date.today().isoformat()}
     json.dump(dict(sorted(reg.items())), open(reg_path, "w"), indent=1, ensure_ascii=False); open(reg_path, "a").write("\n")
-    print("ok", os.path.relpath(src_out, REPO), os.path.relpath(art_out, REPO), "papers:", ", ".join(used))
+    print("ok", os.path.relpath(src_out, REPO), os.path.relpath(art_out, REPO), used)
     print("use in script.json as: cutouts/" + a.name + ".png")
 
 if __name__ == "__main__":

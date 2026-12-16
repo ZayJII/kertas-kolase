@@ -53,7 +53,8 @@ const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
 const MapScene: React.FC<Ctx> = ({ p, timing, dur, fps }) => {
   const f: Place = p.focus, from: Place | undefined = p.from;
   const pinAt = cueFrame(timing.words, p.pinCue ?? (f.label ?? "").split(",")[0].toLowerCase().replace(/\s/g, ""), fps, 2.2);
-  const pins: Place[] = from ? [{ ...from, at: from.at ?? 6, side: "b" }, { ...f, at: pinAt, side: "l" }] : [{ ...f, at: pinAt, side: "r" }];
+  // with a route, the start label sits to the right and the destination label below its pin, so the two never stack
+  const pins: Place[] = from ? [{ ...from, at: from.at ?? 6, side: from.side ?? "r" }, { ...f, at: pinAt, side: f.side ?? "b" }] : [{ ...f, at: pinAt, side: f.side ?? "r" }];
   const z = p.zoom ?? 5.5;
   return (
     <Region top={SAFE.top} bottom={640}>
