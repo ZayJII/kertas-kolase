@@ -18,15 +18,14 @@
      "@ IN EVERY",
      "EMAIL?"
     ],
-    "sub": "yours too",
     "accentCue": "symbol",
     "cutouts": [
      {
       "src": "cutouts/at_envelope.png",
-      "x": 640,
-      "y": 70,
-      "w": 340,
-      "rot": 10,
+      "x": 40,
+      "y": 1530,
+      "w": 330,
+      "rot": -8,
       "depth": 0.7,
       "blur": 2,
       "at": 14
@@ -686,7 +685,7 @@
      "text": "@ = AT",
      "cue": "meant",
      "x": 150,
-     "y": 1190,
+     "y": 890,
      "size": 90,
      "rot": -8
     }
@@ -921,7 +920,7 @@
      "text": "SIDE BY SIDE",
      "cue": "sitting",
      "x": 300,
-     "y": 1190,
+     "y": 810,
      "size": 80,
      "rot": -6
     }
