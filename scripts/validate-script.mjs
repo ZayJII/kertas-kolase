@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lints a script JSON: structure, humanizer slop score and dashes, reel.json freshness, timeline length (55 to 70 s),
-// cue words that the narration never says, and sticker files plus their licence record (docs/SCRIPT.md, docs/ASSETS.md).
+// cue words that the narration never says, and sticker files, their licence record and their place inside the frame (docs/SCRIPT.md, docs/ASSETS.md).
 import fs from "node:fs";
 import path from "node:path";
 import { analyzeScript, formatReport, loadReelFor } from "./humanize.mjs";
@@ -80,6 +80,13 @@ for (const sc of s.scenes) for (const c of [...(sc.props?.cutouts ?? []), ...(sc
   const rec = reg[name];
   if (!rec) errs.push(sc.id + ": sticker " + name + " has no licence record in assets/cutouts.json (docs/ASSETS.md)");
   else if (!LICENCES.includes(rec.license)) errs.push(sc.id + ": sticker " + name + " licence " + rec.license + " is not allowed (docs/ASSETS.md)");
+  // inside the 1080x1920 frame (PNG size from its header; the drop-in jitter is a few px, so allow 10)
+  const png = path.join(root, "public", file);
+  if (fs.existsSync(png) && typeof c.x === "number" && typeof c.y === "number" && typeof c.w === "number") {
+    const hd = fs.readFileSync(png).subarray(16, 24);
+    const h = c.w * hd.readUInt32BE(4) / hd.readUInt32BE(0);
+    if (c.x < -10 || c.y < -10 || c.x + c.w > 1090 || c.y + h > 1930) warns.push(sc.id + ": sticker " + name + " at x " + c.x + ", y " + c.y + ", w " + c.w + " hangs off the 1080x1920 frame (keep stickers inside, docs/ASSETS.md)");
+  }
 }
 
 if (report.dashErrors.length) errs.push("dash punctuation left in narration or on-screen text. Use a comma or a period (docs/HUMANIZER.md).");

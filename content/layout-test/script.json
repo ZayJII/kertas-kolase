@@ -31,7 +31,7 @@
         "cutouts": [
           {
             "src": "cutouts/magazine.png",
-            "x": -40,
+            "x": 30,
             "y": 80,
             "w": 330,
             "rot": -10,

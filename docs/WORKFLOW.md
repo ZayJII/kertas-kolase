@@ -31,12 +31,12 @@ Scene length = narration length + 0.2 s lead + 0.25 s tail (min 1.8 s). Add `pro
 ## Scene types and props
 | type | props | notes |
 |---|---|---|
-| `hook` | `kicker`, `lines[]`, `sub`, `accentCue`, `size` | title on a slate teal band; marker sound on the cue word (no cue: at 2 s) |
+| `hook` | `kicker`, `lines[]`, `sub`, `accentCue`, `size` | title on a slate teal band; the `sub` chip slaps down in place at 1 s; marker sound on the cue word (no cue: at 2 s) |
 | `map` | `focus{label,lat,lon,year,side}`, `from{...,side}`, `zoom`, `route`, `tag`, `pinCue` | US paper-cut map, camera zoom, pin drops on the spoken place name. With `from`: start label right, destination label below (override with `side`; a label below the pin keeps its year clear of the tilted label); side labels flip if they would leave the map. The tag is centred at the bottom |
 | `clipping` | `source,date,headline,body,highlight,stamp,note,highlightCue,stampCue` | scissor-cut newspaper sheet, mustard marker highlight, coral stamp on the lower right edge (the note keeps to the left of it). Cues default to the highlight text and the stamp's last word. Keep real quotes verbatim or label as a recreation |
 | `list` | `items[{big,small,fate,winner,cue,fateCue}]`, `bigSize`, `gap` | cards fall in on the spoken word; losers get struck out, the winner turns mustard. The stack ends 660 px above the frame bottom, clear of the captions |
 | `chart` | `title,bars[{label,value,color,highlight}],max,unit,note,barCues[]` | paper-strip bar chart, bars grow on their cue words, circled highlight |
-| `text` | `lines[]`, `cues[]`, `accent[]`, `footer` | kinetic word chips; line i drops on `cues[i]` (default: its first word). Each line is clipped to its own band and a word shows only once it is inside that band, so a line never crosses the line above it |
+| `text` | `lines[]`, `cues[]`, `accent[]`, `footer` | kinetic word chips; line i drops on `cues[i]` (default: its first word). Each line is clipped to its own band and a word shows only once it is inside that band, so a line never crosses the line above it. Words in `accent[]` (written as in the line, with its punctuation) are coral chips. The `footer` chip slaps down in place once the last headline word has landed |
 | `world` | `pins[{label,lat,lon,cue,side}]`, `scatter[[lat,lon]]`, `scatterCue`, `camCue`, `camFrom`, `camTo` | Natural Earth world map (dark), pins pop on spoken names, dot burst on a cue, camera pushes to `camTo` (no `camTo`: it holds the whole world) |
 | `cutout` | `lines[]`, `cues[]`, `accent[]`, `size`, `figures[{src,x,y,w,rot,depth,cue,at,blur,flip}]`, `stamp{text,cue,x,y,size,rot}` | cut-paper stickers fall in with parallax depth, stamp slams with thud + shake. Never put the stamp over a face |
 

@@ -43,7 +43,8 @@ const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
           <span style={{ display: "inline-block", padding: "0 20px" }}>{l}</span>
         </div>
       ))}
-      {p.sub && <div style={{ fontFamily: fonts.typewriter, fontSize: 52, marginTop: 50, background: CP.cream, padding: "8px 24px", boxShadow: CP_SHADOW_SMALL, transform: `rotate(2deg) translateY(${(1 - fall(frame, fps, 30)) * 800}px)` }}>{p.sub}</div>}
+      {/* the sub line slaps down in place (it used to rise 800 px from below, waiting half visible at the frame bottom and crossing the captions) */}
+      {p.sub && <div style={{ fontFamily: fonts.typewriter, fontSize: 52, marginTop: 50, background: CP.cream, padding: "8px 24px", boxShadow: CP_SHADOW_SMALL, transform: `rotate(2deg) scale(${1.5 - 0.5 * fall(frame, fps, 30)})`, opacity: frame >= 30 ? 1 : 0 }}>{p.sub}</div>}
       <Sfx name="slap" at={10} volume={0.5} /><Sfx name="marker" at={cue} volume={0.45} />
     </Region>
   );
@@ -127,16 +128,18 @@ const ChartScene: React.FC<Ctx> = ({ p, timing, fps }) => {
   return <Region top={SAFE.top} bottom={560}><BarChart title={p.title} bars={p.bars} max={p.max} unit={p.unit} note={p.note} starts={starts} /></Region>;
 };
 
-const TextScene: React.FC<Ctx> = ({ p, timing, fps }) => {
+const TextScene: React.FC<Ctx> = ({ p, timing, dur, fps }) => {
   const frame = useCurrentFrame();
   const lines: string[] = p.lines ?? [];
+  const starts = lines.map((l, i) => cueFrame(timing.words, lineCue(p, l, i), fps, 0.5 + i * 1.5));
+  // The footer slaps down in place once the last headline word has landed. It used to rise 800 px from below at a fixed
+  // frame 60: it waited half visible at the frame bottom, crossed the captions, and in a late-cued scene came before the headline.
+  const lastWord = lines.length ? starts[lines.length - 1] + (lines[lines.length - 1].split(" ").length - 1) * 6 : 0;
+  const footerAt = Math.max(12, Math.min(lastWord + 10, dur - 30));
   return (
     <Region top={SAFE.top + 60} bottom={600}>
-      {lines.map((l, i) => {
-        const at = cueFrame(timing.words, lineCue(p, l, i), fps, 0.5 + i * 1.5);
-        return <div key={i} style={{ marginBottom: 30 }}><KineticText words={l.split(" ")} start={at} every={6} size={170} /></div>;
-      })}
-      {p.footer && <div style={{ marginTop: 40, fontFamily: fonts.typewriter, fontSize: 46, background: C.ink, color: C.white, padding: "8px 26px", transform: `rotate(-2deg) translateY(${(1 - fall(frame, fps, 60)) * 800}px)` }}>{p.footer}</div>}
+      {lines.map((l, i) => <div key={i} style={{ marginBottom: 30 }}><KineticText words={l.split(" ")} start={starts[i]} every={6} size={170} accent={p.accent ?? []} /></div>)}
+      {p.footer && <div style={{ marginTop: 40, fontFamily: fonts.typewriter, fontSize: 46, background: C.ink, color: C.white, padding: "8px 26px", transform: `rotate(-2deg) scale(${1.5 - 0.5 * fall(frame, fps, footerAt)})`, opacity: frame >= footerAt ? 1 : 0 }}>{p.footer}</div>}
     </Region>
   );
 };

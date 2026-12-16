@@ -9,6 +9,9 @@ import { CP, CP_SHADOW_SMALL, cpRect, CpFibre } from "../cutpaper/CutPaper";
  * and words drop in from just above that band, so lines never pass over each other.
  * A word is hidden until it has fully entered its band, so it slides down whole inside its own line instead of showing a sliced edge.
  * Words drop in one at a time as scissor-cut construction-paper chips (stop-motion, not smooth). */
+/** A word only shows once it has (nearly) landed, about 6 frames into its fall, so it starts LAND frames early and shows on its cue, not 0.2 s after it. */
+const LAND = 4;
+
 export const KineticText: React.FC<{
   words: string[]; start?: number; every?: number; size?: number; accent?: string[]; align?: "center" | "flex-start";
   style?: React.CSSProperties;
@@ -27,7 +30,7 @@ export const KineticText: React.FC<{
     <div style={{ display: "flex", flexWrap: "wrap", gap: size * 0.1, justifyContent: align, ...style }}>
       {words.map((w, i) => {
         const r = rng(hashStr(w) + i * 13);
-        const t = fall(frame, fps, start + i * every);
+        const t = fall(frame, fps, start - LAND + i * every);
         const isAccent = accent.includes(w);
         // Poster condensed: slate teal chips with cream letters, accent words on coral.
         const bg = isAccent ? CP.coral : CP.teal;
