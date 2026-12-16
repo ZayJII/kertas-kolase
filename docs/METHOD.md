@@ -55,7 +55,7 @@ FAQ numbers: first reel ~1 day / 9 versions; Opus follows steps closely and bare
 
 ## 3. Our own research / inference [OWN]
 These are our additions, not claims from the article:
-- **Look vocabulary:** cut-paper pieces with scissor-cut edges, lighter rims and soft drop shadows, ransom-note word chips, yellow marker highlights over archival clippings,
+- **Look vocabulary:** cut-paper pieces with scissor-cut edges, lighter rims and soft drop shadows, ransom-note word chips, mustard marker highlights over archival clippings,
   red stamps, map zooms with a pin dropping in, bar charts built from paper strips, halftone dots, and 8 to 12 fps "boiling" grain.
 - **Stop-motion = hold poses.** Quantise animation to 8 to 15 fps while the render stays 30 fps, and add tiny seeded wobble per held pose.
   Elements "fall" in with a bouncy spring evaluated on the quantised clock.
