@@ -1,3 +1,5 @@
+> Archive. Not needed for any task. Agents read ../../AGENTS.md only.
+
 # Docs index
 
 Read these from the root `README.md` first. This folder holds the rules.

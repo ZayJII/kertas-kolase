@@ -1,10 +1,10 @@
 # Topic, script and storyboard rules
 
-Rules of 16 Dec 2026. They sit on top of the duration rule, the humanizer (docs/HUMANIZER.md) and the pronunciation rules (docs/TTS.md).
+Topic, length, script and storyboard details. Rules and checks: AGENTS.md.
 
 ## 1. Length: 55 to 70 seconds of timeline
 
-A finished reel runs at least 55 s and at most 70 s. Measure the timeline, never the word count.
+A finished reel runs 55 to 70 s of timeline (AGENTS.md). How the timeline is built:
 
 - Each scene lasts 0.2 s lead + narration length + 0.25 s tail, at least 1.8 s, rounded up to whole frames. The narration length already holds the pauses inside the voice. Sheet wipes and sound effects play inside a scene and add nothing. The numbers live in `src/lib/durations.ts` and are used by Remotion, `npm run check` and `render.mjs` alike.
 - `npm run check -- <slug>` prints `timeline NN.NN s` once `npm run tts` has run, and fails outside 55 to 70 s. `npm run tts -- <slug> --silent` gives an estimate before the voice exists; trust only the real Kokoro run.
@@ -45,7 +45,7 @@ Writing rules:
 - Say each date and name the way it should sound, and add anything Kokoro might misread to the script's `pronounce` map (ok2: `Read` is spoken "Reed").
 - Every visual cue word (`pinCue`, `fateCue`, `cues`, `stamp.cue`, ...) must be a word the narration actually says. `npm run check` warns when a cue is never said, because the visual then fires at a fixed time.
 - On-screen text agrees with the narration (ok2 `lost`: VO "stuck around", screen "The word stuck.").
-- Humanizer rules apply to narration and every on-screen string: no dashes as punctuation, no "X isn't Y, it's Z", no tidy triplets, no poetic closers, no stock openers. One question per scene is plenty.
+- Wording follows the humanizer (docs/HUMANIZER.md). One question per scene is plenty.
 - End on a fact or a dry callback, not a moral.
 
 ## 4. Storyboard: one rough frame per scene
@@ -62,12 +62,3 @@ Rules for a frame:
 - No two scenes in a row with the same picture idea. Vary backdrops (the picker does this) and scene types.
 
 Then check it with real frames: `npm run storyboard -- <slug>` renders one still per scene at 68% of the scene and tiles them into `out/<slug>-storyboard.jpg`. Look at it before any video render. For a late detail (stamps, winners), take a single still with `node scripts/render.mjs <slug> --stills=<id>@0.95`.
-
-## 5. Order of work
-
-1. Topic check (section 2) and sources into docs/SOURCES.md.
-2. Script (section 3) in `content/<slug>/script.json`, plus `storyboard.md`.
-3. `npm run check -- <slug>`, fix humanizer findings.
-4. `npm run tts -- <slug>`, then `npm run check` again for the timeline length.
-5. `npm run storyboard -- <slug>`, fix layout, repeat.
-6. Video render only when the user asks for it.

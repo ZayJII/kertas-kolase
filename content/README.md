@@ -1,6 +1,6 @@
 # Content
 
-One folder per reel: `script.json` (the only file you edit), plus generated `timing.json` and `reel.json` (`npm run tts`). A `storyboard.md` per reel is the rough plan (docs/SCRIPT.md).
+One folder per reel: `script.json` (the only file you edit), plus generated `timing.json` and `reel.json` (`npm run tts`). A `storyboard.md` per reel is the rough plan (docs/SCRIPT.md). Rules: AGENTS.md.
 
 | slug | status | what it is |
 |---|---|---|

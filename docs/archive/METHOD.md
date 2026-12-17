@@ -1,6 +1,8 @@
+> Archive. Not needed for any task. Agents read ../../AGENTS.md only.
+
 # The method behind kertas-kolase
 
-kertas-kolase follows the workflow from a guide on "vox-style" reels (named after the Vox explainer look). The guide and its wording are quoted below as the source; the look in this repo is our own digital cut-paper collage (docs/STYLES.md), not a copy of Vox. House rules that came later live in docs/SCRIPT.md (topic, script, storyboard), docs/ASSETS.md (faces and licences), docs/HUMANIZER.md and docs/TTS.md.
+kertas-kolase follows the workflow from a guide on "vox-style" reels (named after the Vox explainer look). The guide and its wording are quoted below as the source; the look in this repo is our own digital cut-paper collage (../STYLES.md), not a copy of Vox. House rules that came later live in ../SCRIPT.md (topic, script, storyboard), ../ASSETS.md (faces and licences), ../HUMANIZER.md and ../TTS.md.
 
 Legend used below:
 - **[ARTICLE]** read directly from Naomi Metzger's X Article "how i make vox-style reels with claude (step by step)", posted 16 Nov 2026
@@ -71,10 +73,10 @@ These are our additions, not claims from the article:
 ## 4. How this project maps to the steps
 | Article step | Here |
 |---|---|
-| 1 study references | `docs/METHOD.md` look vocabulary; frame-sampling is done by hand (`ffmpeg -vf fps=4`) when you have reference files |
-| 2-3 story + facts | topic check and script structure in `docs/SCRIPT.md`; write `content/<slug>/script.json`; keep sources in `docs/SOURCES.md` |
+| 1 study references | `METHOD.md` look vocabulary; frame-sampling is done by hand (`ffmpeg -vf fps=4`) when you have reference files |
+| 2-3 story + facts | topic check and script structure in `../SCRIPT.md`; write `content/<slug>/script.json`; keep sources in `../SOURCES.md` |
 | 4 PM chat | the assistant keeps `script.json` as the locked brief; notes become a numbered list applied to it |
 | 5 audio first | `npm run tts -- <slug>` (Kokoro, local and free) |
-| 6-7 layers + images | storyboard first (`content/<slug>/storyboard.md`, `npm run storyboard`); React components in `src/components`; stickers from code or licensed pictures cut into paper (`docs/ASSETS.md`) |
+| 6-7 layers + images | storyboard first (`content/<slug>/storyboard.md`, `npm run storyboard`); React components in `src/components`; stickers from code or licensed pictures cut into paper (`../ASSETS.md`) |
 | 8-9 low-quality first, batch notes | `node scripts/render.mjs <slug> --draft` and `--stills=` |
 | 10 final | `node scripts/render.mjs <slug>` |

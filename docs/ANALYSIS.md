@@ -2,11 +2,10 @@
 
 How to check a reel so a video render rarely has to be redone. One full render takes about 19 minutes, a still takes seconds. So the check before render is strict, and the check after render is short.
 
-Written 17 Dec 2026. Companion files: docs/SCRIPT.md (topic, script, storyboard), docs/FIX-RULES.md (layout problems found on the at reel), docs/TTS.md (pronunciation).
+Written 17 Dec 2026. The condensed checklists are in AGENTS.md; this file has the detail.
 
 Two facts to keep in mind:
 
-- npm run check does not see overlaps. A clean check is not a visual pass.
 - The storyboard takes one still per scene at 68% of the scene. A stamp that slams late, or a caption that sits on a title, can be missed there. That is why the late stills and the slam stills below exist.
 
 ## Scene timing, and how to hit one frame with a still

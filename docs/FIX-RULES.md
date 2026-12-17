@@ -1,8 +1,6 @@
 # Fix rules for the next reel
 
-Written 16 Dec 2026 from the reel `at` ("Why is @ in every email address?"), including the finished video `out/at.mp4`. Another agent picking up this repo should read this before writing or checking a reel.
-
-`npm run check` does not see overlaps. A clean check is not a visual pass. Look at stills, and at frames taken from the video when a video exists. Check the moment a stamp slams (a cutout stamp starts at 2.2x, a clipping stamp at 1.9x) and every moment a caption is on screen, not only the settled frame.
+Written 16 Dec 2026 from the reel `at` ("Why is @ in every email address?"), including the finished video `out/at.mp4`. Layout findings from finished reels are recorded here as problem, fix, rule. The condensed checks are in AGENTS.md.
 
 Caption band: captions sit with `bottom = SAFE.bottom + 40` (SAFE.bottom is 380), so a one-line caption occupies about y 1378 to 1500 of the 1080x1920 frame. A wrapped second line grows upward from there. Keep stamps, stickers and titles out of that band, including while a stamp is at 2.2x.
 
@@ -61,7 +59,4 @@ These are still in `out/at.mp4`. Do not treat them as accepted.
 ## Also kept from making `at`
 
 - A disputed origin stays disputed. The narration says people still argue, and the list has no winner and no struck card. Do not state one origin of `@` as fact. Sources: `docs/SOURCES.md`.
-- Timeline is measured from the timeline, 55 to 70 s. `at` is 69.37 s, only 0.63 s under the limit. Leave room under 70 s when adding a beat.
-- No video of a `kertas-kolase` reel unless the user asks for that video. Stills are allowed.
-- This repo is private on GitHub. Pushing to master is allowed, no force push. Keep it separate from other projects.
-- How to check a reel before and after render: `docs/ANALYSIS.md`.
+- `at` is 69.37 s, only 0.63 s under the 70 s limit. Leave room under 70 s when adding a beat.

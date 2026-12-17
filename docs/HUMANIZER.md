@@ -40,8 +40,8 @@ Each finding has points. The script score is the worst scene, plus 2 for each ex
 
 | points | level | render |
 |---|---|---|
-| 0–7 | clean | go |
-| 8–19 | warn | go, with a warning |
+| 0 to 7 | clean | go |
+| 8 to 19 | warn | go, with a warning |
 | 20+ | refuse | exit 1 unless `--allow-slop` |
 
 Typical weights: contrast-reveal 12, dash punctuation 8, poetic closer 4, stock phrase / puffery 4, vocab word 3, triplet / stock hook / extra questions 3, uniform or all-long sentences 2.
@@ -56,7 +56,7 @@ Use this when `--fix` leaves findings, or when writing a new script. Paste the f
 Rewrite the narration below so it sounds like a person talking out loud, not an article or a model.
 
 Rules:
-- Casual spoken phrasing. Contractions are fine. Varied sentence length: mix a short beat (3–6 words) with a longer one.
+- Casual spoken phrasing. Contractions are fine. Varied sentence length: mix a short beat (3 to 6 words) with a longer one.
 - No em dashes or en dashes, and no hyphen used as a dash. Use a comma, a period, or "and".
 - The same punctuation and phrasing rules apply to on-screen text (titles, clippings, labels, captions).
 - No contrast tricks: "it's not X, it's Y", "not just X, but Y", "X isn't Y, it's Z", or Indonesian "bukan X, tapi Z" / "tidak hanya X, melainkan Y".
