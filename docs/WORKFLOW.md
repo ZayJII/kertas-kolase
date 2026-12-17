@@ -27,7 +27,7 @@ Any scene also accepts `cutouts[{src,x,y,w,rot,depth,at,blur}]`: stickers layere
 `clipping` types its `body` out with typewriter sounds; the `highlight` phrase is marked after it has been typed.
 
 Other regions: swap `public/geo/states-10m.json` and the projection in `src/components/MapZoom.tsx` (e.g. a world topojson with `geoNaturalEarth1`).
-New scene type: add a component in `src/scenes/index.tsx`, register it in `registry`, add the name to `TYPES` in `scripts/validate-script.mjs`.
+New scene type: add a component in `src/scenes/index.tsx`, register it in `registry`, add the name to `TYPES` in `scripts/validate.mjs`, and model its layout in `scripts/layout-check.mjs` with a fixture.
 
 ## Look and feel layers (automatic on every scene)
 One look, the cut-paper collage (docs/STYLES.md): an adaptive cut-paper backdrop per scene (docs/BACKDROPS.md), camera push-in + drift (15 fps ticks), light vignette, VO captions with pop, light fibre grain, cut-paper sheets sliding between scenes, music bed ducked low under VO.

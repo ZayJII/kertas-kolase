@@ -11,7 +11,7 @@ Voice settings in script.json: `"voice": {"provider": "kokoro", "kokoro": {"voic
 1. The pronunciation step turns the narration into speakable text: the `pronounce` map in script.json first, then the general rules in `scripts/pronounce.py` (`O.K.` -> `okay`, `1839` -> `eighteen thirty nine`, `10x` -> `ten times`). See Pronunciation below.
 2. Kokoro speaks sentence by sentence: questions a little slower with a longer pause, exclamations a bit quicker, one or two word lines slower for weight, pauses sized by punctuation.
 3. Word timings: Kokoro returns none, so the audio is force-aligned with faster-whisper (small.en, int8) and matched back to the script words (difflib). Unmatched words are interpolated. The demos align 100% of words.
-4. Output: mp3 per scene, `timing.json` and `reel.json` (script + timing). Scenes are cached by a hash of the text, the Kokoro settings and the pronunciation map.
+4. Output: mp3 per scene, `timing.json` and `reel.json` (script + timing), then the pronunciation check by ear (below). Scenes are cached by a hash of the text, the Kokoro settings and the pronunciation map.
 
 ## Pronunciation
 
@@ -51,6 +51,16 @@ Checks and preview:
 - `python3 scripts/pronounce.py --script ok2` prints each scene's narration and the text sent to Kokoro.
 
 Cache (VERSION is 2 since the @ rule; ok2's spoken text did not change, but its next `npm run tts -- ok2` re-voices the scenes once): `VERSION` in `scripts/pronounce.py` is part of the scene cache key in `tts.mjs`. Bump it when a rule changes the spoken text, so the next `npm run tts -- <slug>` re-voices the scenes. Existing VO files are not touched until then.
+
+## Pronunciation by ear (`scripts/asr-check.py`, added 17 Dec 2026)
+
+npm run tts ends with it; `npm run asr -- <slug>` runs it alone (`--compare-only` re-judges stored transcripts after a rule change). Local only: faster-whisper small.en (int8, deterministic: temperature 0, no conditioning) and espeak-ng phonemes from .venv-tts. It transcribes every scene whose audio changed, compares the spoken text with what it heard by sound, and writes `content/<slug>/asr.json` (committed). npm run validate reports each issue as pron-asr and a missing or stale file as asr-missing; it never transcribes.
+
+- A differing block passes when its joined phonemes are similar enough (SIMILAR 0.6) after merging vowels and voicing, so respellings and homophones pass ("know yuse", "Read" as Reed).
+- Scenes with a number get a second pass with a prompt that makes the recogniser write numbers as words; only number blocks are judged from it, because the plain pass writes digits and hides "one eight three nine" for 1839.
+- Always an issue: a dropped negation ("didn't" heard as "did"), and spelled letters heard as an ordinary word (BBN heard as "Bibbon").
+- Evidence and self test: `npm run asr:selftest` (test/asr/cases.json): Kokoro-voiced misreads (skipped @, year digit by digit, acronym as a word, dropped negation, dropped number word) are caught, and every scene of at, ok2, hello and ok passes. Cost about 15 s per reel on 4 threads.
+- It cannot hear stress, a vowel that is only a little off, or a name the recogniser does not know. Listen to any scene it flags.
 
 ## Small machines
 The target is a VM with about 1.5 CPU and 6 GB RAM. `KK_THREADS` (default 2) caps the alignment and ONNX threads. The Kokoro and Whisper models together stay well under 2 GB of RAM. Run TTS and rendering one after the other, never together (render.mjs uses one worker unless `KK_CONCURRENCY` is set).

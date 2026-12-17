@@ -1,52 +1,103 @@
 {
  "at-bad": [
-  "hook:sub-repeat",
-  "typewriter:stamp-caption",
-  "typewriter:stamp-subject",
-  "pick:stamp-caption",
   "first:stamp-caption",
+  "hook:sub-repeat",
+  "pick:late-cue",
+  "pick:stamp-caption",
   "shop:late-cue",
-  "pick:late-cue"
+  "theories:empty-stage",
+  "typewriter:stamp-caption",
+  "typewriter:stamp-subject"
  ],
  "at-before-fix": [
-  "typewriter:stamp-caption",
-  "typewriter:stamp-subject",
+  "pick:late-cue",
+  "pick:stamp-busy",
   "shop:late-cue",
-  "pick:late-cue"
+  "theories:empty-stage",
+  "typewriter:stamp-caption",
+  "typewriter:stamp-subject"
  ],
  "ok2-before-fix": [
+  "clipping:late-cue",
+  "guesses:empty-stage",
   "hook:sub-repeat",
-  "clipping:late-cue"
+  "others:card-top",
+  "world:late-cue"
  ],
  "at-fixed": [
+  "pick:late-cue",
+  "pick:stamp-busy",
   "shop:late-cue",
-  "pick:late-cue"
+  "theories:empty-stage",
+  "typewriter:stamp-safe"
  ],
  "ok2-fixed": [
-  "clipping:late-cue"
+  "clipping:late-cue",
+  "guesses:empty-stage",
+  "others:card-top",
+  "world:late-cue"
  ],
  "at": [
+  "pick:late-cue",
+  "pick:stamp-busy",
   "shop:late-cue",
-  "pick:late-cue"
+  "theories:empty-stage",
+  "typewriter:stamp-safe"
  ],
  "ok2": [
-  "clipping:late-cue"
+  "clipping:late-cue",
+  "guesses:empty-stage",
+  "others:card-top",
+  "world:late-cue"
  ],
  "hello-before-fix": [
   "bell:headline-sticker",
   "girls:headline-sticker",
+  "girls:late-cue",
+  "girls:stamp-busy",
   "letter:late-cue",
   "rivals:late-cue",
   "rivals:late-cue",
-  "girls:late-cue"
+  "spread:empty-stage"
  ],
  "hello-bad": [
-  "hook:title-side",
   "bell:sticker-caption",
-  "letter:stamp-text",
-  "rivals:card-caption",
   "girls:stamp-dark",
-  "outro:text-caption"
+  "hook:title-side",
+  "letter:stamp-text",
+  "outro:text-caption",
+  "rivals:card-caption",
+  "rivals:card-top"
  ],
- "hello": []
+ "hello": [],
+ "checks-bad": [
+  "caption-wide:caption-wide",
+  "card-top:card-caption",
+  "card-top:card-top",
+  "chart-fit:chart-fit",
+  "chart-fit:chart-fit",
+  "clip-caption:card-top",
+  "clip-caption:clip-caption",
+  "empty-chart:empty-stage",
+  "empty-list:empty-stage",
+  "empty-list:static",
+  "footer-side:footer-side",
+  "headline-side:headline-side",
+  "late-figure:late-cue",
+  "late-typing:late-cue",
+  "list-fit:list-fit",
+  "map-camera:map-camera",
+  "map-clip:map-clip",
+  "map-edge:map-clip",
+  "map-edge:map-side",
+  "map-overlap:map-overlap",
+  "stamp-busy:stamp-busy",
+  "stamp-frame:stamp-frame",
+  "stamp-frame:stamp-subject",
+  "stamp-headline:stamp-headline",
+  "stamp-safe:stamp-safe",
+  "static:static",
+  "tag-side:tag-side"
+ ],
+ "checks-good": []
 }

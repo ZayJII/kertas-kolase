@@ -4,7 +4,7 @@
 // Reads content/<slug>/script.json, writes public/vo/<slug>/<scene>.mp3, content/<slug>/timing.json and content/<slug>/reel.json
 // (script + timing).
 // Voice: script.voice.kokoro = { voice: "af_heart" | "af_bella" | "am_michael" | "bf_emma" ..., speed }.
-// Word timings come from forced alignment (faster-whisper) inside scripts/say_local.py.
+// Word timings come from forced alignment (faster-whisper) inside scripts/say_local.py. Then scripts/asr-check.py checks pronunciation.
 // Run it on its own, not while a render is running (the box it targets has about 1.5 CPU and 6 GB RAM).
 // --silent: no audio, estimated word timing. Only for layout passes; a finished reel always uses the Kokoro audio.
 import fs from "node:fs";
@@ -62,3 +62,10 @@ delete merged.voice;
 delete merged.style; delete merged.styleWhy; delete merged.variant; // single look: no style choice
 fs.writeFileSync(path.join(root, "content", slug, "reel.json"), JSON.stringify(merged, null, 1));
 console.log("reel props written: content/" + slug + "/reel.json");
+
+// pronunciation check by ear: transcribes the scenes whose audio changed and compares (scripts/asr-check.py, content/<slug>/asr.json).
+// npm run validate only reads that file, so it stays fast.
+if (!silent) {
+  try { execFileSync(path.join(root, ".venv-tts", "bin", "python3"), [path.join(root, "scripts", "asr-check.py"), slug], { stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, KK_THREADS: (process.env.KK_THREADS ?? process.env.VOX_THREADS) ?? "2" } }); }
+  catch { console.error("asr check failed: run npm run asr -- " + slug); }
+}

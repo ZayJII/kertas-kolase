@@ -1,0 +1,2418 @@
+{
+ "slug": "checks-bad",
+ "title": "synthetic fixtures, one scene per check",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "status": "test",
+ "scenes": [
+  {
+   "id": "caption-wide",
+   "type": "text",
+   "vo": "That was counterrevolutionaries talking, apparently, all day long.",
+   "props": {
+    "lines": [
+     "Rebels",
+     "talk."
+    ],
+    "cues": [
+     "that",
+     "talking"
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 5.635,
+    "words": [
+     {
+      "w": "That",
+      "start": 0.25,
+      "end": 0.63
+     },
+     {
+      "w": "was",
+      "start": 0.67,
+      "end": 0.995
+     },
+     {
+      "w": "counterrevolutionaries",
+      "start": 1.035,
+      "end": 2.405
+     },
+     {
+      "w": "talking,",
+      "start": 2.445,
+      "end": 3.045
+     },
+     {
+      "w": "apparently,",
+      "start": 3.265,
+      "end": 4.03
+     },
+     {
+      "w": "all",
+      "start": 4.25,
+      "end": 4.575
+     },
+     {
+      "w": "day",
+      "start": 4.615,
+      "end": 4.94
+     },
+     {
+      "w": "long.",
+      "start": 4.98,
+      "end": 5.415
+     }
+    ]
+   }
+  },
+  {
+   "id": "empty-list",
+   "type": "list",
+   "vo": "For a hundred years nobody really knew where it came from, so people guessed. Some said Choctaw. Others said a biscuit.",
+   "props": {
+    "items": [
+     {
+      "big": "CHOCTAW",
+      "small": "\"a word\"",
+      "cue": "choctaw"
+     },
+     {
+      "big": "BISCUIT",
+      "small": "\"a brand\"",
+      "cue": "biscuit"
+     }
+    ],
+    "bigSize": 120
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 10.615,
+    "words": [
+     {
+      "w": "For",
+      "start": 0.25,
+      "end": 0.575
+     },
+     {
+      "w": "a",
+      "start": 0.615,
+      "end": 0.83
+     },
+     {
+      "w": "hundred",
+      "start": 0.87,
+      "end": 1.415
+     },
+     {
+      "w": "years",
+      "start": 1.455,
+      "end": 1.89
+     },
+     {
+      "w": "nobody",
+      "start": 1.93,
+      "end": 2.42
+     },
+     {
+      "w": "really",
+      "start": 2.46,
+      "end": 2.95
+     },
+     {
+      "w": "knew",
+      "start": 2.99,
+      "end": 3.37
+     },
+     {
+      "w": "where",
+      "start": 3.41,
+      "end": 3.845
+     },
+     {
+      "w": "it",
+      "start": 3.885,
+      "end": 4.155
+     },
+     {
+      "w": "came",
+      "start": 4.195,
+      "end": 4.575
+     },
+     {
+      "w": "from,",
+      "start": 4.615,
+      "end": 5.05
+     },
+     {
+      "w": "so",
+      "start": 5.27,
+      "end": 5.54
+     },
+     {
+      "w": "people",
+      "start": 5.58,
+      "end": 6.07
+     },
+     {
+      "w": "guessed.",
+      "start": 6.11,
+      "end": 6.71
+     },
+     {
+      "w": "Some",
+      "start": 6.93,
+      "end": 7.31
+     },
+     {
+      "w": "said",
+      "start": 7.35,
+      "end": 7.73
+     },
+     {
+      "w": "Choctaw.",
+      "start": 7.77,
+      "end": 8.37
+     },
+     {
+      "w": "Others",
+      "start": 8.59,
+      "end": 9.08
+     },
+     {
+      "w": "said",
+      "start": 9.12,
+      "end": 9.5
+     },
+     {
+      "w": "a",
+      "start": 9.54,
+      "end": 9.755
+     },
+     {
+      "w": "biscuit.",
+      "start": 9.795,
+      "end": 10.395
+     }
+    ]
+   }
+  },
+  {
+   "id": "empty-chart",
+   "type": "chart",
+   "vo": "There were about fifty thousand phones at first, and by the year 1880 a lot more came. Then 1900 had over a million.",
+   "props": {
+    "title": "PHONES (THOUSANDS)",
+    "bars": [
+     {
+      "label": "1880",
+      "value": 50
+     },
+     {
+      "label": "1900",
+      "value": 1400,
+      "highlight": true
+     }
+    ],
+    "max": 1500,
+    "barCues": [
+     "1880",
+     "1900"
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 10.56,
+    "words": [
+     {
+      "w": "There",
+      "start": 0.25,
+      "end": 0.685
+     },
+     {
+      "w": "were",
+      "start": 0.725,
+      "end": 1.105
+     },
+     {
+      "w": "about",
+      "start": 1.145,
+      "end": 1.58
+     },
+     {
+      "w": "fifty",
+      "start": 1.62,
+      "end": 2.055
+     },
+     {
+      "w": "thousand",
+      "start": 2.095,
+      "end": 2.695
+     },
+     {
+      "w": "phones",
+      "start": 2.735,
+      "end": 3.225
+     },
+     {
+      "w": "at",
+      "start": 3.265,
+      "end": 3.535
+     },
+     {
+      "w": "first,",
+      "start": 3.575,
+      "end": 4.065
+     },
+     {
+      "w": "and",
+      "start": 4.285,
+      "end": 4.61
+     },
+     {
+      "w": "by",
+      "start": 4.65,
+      "end": 4.92
+     },
+     {
+      "w": "the",
+      "start": 4.96,
+      "end": 5.285
+     },
+     {
+      "w": "year",
+      "start": 5.325,
+      "end": 5.705
+     },
+     {
+      "w": "1880",
+      "start": 5.745,
+      "end": 6.125
+     },
+     {
+      "w": "a",
+      "start": 6.165,
+      "end": 6.38
+     },
+     {
+      "w": "lot",
+      "start": 6.42,
+      "end": 6.745
+     },
+     {
+      "w": "more",
+      "start": 6.785,
+      "end": 7.165
+     },
+     {
+      "w": "came.",
+      "start": 7.205,
+      "end": 7.64
+     },
+     {
+      "w": "Then",
+      "start": 7.86,
+      "end": 8.24
+     },
+     {
+      "w": "1900",
+      "start": 8.28,
+      "end": 8.66
+     },
+     {
+      "w": "had",
+      "start": 8.7,
+      "end": 9.025
+     },
+     {
+      "w": "over",
+      "start": 9.065,
+      "end": 9.445
+     },
+     {
+      "w": "a",
+      "start": 9.485,
+      "end": 9.7
+     },
+     {
+      "w": "million.",
+      "start": 9.74,
+      "end": 10.34
+     }
+    ]
+   }
+  },
+  {
+   "id": "static",
+   "type": "text",
+   "vo": "Still here. This line runs on for a while so the scene lasts long enough to see every part of it settle on the screen. This line runs on for a while so the scene lasts long enough to see every part of it settle on the screen.",
+   "props": {
+    "lines": [
+     "Still",
+     "here."
+    ],
+    "cues": [
+     "still",
+     "here"
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 20.18,
+    "words": [
+     {
+      "w": "Still",
+      "start": 0.25,
+      "end": 0.685
+     },
+     {
+      "w": "here.",
+      "start": 0.725,
+      "end": 1.16
+     },
+     {
+      "w": "This",
+      "start": 1.38,
+      "end": 1.76
+     },
+     {
+      "w": "line",
+      "start": 1.8,
+      "end": 2.18
+     },
+     {
+      "w": "runs",
+      "start": 2.22,
+      "end": 2.6
+     },
+     {
+      "w": "on",
+      "start": 2.64,
+      "end": 2.91
+     },
+     {
+      "w": "for",
+      "start": 2.95,
+      "end": 3.275
+     },
+     {
+      "w": "a",
+      "start": 3.315,
+      "end": 3.53
+     },
+     {
+      "w": "while",
+      "start": 3.57,
+      "end": 4.005
+     },
+     {
+      "w": "so",
+      "start": 4.045,
+      "end": 4.315
+     },
+     {
+      "w": "the",
+      "start": 4.355,
+      "end": 4.68
+     },
+     {
+      "w": "scene",
+      "start": 4.72,
+      "end": 5.155
+     },
+     {
+      "w": "lasts",
+      "start": 5.195,
+      "end": 5.63
+     },
+     {
+      "w": "long",
+      "start": 5.67,
+      "end": 6.05
+     },
+     {
+      "w": "enough",
+      "start": 6.09,
+      "end": 6.58
+     },
+     {
+      "w": "to",
+      "start": 6.62,
+      "end": 6.89
+     },
+     {
+      "w": "see",
+      "start": 6.93,
+      "end": 7.255
+     },
+     {
+      "w": "every",
+      "start": 7.295,
+      "end": 7.73
+     },
+     {
+      "w": "part",
+      "start": 7.77,
+      "end": 8.15
+     },
+     {
+      "w": "of",
+      "start": 8.19,
+      "end": 8.46
+     },
+     {
+      "w": "it",
+      "start": 8.5,
+      "end": 8.77
+     },
+     {
+      "w": "settle",
+      "start": 8.81,
+      "end": 9.3
+     },
+     {
+      "w": "on",
+      "start": 9.34,
+      "end": 9.61
+     },
+     {
+      "w": "the",
+      "start": 9.65,
+      "end": 9.975
+     },
+     {
+      "w": "screen.",
+      "start": 10.015,
+      "end": 10.56
+     },
+     {
+      "w": "This",
+      "start": 10.78,
+      "end": 11.16
+     },
+     {
+      "w": "line",
+      "start": 11.2,
+      "end": 11.58
+     },
+     {
+      "w": "runs",
+      "start": 11.62,
+      "end": 12
+     },
+     {
+      "w": "on",
+      "start": 12.04,
+      "end": 12.31
+     },
+     {
+      "w": "for",
+      "start": 12.35,
+      "end": 12.675
+     },
+     {
+      "w": "a",
+      "start": 12.715,
+      "end": 12.93
+     },
+     {
+      "w": "while",
+      "start": 12.97,
+      "end": 13.405
+     },
+     {
+      "w": "so",
+      "start": 13.445,
+      "end": 13.715
+     },
+     {
+      "w": "the",
+      "start": 13.755,
+      "end": 14.08
+     },
+     {
+      "w": "scene",
+      "start": 14.12,
+      "end": 14.555
+     },
+     {
+      "w": "lasts",
+      "start": 14.595,
+      "end": 15.03
+     },
+     {
+      "w": "long",
+      "start": 15.07,
+      "end": 15.45
+     },
+     {
+      "w": "enough",
+      "start": 15.49,
+      "end": 15.98
+     },
+     {
+      "w": "to",
+      "start": 16.02,
+      "end": 16.29
+     },
+     {
+      "w": "see",
+      "start": 16.33,
+      "end": 16.655
+     },
+     {
+      "w": "every",
+      "start": 16.695,
+      "end": 17.13
+     },
+     {
+      "w": "part",
+      "start": 17.17,
+      "end": 17.55
+     },
+     {
+      "w": "of",
+      "start": 17.59,
+      "end": 17.86
+     },
+     {
+      "w": "it",
+      "start": 17.9,
+      "end": 18.17
+     },
+     {
+      "w": "settle",
+      "start": 18.21,
+      "end": 18.7
+     },
+     {
+      "w": "on",
+      "start": 18.74,
+      "end": 19.01
+     },
+     {
+      "w": "the",
+      "start": 19.05,
+      "end": 19.375
+     },
+     {
+      "w": "screen.",
+      "start": 19.415,
+      "end": 19.96
+     }
+    ]
+   }
+  },
+  {
+   "id": "headline-side",
+   "type": "text",
+   "vo": "It was extraordinary, people said, and then it was just normal for everyone after that.",
+   "props": {
+    "lines": [
+     "Extraordinary."
+    ],
+    "cues": [
+     "extraordinary"
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.805,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "was",
+      "start": 0.56,
+      "end": 0.885
+     },
+     {
+      "w": "extraordinary,",
+      "start": 0.925,
+      "end": 1.855
+     },
+     {
+      "w": "people",
+      "start": 2.075,
+      "end": 2.565
+     },
+     {
+      "w": "said,",
+      "start": 2.605,
+      "end": 3.04
+     },
+     {
+      "w": "and",
+      "start": 3.26,
+      "end": 3.585
+     },
+     {
+      "w": "then",
+      "start": 3.625,
+      "end": 4.005
+     },
+     {
+      "w": "it",
+      "start": 4.045,
+      "end": 4.315
+     },
+     {
+      "w": "was",
+      "start": 4.355,
+      "end": 4.68
+     },
+     {
+      "w": "just",
+      "start": 4.72,
+      "end": 5.1
+     },
+     {
+      "w": "normal",
+      "start": 5.14,
+      "end": 5.63
+     },
+     {
+      "w": "for",
+      "start": 5.67,
+      "end": 5.995
+     },
+     {
+      "w": "everyone",
+      "start": 6.035,
+      "end": 6.635
+     },
+     {
+      "w": "after",
+      "start": 6.675,
+      "end": 7.11
+     },
+     {
+      "w": "that.",
+      "start": 7.15,
+      "end": 7.585
+     }
+    ]
+   }
+  },
+  {
+   "id": "footer-side",
+   "type": "text",
+   "vo": "It was odd, people said, and then it was just normal for everyone after that.",
+   "props": {
+    "lines": [
+     "Odd."
+    ],
+    "cues": [
+     "odd"
+    ],
+    "footer": "first printed in a Boston paper in March 1839"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.255,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "was",
+      "start": 0.56,
+      "end": 0.885
+     },
+     {
+      "w": "odd,",
+      "start": 0.925,
+      "end": 1.305
+     },
+     {
+      "w": "people",
+      "start": 1.525,
+      "end": 2.015
+     },
+     {
+      "w": "said,",
+      "start": 2.055,
+      "end": 2.49
+     },
+     {
+      "w": "and",
+      "start": 2.71,
+      "end": 3.035
+     },
+     {
+      "w": "then",
+      "start": 3.075,
+      "end": 3.455
+     },
+     {
+      "w": "it",
+      "start": 3.495,
+      "end": 3.765
+     },
+     {
+      "w": "was",
+      "start": 3.805,
+      "end": 4.13
+     },
+     {
+      "w": "just",
+      "start": 4.17,
+      "end": 4.55
+     },
+     {
+      "w": "normal",
+      "start": 4.59,
+      "end": 5.08
+     },
+     {
+      "w": "for",
+      "start": 5.12,
+      "end": 5.445
+     },
+     {
+      "w": "everyone",
+      "start": 5.485,
+      "end": 6.085
+     },
+     {
+      "w": "after",
+      "start": 6.125,
+      "end": 6.56
+     },
+     {
+      "w": "that.",
+      "start": 6.6,
+      "end": 7.035
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamp-headline",
+   "type": "cutout",
+   "vo": "Business used it a lot. So by the late 1800s, some typewriters gave it its own key.",
+   "props": {
+    "lines": [
+     "Its own",
+     "key."
+    ],
+    "cues": [
+     "late",
+     "own"
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/at_keycap.png",
+      "x": 330,
+      "y": 800,
+      "w": 420,
+      "at": 10,
+      "depth": 1,
+      "rot": -6
+     }
+    ],
+    "stamp": {
+     "text": "LATE 1800s",
+     "cue": "typewriters",
+     "x": 360,
+     "y": 640,
+     "size": 64,
+     "rot": -8
+    }
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.875,
+    "words": [
+     {
+      "w": "Business",
+      "start": 0.25,
+      "end": 0.85
+     },
+     {
+      "w": "used",
+      "start": 0.89,
+      "end": 1.27
+     },
+     {
+      "w": "it",
+      "start": 1.31,
+      "end": 1.58
+     },
+     {
+      "w": "a",
+      "start": 1.62,
+      "end": 1.835
+     },
+     {
+      "w": "lot.",
+      "start": 1.875,
+      "end": 2.255
+     },
+     {
+      "w": "So",
+      "start": 2.475,
+      "end": 2.745
+     },
+     {
+      "w": "by",
+      "start": 2.785,
+      "end": 3.055
+     },
+     {
+      "w": "the",
+      "start": 3.095,
+      "end": 3.42
+     },
+     {
+      "w": "late",
+      "start": 3.46,
+      "end": 3.84
+     },
+     {
+      "w": "1800s,",
+      "start": 3.88,
+      "end": 4.37
+     },
+     {
+      "w": "some",
+      "start": 4.59,
+      "end": 4.97
+     },
+     {
+      "w": "typewriters",
+      "start": 5.01,
+      "end": 5.775
+     },
+     {
+      "w": "gave",
+      "start": 5.815,
+      "end": 6.195
+     },
+     {
+      "w": "it",
+      "start": 6.235,
+      "end": 6.505
+     },
+     {
+      "w": "its",
+      "start": 6.545,
+      "end": 6.87
+     },
+     {
+      "w": "own",
+      "start": 6.91,
+      "end": 7.235
+     },
+     {
+      "w": "key.",
+      "start": 7.275,
+      "end": 7.655
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamp-frame",
+   "type": "cutout",
+   "vo": "Business used it a lot. So by the late 1800s, some typewriters gave it its own key.",
+   "props": {
+    "lines": [
+     "Its own",
+     "key."
+    ],
+    "cues": [
+     "late",
+     "own"
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/at_keycap.png",
+      "x": 600,
+      "y": 800,
+      "w": 380,
+      "at": 10,
+      "depth": 1,
+      "rot": -6
+     }
+    ],
+    "stamp": {
+     "text": "LATE 1800s",
+     "cue": "typewriters",
+     "x": 840,
+     "y": 980,
+     "size": 52,
+     "rot": -8
+    }
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.875,
+    "words": [
+     {
+      "w": "Business",
+      "start": 0.25,
+      "end": 0.85
+     },
+     {
+      "w": "used",
+      "start": 0.89,
+      "end": 1.27
+     },
+     {
+      "w": "it",
+      "start": 1.31,
+      "end": 1.58
+     },
+     {
+      "w": "a",
+      "start": 1.62,
+      "end": 1.835
+     },
+     {
+      "w": "lot.",
+      "start": 1.875,
+      "end": 2.255
+     },
+     {
+      "w": "So",
+      "start": 2.475,
+      "end": 2.745
+     },
+     {
+      "w": "by",
+      "start": 2.785,
+      "end": 3.055
+     },
+     {
+      "w": "the",
+      "start": 3.095,
+      "end": 3.42
+     },
+     {
+      "w": "late",
+      "start": 3.46,
+      "end": 3.84
+     },
+     {
+      "w": "1800s,",
+      "start": 3.88,
+      "end": 4.37
+     },
+     {
+      "w": "some",
+      "start": 4.59,
+      "end": 4.97
+     },
+     {
+      "w": "typewriters",
+      "start": 5.01,
+      "end": 5.775
+     },
+     {
+      "w": "gave",
+      "start": 5.815,
+      "end": 6.195
+     },
+     {
+      "w": "it",
+      "start": 6.235,
+      "end": 6.505
+     },
+     {
+      "w": "its",
+      "start": 6.545,
+      "end": 6.87
+     },
+     {
+      "w": "own",
+      "start": 6.91,
+      "end": 7.235
+     },
+     {
+      "w": "key.",
+      "start": 7.275,
+      "end": 7.655
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamp-safe",
+   "type": "cutout",
+   "vo": "Business used it a lot. So by the late 1800s, some typewriters gave it its own key.",
+   "props": {
+    "lines": [
+     "Its own",
+     "key."
+    ],
+    "cues": [
+     "late",
+     "own"
+    ],
+    "size": 135,
+    "figures": [
+     {
+      "src": "cutouts/at_keycap.png",
+      "x": 600,
+      "y": 800,
+      "w": 380,
+      "at": 10,
+      "depth": 1,
+      "rot": -6
+     }
+    ],
+    "stamp": {
+     "text": "LATE 1800s",
+     "cue": "typewriters",
+     "x": 60,
+     "y": 120,
+     "size": 52,
+     "rot": -8
+    }
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.875,
+    "words": [
+     {
+      "w": "Business",
+      "start": 0.25,
+      "end": 0.85
+     },
+     {
+      "w": "used",
+      "start": 0.89,
+      "end": 1.27
+     },
+     {
+      "w": "it",
+      "start": 1.31,
+      "end": 1.58
+     },
+     {
+      "w": "a",
+      "start": 1.62,
+      "end": 1.835
+     },
+     {
+      "w": "lot.",
+      "start": 1.875,
+      "end": 2.255
+     },
+     {
+      "w": "So",
+      "start": 2.475,
+      "end": 2.745
+     },
+     {
+      "w": "by",
+      "start": 2.785,
+      "end": 3.055
+     },
+     {
+      "w": "the",
+      "start": 3.095,
+      "end": 3.42
+     },
+     {
+      "w": "late",
+      "start": 3.46,
+      "end": 3.84
+     },
+     {
+      "w": "1800s,",
+      "start": 3.88,
+      "end": 4.37
+     },
+     {
+      "w": "some",
+      "start": 4.59,
+      "end": 4.97
+     },
+     {
+      "w": "typewriters",
+      "start": 5.01,
+      "end": 5.775
+     },
+     {
+      "w": "gave",
+      "start": 5.815,
+      "end": 6.195
+     },
+     {
+      "w": "it",
+      "start": 6.235,
+      "end": 6.505
+     },
+     {
+      "w": "its",
+      "start": 6.545,
+      "end": 6.87
+     },
+     {
+      "w": "own",
+      "start": 6.91,
+      "end": 7.235
+     },
+     {
+      "w": "key.",
+      "start": 7.275,
+      "end": 7.655
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamp-busy",
+   "type": "cutout",
+   "vo": "By the 1880s, operators said it so often that people called them hello girls. The name stuck around for decades.",
+   "props": {
+    "lines": [
+     "A new",
+     "nickname."
+    ],
+    "cues": [
+     "operators",
+     "called"
+    ],
+    "size": 130,
+    "figures": [
+     {
+      "src": "cutouts/hello_switchboard.png",
+      "x": 290,
+      "y": 780,
+      "w": 500,
+      "at": 8,
+      "depth": 1,
+      "rot": 3
+     }
+    ],
+    "stamp": {
+     "text": "HELLO GIRLS",
+     "cue": "girls",
+     "x": 300,
+     "y": 1060,
+     "size": 70,
+     "rot": -7
+    }
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 9.905,
+    "words": [
+     {
+      "w": "By",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "the",
+      "start": 0.56,
+      "end": 0.885
+     },
+     {
+      "w": "1880s,",
+      "start": 0.925,
+      "end": 1.415
+     },
+     {
+      "w": "operators",
+      "start": 1.635,
+      "end": 2.29
+     },
+     {
+      "w": "said",
+      "start": 2.33,
+      "end": 2.71
+     },
+     {
+      "w": "it",
+      "start": 2.75,
+      "end": 3.02
+     },
+     {
+      "w": "so",
+      "start": 3.06,
+      "end": 3.33
+     },
+     {
+      "w": "often",
+      "start": 3.37,
+      "end": 3.805
+     },
+     {
+      "w": "that",
+      "start": 3.845,
+      "end": 4.225
+     },
+     {
+      "w": "people",
+      "start": 4.265,
+      "end": 4.755
+     },
+     {
+      "w": "called",
+      "start": 4.795,
+      "end": 5.285
+     },
+     {
+      "w": "them",
+      "start": 5.325,
+      "end": 5.705
+     },
+     {
+      "w": "hello",
+      "start": 5.745,
+      "end": 6.18
+     },
+     {
+      "w": "girls.",
+      "start": 6.22,
+      "end": 6.71
+     },
+     {
+      "w": "The",
+      "start": 6.93,
+      "end": 7.255
+     },
+     {
+      "w": "name",
+      "start": 7.295,
+      "end": 7.675
+     },
+     {
+      "w": "stuck",
+      "start": 7.715,
+      "end": 8.15
+     },
+     {
+      "w": "around",
+      "start": 8.19,
+      "end": 8.68
+     },
+     {
+      "w": "for",
+      "start": 8.72,
+      "end": 9.045
+     },
+     {
+      "w": "decades.",
+      "start": 9.085,
+      "end": 9.685
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-camera",
+   "type": "world",
+   "vo": "It spread everywhere.",
+   "props": {
+    "pins": [
+     {
+      "label": "ROME",
+      "lat": 41.9,
+      "lon": 12.5,
+      "cue": "spread"
+     }
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 2.075,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "spread",
+      "start": 0.56,
+      "end": 1.05
+     },
+     {
+      "w": "everywhere.",
+      "start": 1.09,
+      "end": 1.855
+     }
+    ]
+   }
+  },
+  {
+   "id": "tag-side",
+   "type": "map",
+   "vo": "In August 1877, Thomas Edison wrote to a telegraph boss in Pittsburgh, who was about to bring phones to the city.",
+   "props": {
+    "focus": {
+     "label": "PITTSBURGH",
+     "year": "1877",
+     "lat": 40.44,
+     "lon": -80
+    },
+    "zoom": 5,
+    "tag": "A LETTER TO THE TELEGRAPH BOSS T.B.A. DAVID OF PITTSBURGH",
+    "pinCue": "pittsburgh"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 10.105,
+    "words": [
+     {
+      "w": "In",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "August",
+      "start": 0.56,
+      "end": 1.05
+     },
+     {
+      "w": "1877,",
+      "start": 1.09,
+      "end": 1.525
+     },
+     {
+      "w": "Thomas",
+      "start": 1.745,
+      "end": 2.235
+     },
+     {
+      "w": "Edison",
+      "start": 2.275,
+      "end": 2.765
+     },
+     {
+      "w": "wrote",
+      "start": 2.805,
+      "end": 3.24
+     },
+     {
+      "w": "to",
+      "start": 3.28,
+      "end": 3.55
+     },
+     {
+      "w": "a",
+      "start": 3.59,
+      "end": 3.805
+     },
+     {
+      "w": "telegraph",
+      "start": 3.845,
+      "end": 4.5
+     },
+     {
+      "w": "boss",
+      "start": 4.54,
+      "end": 4.92
+     },
+     {
+      "w": "in",
+      "start": 4.96,
+      "end": 5.23
+     },
+     {
+      "w": "Pittsburgh,",
+      "start": 5.27,
+      "end": 6.035
+     },
+     {
+      "w": "who",
+      "start": 6.255,
+      "end": 6.58
+     },
+     {
+      "w": "was",
+      "start": 6.62,
+      "end": 6.945
+     },
+     {
+      "w": "about",
+      "start": 6.985,
+      "end": 7.42
+     },
+     {
+      "w": "to",
+      "start": 7.46,
+      "end": 7.73
+     },
+     {
+      "w": "bring",
+      "start": 7.77,
+      "end": 8.205
+     },
+     {
+      "w": "phones",
+      "start": 8.245,
+      "end": 8.735
+     },
+     {
+      "w": "to",
+      "start": 8.775,
+      "end": 9.045
+     },
+     {
+      "w": "the",
+      "start": 9.085,
+      "end": 9.41
+     },
+     {
+      "w": "city.",
+      "start": 9.45,
+      "end": 9.885
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-overlap",
+   "type": "map",
+   "vo": "The first phone call went from Boston to a room next door, and then to Cambridge, only a few miles away from there.",
+   "props": {
+    "from": {
+     "label": "BOSTON",
+     "lat": 42.36,
+     "lon": -71.06,
+     "side": "r"
+    },
+    "focus": {
+     "label": "CAMBRIDGE",
+     "lat": 42.37,
+     "lon": -71.11,
+     "side": "r"
+    },
+    "zoom": 6,
+    "route": true,
+    "pinCue": "cambridge"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 10.505,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.25,
+      "end": 0.575
+     },
+     {
+      "w": "first",
+      "start": 0.615,
+      "end": 1.05
+     },
+     {
+      "w": "phone",
+      "start": 1.09,
+      "end": 1.525
+     },
+     {
+      "w": "call",
+      "start": 1.565,
+      "end": 1.945
+     },
+     {
+      "w": "went",
+      "start": 1.985,
+      "end": 2.365
+     },
+     {
+      "w": "from",
+      "start": 2.405,
+      "end": 2.785
+     },
+     {
+      "w": "Boston",
+      "start": 2.825,
+      "end": 3.315
+     },
+     {
+      "w": "to",
+      "start": 3.355,
+      "end": 3.625
+     },
+     {
+      "w": "a",
+      "start": 3.665,
+      "end": 3.88
+     },
+     {
+      "w": "room",
+      "start": 3.92,
+      "end": 4.3
+     },
+     {
+      "w": "next",
+      "start": 4.34,
+      "end": 4.72
+     },
+     {
+      "w": "door,",
+      "start": 4.76,
+      "end": 5.195
+     },
+     {
+      "w": "and",
+      "start": 5.415,
+      "end": 5.74
+     },
+     {
+      "w": "then",
+      "start": 5.78,
+      "end": 6.16
+     },
+     {
+      "w": "to",
+      "start": 6.2,
+      "end": 6.47
+     },
+     {
+      "w": "Cambridge,",
+      "start": 6.51,
+      "end": 7.22
+     },
+     {
+      "w": "only",
+      "start": 7.44,
+      "end": 7.82
+     },
+     {
+      "w": "a",
+      "start": 7.86,
+      "end": 8.075
+     },
+     {
+      "w": "few",
+      "start": 8.115,
+      "end": 8.44
+     },
+     {
+      "w": "miles",
+      "start": 8.48,
+      "end": 8.915
+     },
+     {
+      "w": "away",
+      "start": 8.955,
+      "end": 9.335
+     },
+     {
+      "w": "from",
+      "start": 9.375,
+      "end": 9.755
+     },
+     {
+      "w": "there.",
+      "start": 9.795,
+      "end": 10.285
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-clip",
+   "type": "world",
+   "vo": "Even the people down at the very bottom of the world, at the research station, use it.",
+   "props": {
+    "pins": [
+     {
+      "label": "STATION",
+      "year": "1957",
+      "lat": -72,
+      "lon": 20,
+      "cue": "station",
+      "side": "b"
+     }
+    ],
+    "camCue": "even"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 8.04,
+    "words": [
+     {
+      "w": "Even",
+      "start": 0.25,
+      "end": 0.63
+     },
+     {
+      "w": "the",
+      "start": 0.67,
+      "end": 0.995
+     },
+     {
+      "w": "people",
+      "start": 1.035,
+      "end": 1.525
+     },
+     {
+      "w": "down",
+      "start": 1.565,
+      "end": 1.945
+     },
+     {
+      "w": "at",
+      "start": 1.985,
+      "end": 2.255
+     },
+     {
+      "w": "the",
+      "start": 2.295,
+      "end": 2.62
+     },
+     {
+      "w": "very",
+      "start": 2.66,
+      "end": 3.04
+     },
+     {
+      "w": "bottom",
+      "start": 3.08,
+      "end": 3.57
+     },
+     {
+      "w": "of",
+      "start": 3.61,
+      "end": 3.88
+     },
+     {
+      "w": "the",
+      "start": 3.92,
+      "end": 4.245
+     },
+     {
+      "w": "world,",
+      "start": 4.285,
+      "end": 4.775
+     },
+     {
+      "w": "at",
+      "start": 4.995,
+      "end": 5.265
+     },
+     {
+      "w": "the",
+      "start": 5.305,
+      "end": 5.63
+     },
+     {
+      "w": "research",
+      "start": 5.67,
+      "end": 6.27
+     },
+     {
+      "w": "station,",
+      "start": 6.31,
+      "end": 6.91
+     },
+     {
+      "w": "use",
+      "start": 7.13,
+      "end": 7.455
+     },
+     {
+      "w": "it.",
+      "start": 7.495,
+      "end": 7.82
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-edge",
+   "type": "world",
+   "vo": "Out in the Pacific, the islands have their own word for it, and they still use it today.",
+   "props": {
+    "pins": [
+     {
+      "label": "THE PACIFIC ISLANDS",
+      "lat": -17,
+      "lon": 150,
+      "cue": "pacific",
+      "side": "b"
+     }
+    ],
+    "camCue": "out"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 8.295,
+    "words": [
+     {
+      "w": "Out",
+      "start": 0.25,
+      "end": 0.575
+     },
+     {
+      "w": "in",
+      "start": 0.615,
+      "end": 0.885
+     },
+     {
+      "w": "the",
+      "start": 0.925,
+      "end": 1.25
+     },
+     {
+      "w": "Pacific,",
+      "start": 1.29,
+      "end": 1.89
+     },
+     {
+      "w": "the",
+      "start": 2.11,
+      "end": 2.435
+     },
+     {
+      "w": "islands",
+      "start": 2.475,
+      "end": 3.02
+     },
+     {
+      "w": "have",
+      "start": 3.06,
+      "end": 3.44
+     },
+     {
+      "w": "their",
+      "start": 3.48,
+      "end": 3.915
+     },
+     {
+      "w": "own",
+      "start": 3.955,
+      "end": 4.28
+     },
+     {
+      "w": "word",
+      "start": 4.32,
+      "end": 4.7
+     },
+     {
+      "w": "for",
+      "start": 4.74,
+      "end": 5.065
+     },
+     {
+      "w": "it,",
+      "start": 5.105,
+      "end": 5.43
+     },
+     {
+      "w": "and",
+      "start": 5.65,
+      "end": 5.975
+     },
+     {
+      "w": "they",
+      "start": 6.015,
+      "end": 6.395
+     },
+     {
+      "w": "still",
+      "start": 6.435,
+      "end": 6.87
+     },
+     {
+      "w": "use",
+      "start": 6.91,
+      "end": 7.235
+     },
+     {
+      "w": "it",
+      "start": 7.275,
+      "end": 7.545
+     },
+     {
+      "w": "today.",
+      "start": 7.585,
+      "end": 8.075
+     }
+    ]
+   }
+  },
+  {
+   "id": "list-fit",
+   "type": "list",
+   "vo": "Some people said it came from abracadabra. Others said it was just a joke from a newspaper.",
+   "props": {
+    "items": [
+     {
+      "big": "ABRACADABRA",
+      "small": "\"a magic word, maybe\"",
+      "cue": "some"
+     },
+     {
+      "big": "JOKE",
+      "small": "\"a paper\"",
+      "cue": "others"
+     }
+    ],
+    "bigSize": 150
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 8.135,
+    "words": [
+     {
+      "w": "Some",
+      "start": 0.25,
+      "end": 0.63
+     },
+     {
+      "w": "people",
+      "start": 0.67,
+      "end": 1.16
+     },
+     {
+      "w": "said",
+      "start": 1.2,
+      "end": 1.58
+     },
+     {
+      "w": "it",
+      "start": 1.62,
+      "end": 1.89
+     },
+     {
+      "w": "came",
+      "start": 1.93,
+      "end": 2.31
+     },
+     {
+      "w": "from",
+      "start": 2.35,
+      "end": 2.73
+     },
+     {
+      "w": "abracadabra.",
+      "start": 2.77,
+      "end": 3.59
+     },
+     {
+      "w": "Others",
+      "start": 3.81,
+      "end": 4.3
+     },
+     {
+      "w": "said",
+      "start": 4.34,
+      "end": 4.72
+     },
+     {
+      "w": "it",
+      "start": 4.76,
+      "end": 5.03
+     },
+     {
+      "w": "was",
+      "start": 5.07,
+      "end": 5.395
+     },
+     {
+      "w": "just",
+      "start": 5.435,
+      "end": 5.815
+     },
+     {
+      "w": "a",
+      "start": 5.855,
+      "end": 6.07
+     },
+     {
+      "w": "joke",
+      "start": 6.11,
+      "end": 6.49
+     },
+     {
+      "w": "from",
+      "start": 6.53,
+      "end": 6.91
+     },
+     {
+      "w": "a",
+      "start": 6.95,
+      "end": 7.165
+     },
+     {
+      "w": "newspaper.",
+      "start": 7.205,
+      "end": 7.915
+     }
+    ]
+   }
+  },
+  {
+   "id": "chart-fit",
+   "type": "chart",
+   "vo": "Telephones, telegraphs, letters and parcels all grew, but phones grew fastest by far.",
+   "props": {
+    "title": "BY 1900",
+    "bars": [
+     {
+      "label": "TELEPHONES",
+      "value": 1400000,
+      "highlight": true
+     },
+     {
+      "label": "WIRE",
+      "value": 600
+     },
+     {
+      "label": "MAIL",
+      "value": 300
+     },
+     {
+      "label": "BOX",
+      "value": 100
+     }
+    ],
+    "max": 1500000,
+    "barCues": [
+     "telephones",
+     "telegraphs",
+     "letters",
+     "parcels"
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 7.585,
+    "words": [
+     {
+      "w": "Telephones,",
+      "start": 0.25,
+      "end": 1.015
+     },
+     {
+      "w": "telegraphs,",
+      "start": 1.235,
+      "end": 2
+     },
+     {
+      "w": "letters",
+      "start": 2.22,
+      "end": 2.765
+     },
+     {
+      "w": "and",
+      "start": 2.805,
+      "end": 3.13
+     },
+     {
+      "w": "parcels",
+      "start": 3.17,
+      "end": 3.715
+     },
+     {
+      "w": "all",
+      "start": 3.755,
+      "end": 4.08
+     },
+     {
+      "w": "grew,",
+      "start": 4.12,
+      "end": 4.555
+     },
+     {
+      "w": "but",
+      "start": 4.775,
+      "end": 5.1
+     },
+     {
+      "w": "phones",
+      "start": 5.14,
+      "end": 5.63
+     },
+     {
+      "w": "grew",
+      "start": 5.67,
+      "end": 6.05
+     },
+     {
+      "w": "fastest",
+      "start": 6.09,
+      "end": 6.635
+     },
+     {
+      "w": "by",
+      "start": 6.675,
+      "end": 6.945
+     },
+     {
+      "w": "far.",
+      "start": 6.985,
+      "end": 7.365
+     }
+    ]
+   }
+  },
+  {
+   "id": "card-top",
+   "type": "list",
+   "vo": "There were four ideas. One, ahoy. Two, hello. Three, hullo. Four, are you there.",
+   "props": {
+    "items": [
+     {
+      "big": "AHOY",
+      "small": "\"#1\"",
+      "cue": "one"
+     },
+     {
+      "big": "HELLO",
+      "small": "\"#2\"",
+      "cue": "two"
+     },
+     {
+      "big": "HULLO",
+      "small": "\"#3\"",
+      "cue": "three"
+     },
+     {
+      "big": "THERE",
+      "small": "\"#4\"",
+      "cue": "four"
+     }
+    ],
+    "bigSize": 150
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 8.355,
+    "words": [
+     {
+      "w": "There",
+      "start": 0.25,
+      "end": 0.685
+     },
+     {
+      "w": "were",
+      "start": 0.725,
+      "end": 1.105
+     },
+     {
+      "w": "four",
+      "start": 1.145,
+      "end": 1.525
+     },
+     {
+      "w": "ideas.",
+      "start": 1.565,
+      "end": 2.055
+     },
+     {
+      "w": "One,",
+      "start": 2.275,
+      "end": 2.655
+     },
+     {
+      "w": "ahoy.",
+      "start": 2.875,
+      "end": 3.31
+     },
+     {
+      "w": "Two,",
+      "start": 3.53,
+      "end": 3.91
+     },
+     {
+      "w": "hello.",
+      "start": 4.13,
+      "end": 4.62
+     },
+     {
+      "w": "Three,",
+      "start": 4.84,
+      "end": 5.33
+     },
+     {
+      "w": "hullo.",
+      "start": 5.55,
+      "end": 6.04
+     },
+     {
+      "w": "Four,",
+      "start": 6.26,
+      "end": 6.695
+     },
+     {
+      "w": "are",
+      "start": 6.915,
+      "end": 7.24
+     },
+     {
+      "w": "you",
+      "start": 7.28,
+      "end": 7.605
+     },
+     {
+      "w": "there.",
+      "start": 7.645,
+      "end": 8.135
+     }
+    ]
+   }
+  },
+  {
+   "id": "clip-caption",
+   "type": "clipping",
+   "vo": "The paper printed it in full, every word of it, and people read it out loud in the street that week.",
+   "props": {
+    "source": "RECREATION",
+    "date": "1839",
+    "headline": "A FUNNY NEW FAD IN BOSTON",
+    "body": "\"Everyone in town now says it, from the docks to the State House and the shops on every corner, and nobody can say exactly when it began, who started it first, or why it caught on so fast with everyone.\"",
+    "highlight": "says it",
+    "note": "illustration, paraphrase"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 9.39,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.25,
+      "end": 0.575
+     },
+     {
+      "w": "paper",
+      "start": 0.615,
+      "end": 1.05
+     },
+     {
+      "w": "printed",
+      "start": 1.09,
+      "end": 1.635
+     },
+     {
+      "w": "it",
+      "start": 1.675,
+      "end": 1.945
+     },
+     {
+      "w": "in",
+      "start": 1.985,
+      "end": 2.255
+     },
+     {
+      "w": "full,",
+      "start": 2.295,
+      "end": 2.73
+     },
+     {
+      "w": "every",
+      "start": 2.95,
+      "end": 3.385
+     },
+     {
+      "w": "word",
+      "start": 3.425,
+      "end": 3.805
+     },
+     {
+      "w": "of",
+      "start": 3.845,
+      "end": 4.115
+     },
+     {
+      "w": "it,",
+      "start": 4.155,
+      "end": 4.48
+     },
+     {
+      "w": "and",
+      "start": 4.7,
+      "end": 5.025
+     },
+     {
+      "w": "people",
+      "start": 5.065,
+      "end": 5.555
+     },
+     {
+      "w": "read",
+      "start": 5.595,
+      "end": 5.975
+     },
+     {
+      "w": "it",
+      "start": 6.015,
+      "end": 6.285
+     },
+     {
+      "w": "out",
+      "start": 6.325,
+      "end": 6.65
+     },
+     {
+      "w": "loud",
+      "start": 6.69,
+      "end": 7.07
+     },
+     {
+      "w": "in",
+      "start": 7.11,
+      "end": 7.38
+     },
+     {
+      "w": "the",
+      "start": 7.42,
+      "end": 7.745
+     },
+     {
+      "w": "street",
+      "start": 7.785,
+      "end": 8.275
+     },
+     {
+      "w": "that",
+      "start": 8.315,
+      "end": 8.695
+     },
+     {
+      "w": "week.",
+      "start": 8.735,
+      "end": 9.17
+     }
+    ]
+   }
+  },
+  {
+   "id": "late-typing",
+   "type": "clipping",
+   "vo": "It was in the paper.",
+   "props": {
+    "source": "RECREATION",
+    "date": "1839",
+    "headline": "FAD",
+    "body": "\"Everyone in town says it now, all day long, at the docks and in the shops.\"",
+    "note": "illustration"
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 2.31,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.25,
+      "end": 0.52
+     },
+     {
+      "w": "was",
+      "start": 0.56,
+      "end": 0.885
+     },
+     {
+      "w": "in",
+      "start": 0.925,
+      "end": 1.195
+     },
+     {
+      "w": "the",
+      "start": 1.235,
+      "end": 1.56
+     },
+     {
+      "w": "paper.",
+      "start": 1.6,
+      "end": 2.09
+     }
+    ]
+   }
+  },
+  {
+   "id": "late-figure",
+   "type": "cutout",
+   "vo": "Then the operators answered every call with one word, hi.",
+   "props": {
+    "lines": [
+     "One",
+     "word."
+    ],
+    "cues": [
+     "then",
+     "every"
+    ],
+    "size": 130,
+    "figures": [
+     {
+      "src": "cutouts/hello_phone.png",
+      "x": 380,
+      "y": 840,
+      "w": 280,
+      "at": 8,
+      "depth": 1,
+      "cue": "hi"
+     }
+    ]
+   },
+   "timing": {
+    "audio": null,
+    "voEnd": 5.25,
+    "words": [
+     {
+      "w": "Then",
+      "start": 0.25,
+      "end": 0.63
+     },
+     {
+      "w": "the",
+      "start": 0.67,
+      "end": 0.995
+     },
+     {
+      "w": "operators",
+      "start": 1.035,
+      "end": 1.69
+     },
+     {
+      "w": "answered",
+      "start": 1.73,
+      "end": 2.33
+     },
+     {
+      "w": "every",
+      "start": 2.37,
+      "end": 2.805
+     },
+     {
+      "w": "call",
+      "start": 2.845,
+      "end": 3.225
+     },
+     {
+      "w": "with",
+      "start": 3.265,
+      "end": 3.645
+     },
+     {
+      "w": "one",
+      "start": 3.685,
+      "end": 4.01
+     },
+     {
+      "w": "word,",
+      "start": 4.05,
+      "end": 4.485
+     },
+     {
+      "w": "hi.",
+      "start": 4.705,
+      "end": 5.03
+     }
+    ]
+   }
+  }
+ ]
+}

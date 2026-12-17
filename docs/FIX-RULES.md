@@ -107,7 +107,7 @@ These were in `out/at.mp4`. The layout is fixed now; the videos `out/at.mp4` and
 - Where: hello girls stamp over the switchboard cords, bell stamp over the handset.
 - Problem: stamps blend with multiply, so red on dark blue nearly vanishes.
 - Fix: moved the girls stamp onto the cream panel (y 850) and the bell stamp onto the tan body (x 425).
-- Rule: a stamp sits on light paper. Checked by `npm run layout` only for clearly dark paper (stamp-dark: mean luminance under 0.45 on more than 30% of the stamp). Mixed or busy paper stays an eye check on the settled key frame.
+- Rule: a stamp sits on light paper. Checked by `npm run layout` only for clearly dark paper (stamp-dark: mean luminance under 0.45 on more than 30% of the stamp). Busy mixed paper is stamp-busy (model, sticker pixels: 35% or more dark pixels under the stamp) and stamp-busy-px (`npm run validate -- <slug> --pixels`, real rendered pixels, 40%). at pick "@ = AT" on the terminal screen bars is a kept true finding.
 
 ### 15. Clipping stamp can cover the last body line or the note
 
@@ -120,7 +120,20 @@ These were in `out/at.mp4`. The layout is fixed now; the videos `out/at.mp4` and
 
 - Rule: a caption covering more than 15% of a figure warns, covering its marked subject is an error (sticker-caption).
 
-## Also kept from making `at` and `hello`
+### 17. The check timed cued figures wrong
+
+- Where: scripts/layout-check.mjs sticker-caption, found 17 Dec 2026 while closing the check gaps.
+- Problem: a figure with a `cue` was timed from its fixed `at` fallback, not from the cue word, so a figure landing late could be judged against the wrong caption.
+- Fix: the model times figures like CutoutScene (cue word first, then `at`, then 4 + 6 per figure).
+- Rule: every timing in the model comes from the same rule as the engine; when a scene starts using a cue, the model must too.
+
+### 18. Dead air and parts the check never modelled
+
+- Where: hello spread before its fix (empty chart card for 110 frames), at theories (104) and ok2 guesses (134, backdrop only until the first list card), ok2 world (scatter dots 3 frames before the cut).
+- Problem: nothing in the check measured how long a scene shows nothing new, and maps, tags, lists, charts, footers and clipping cards were only partly modelled, so these needed the eye.
+- Fix: new gate codes empty-stage, static, map-*, tag-side, list-fit, chart-fit, card-top, clip-caption, headline-side, footer-side, stamp-headline, stamp-frame, stamp-safe, and more late-cue sources (docs/ANALYSIS.md). One bad and one good fixture scene per code (test/layout/make-fixtures.mjs).
+- Rule: a finding the eye had to catch becomes a gate code with a fixture, so the next reel does not need the eye for it.
+
 
 - A disputed origin stays disputed. The narration says people still argue, and the list has no winner and no struck card. Do not state one origin of `@` as fact. Sources: `docs/SOURCES.md`.
 - `at` is 69.37 s, only 0.63 s under the 70 s limit. Leave room under 70 s when adding a beat.

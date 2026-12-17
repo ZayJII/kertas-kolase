@@ -1,0 +1,592 @@
+[
+ {
+  "name": "skipped symbol",
+  "vo": "Every email has this little @ in it.",
+  "pronounce": {},
+  "heard": "Every email has this little in it.",
+  "issues": [
+   "@"
+  ],
+  "source": "kokoro voiced: Every email has this little in it."
+ },
+ {
+  "name": "year read digit by digit",
+  "vo": "It starts in Boston, in 1839.",
+  "pronounce": {},
+  "heard": "It starts in Boston in 1839.",
+  "heard_num": "It starts in Boston in one eight three nine.",
+  "issues": [
+   "1839."
+  ],
+  "source": "kokoro voiced: It starts in Boston, in one eight three nine."
+ },
+ {
+  "name": "acronym read as a word",
+  "vo": "Ray Tomlinson, an engineer at BBN in Cambridge.",
+  "pronounce": {
+   "BBN": "bee bee en"
+  },
+  "heard": "Ray Tomlinson, an engineer at Bibbon in Cambridge.",
+  "issues": [
+   "BBN"
+  ],
+  "source": "kokoro voiced: Ray Tomlinson, an engineer at bibben in Cambridge."
+ },
+ {
+  "name": "wrong word",
+  "vo": "Edison figured they didn't need one.",
+  "pronounce": {},
+  "heard": "Edison figured they did need one.",
+  "heard_num": "Edison figured they did need one.",
+  "issues": [
+   "didn't"
+  ],
+  "source": "kokoro voiced: Edison figured they did need one."
+ },
+ {
+  "name": "good: year",
+  "vo": "It starts in Boston, in 1839.",
+  "pronounce": {},
+  "heard": "It starts in Boston in 1839.",
+  "heard_num": "It starts in Boston in eighteen thirty nine.",
+  "issues": [],
+  "source": "kokoro voiced: It starts in Boston, in eighteen thirty nine."
+ },
+ {
+  "name": "good: acronym",
+  "vo": "Ray Tomlinson, an engineer at BBN in Cambridge.",
+  "pronounce": {
+   "BBN": "bee bee en"
+  },
+  "heard": "Ray Tomlinson, an engineer at BBN in Cambridge.",
+  "issues": [],
+  "source": "kokoro voiced: Ray Tomlinson, an engineer at B B N in Cambridge."
+ },
+ {
+  "name": "good: negation",
+  "vo": "Edison figured they didn't need one.",
+  "pronounce": {},
+  "heard": "Edison figured they didn't need one.",
+  "heard_num": "Edison figured they didn't need one.",
+  "issues": [],
+  "source": "kokoro voiced: Edison figured they didn't need one."
+ },
+ {
+  "name": "good: big number",
+  "vo": "Then phones took off. The US had about fifty thousand.",
+  "pronounce": {},
+  "heard": "Then phones took off. The U.S. had about 50,000.",
+  "heard_num": "Then phones took off. The U.S. had about fifty thousand.",
+  "issues": [],
+  "source": "kokoro voiced: Then phones took off. The US had about fifty thousand."
+ },
+ {
+  "name": "good: symbol",
+  "vo": "Every email has this little @ in it.",
+  "pronounce": {},
+  "heard": "Every email has this little ad in it.",
+  "issues": [],
+  "source": "kokoro voiced: Every email has this little at in it."
+ },
+ {
+  "name": "dropped word",
+  "vo": "Then phones took off. The US had about fifty thousand.",
+  "pronounce": {},
+  "heard": "Then phones took off. The U.S. had about thousand.",
+  "heard_num": "Then phones took off. The U.S. had about a thousand.",
+  "issues": [
+   "fifty"
+  ],
+  "source": "kokoro voiced: Then phones took off. The US had about thousand."
+ },
+ {
+  "name": "real at hook",
+  "vo": "Every email address has this little @ in it. Yours too. So why that symbol?",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Every email address has this little ad in it. Yours too, so why that symbol?",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at shop",
+  "vo": "Long before email, it was a shop thing. 20 loaves @ 10 cents meant 10 cents each.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Long before email, it was a shop thing. Twenty loaves at ten cents meant ten cents each.",
+  "heard_num": "Long before email, it was a shop thing. Twenty loaves at ten cents meant ten cents each.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at theories",
+  "vo": "Where the shape came from, people still argue. Some say monks squeezed down the Latin word ad. Others point to a 1536 letter that used it for jars of wine.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Where the shape came from, people still argue. Some say monks squeezed down the Latin word ad. Others point to a 1536 letter that used it for jars of wine.",
+  "heard_num": "The shape came from, people still argue. Some say monks squeezed down the Latin word ad. Others point to a fifteen thirty six letter that used it for jars of wine.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at typewriter",
+  "vo": "Business used it a lot. So by the late 1800s, some typewriters gave it its own key.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Business used it a lot, so by the late 1800s, some typewriters gave it its own key.",
+  "heard_num": "Business used it a lot, so by the late eighteen hundreds some typewriters gave it its own key.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at bbn",
+  "vo": "Then, 1971. Ray Tomlinson, an engineer at BBN in Cambridge, Massachusetts, was working on ARPANET, an early network.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Then, 1971, Ray Tomlinson, an engineer at BBN in Cambridge, Massachusetts, was working on ARPANET, an early network.",
+  "heard_num": "Then, 1971, Ray Tomlinson, an engineer at BBN in Cambridge, Massachusetts, was working on ARPANET, an early network.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at pick",
+  "vo": "He wanted mail to reach a person on another computer. So he looked at his keyboard for a sign that never shows up in a name. The @ was right there, and it already meant at.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "He wanted mail to reach a person on another computer, so he looked at his keyboard for a sign that never shows up in a name. The app was right there, and it already meant that.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at first",
+  "vo": "The first test went between two computers sitting side by side. What did it say? He forgot. In his words, entirely forgettable.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "The first test went between two computers sitting side by side. What did it say? He forgot, in his words, entirely forgettable.",
+  "heard_num": "The first test went between two computers sitting side by side. What did it say? He forgot. In his words, entirely forgettable.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at names",
+  "vo": "Now pretty much everyone types it. Italians say snail. Russians say little dog. And over in Taiwan, it's a little mouse.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "Now pretty much everyone types it. Italians say snail, Russians say little dog, and over in Taiwan, it's a little mouse.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real at outro",
+  "vo": "So the @ in your address is an old shop symbol. Tomlinson just grabbed the key almost nobody was using.",
+  "pronounce": {
+   "1536": "fifteen thirty six",
+   "1971": "nineteen seventy one",
+   "BBN": "bee bee en",
+   "ARPANET": "arpa net"
+  },
+  "heard": "So the ad in your address is an old shop symbol. Tomlinson just grabbed the key almost nobody was using.",
+  "issues": [],
+  "source": "content/at, clean audio"
+ },
+ {
+  "name": "real ok2 hook",
+  "vo": "You say it like a hundred times a day. Okay. But where did that word even come from?",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "You say it like a hundred times a day. Okay, but where did that word even come from?",
+  "heard_num": "You say it like a hundred times a day. Okay, but where did that word even come from?",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 world",
+  "vo": "People get it in Jakarta. They get it in Lagos too. Pretty much anywhere.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "people get it in Jakarta. They get it in Lagos too. Pretty much anywhere.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 boston",
+  "vo": "It starts in Boston, in 1839. Newspaper writers there loved misspelling things on purpose, and then shortening them.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "It starts in Boston in 1839. Newspaper writers there loved misspelling things on purpose and then shortening them.",
+  "heard_num": "It starts in Boston in eighteen thirty nine, newspaper writers their loved misspelling things on purpose and then shortening them.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 clipping",
+  "vo": "One of those jokes was the letters O and K. Short for oll korrect. Meaning, you know, all correct.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "One of those jokes was the letters O and K, short for all correct, meaning, you know, all correct.",
+  "heard_num": "One of those jokes was the letters O and K, short for all correct, meaning, you know, all correct.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 others",
+  "vo": "Other ones were O.W. for oll wright, and K.Y. for know yuse. Those died out. O.K. somehow did not.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "Other ones were O.W. for all right, and K.Y. for no use. Those died out. OK somehow did not.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 vanburen",
+  "vo": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started O.K. Clubs.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started OK Clubs.",
+  "heard_num": "Then came 1840. President Van Buren was from New York and his fans started OK Clubs.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 rivals",
+  "vo": "His rivals grabbed it too, as a jab at his mentor, Andrew Jackson. They said Jackson spelled all correct with an O and a K.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "His rivals grabbed it, too, as a jab at his mentor, Andrew Jackson. They said Jackson spelled all correct with an O and a K.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 lost",
+  "vo": "He lost that election anyway. The word stuck around, though.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "He lost that election anyway. The word stuck around though.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 guesses",
+  "vo": "For a hundred years after that, nobody knew where it came from. People guessed a Choctaw word, or a biscuit brand. Then in 1963, the linguist Allen Walker Read found that Boston paper.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "For a hundred years after that, nobody knew where it came from. People guessed a Choctaw word or a biscuit brand. Then in 1963, the linguist Alan Walker Reed found that Boston paper.",
+  "heard_num": "For a hundred years after that, nobody knew where it came from. People guessed a Choctaw word or a biscuit brand. Then in 1963, the linguist Alan Walker Reed found that Boston paper.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real ok2 outro",
+  "vo": "So every time you text okay, you're repeating a newspaper joke from 1839.",
+  "pronounce": {
+   "1839": "eighteen thirty nine",
+   "1840": "eighteen forty",
+   "1963": "nineteen sixty three",
+   "O.K.": "okay",
+   "O.W.": "oh double-you",
+   "K.Y.": "kay why",
+   "Read": "Reed"
+  },
+  "heard": "So every time you text OK, you're repeating a newspaper joke from 1839.",
+  "heard_num": "So every time you text okay, you're repeating a newspaper joke from eighteen thirty nine.",
+  "issues": [],
+  "source": "content/ok2, clean audio"
+ },
+ {
+  "name": "real hello hook",
+  "vo": "You pick up the phone and say hello. Everybody does. But why that word, and not ahoy?",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "you pick up the phone and say hello. Everybody does. But why that word and not a hi?",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello older",
+  "vo": "The word is older than the phone, though. A Connecticut paper printed hello back in 1826, and mostly people shouted it to get someone's attention.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "The word is older than the phone though. A Connecticut paper printed hello back in 1826 and mostly people shouted it to get someone's attention.",
+  "heard_num": "The word is older than the phone, though. A Connecticut paper printed hello back in 1826, and mostly people shouted it to get someone's attention.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello bell",
+  "vo": "When the telephone showed up, Alexander Graham Bell had his own idea for answering it. Ahoy. Like you're calling out to a ship.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "When the telephone showed up, Alexander Graham Bell had his own idea for answering it. Ehoy, like you're calling out to a ship.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello pittsburgh",
+  "vo": "In August 1877, Thomas Edison wrote to a telegraph boss in Pittsburgh, who was about to bring phones to the city.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "In August 1877, Thomas Edison wrote to a telegraph boss in Pittsburgh, who was about to bring phones to the city.",
+  "heard_num": "In August 1877, Thomas Edison wrote to a telegraph boss in Pittsburgh, who was about to bring phones to the city.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello letter",
+  "vo": "Phones back then had no bell. Edison figured they didn't need one. Hello, he wrote, can be heard ten to twenty feet away.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "Phones back then had no bell. Edison figured they didn't need one. Hello, he wrote, can be heard 10 to 20 feet away.",
+  "heard_num": "Phones back then had no bell. Edison figured they didn't need one. Hello, he wrote, can be heard ten to twenty feet away.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello rivals",
+  "vo": "So it was ahoy against hello. Then an 1878 phone book in New Haven told people to start every call with hulloa. Ahoy lost. Hello stuck.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "so it was a hoy against hello. Then an 1878 phone book in New Haven told told people to start every call with haloa. Ehoi lost. Hello stuck.",
+  "heard_num": "So it was a hoy against hello. Then an eighteen seventy eight phone book in New Haven told people to start every call with haloa. Ehoi lost. Hello stuck.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello spread",
+  "vo": "Then phones took off. The US had about fifty thousand in 1880. By 1900 it was around 1.4 million.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "then phones took off. The U.S. had about 50,000 in 1880. By 1900, it was around 1.4 million.",
+  "heard_num": "Then phones took off. The U.S. had about fifty thousand in eighteen eighty. By nineteen hundred, it was around one point four million.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello girls",
+  "vo": "By the 1880s, operators said it so often that people called them hello girls. The name stuck around for decades.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "By the 1880s, operators said it so often that people called them hello girls. The name stuck around for decades.",
+  "heard_num": "By the eighteen eighties, operators said it so often that people called them hello girls. The name stuck around for decades.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real hello outro",
+  "vo": "Phones got their bells soon enough. Nobody ever went back to ahoy.",
+  "pronounce": {
+   "1826": "eighteen twenty six",
+   "1877": "eighteen seventy seven",
+   "1878": "eighteen seventy eight",
+   "1880": "eighteen eighty",
+   "1900": "nineteen hundred",
+   "1880s": "eighteen eighties",
+   "1.4": "one point four"
+  },
+  "heard": "Phones got their bells soon enough. Nobody ever went back to a hoy.",
+  "issues": [],
+  "source": "content/hello, clean audio"
+ },
+ {
+  "name": "real ok hook",
+  "vo": "You say it like a hundred times a day. Okay. But where did that word even come from?",
+  "pronounce": {},
+  "heard": "You say it like a hundred times a day. Okay, but where did that word even come from?",
+  "heard_num": "You say it like a hundred times a day. Okay, but where did that word even come from?",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ },
+ {
+  "name": "real ok boston",
+  "vo": "It starts in Boston, in 1839. Newspaper writers there loved misspelling things on purpose, and then shortening them.",
+  "pronounce": {},
+  "heard": "It starts in Boston in 1839. Newspaper writers there loved misspelling things on purpose and then shortening them.",
+  "heard_num": "It starts in Boston in eighteen thirty nine, newspaper writers their loved misspelling things on purpose and then shortening them.",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ },
+ {
+  "name": "real ok clipping",
+  "vo": "One of those jokes was the letters O and K. Short for oll korrect. Meaning, you know, all correct.",
+  "pronounce": {},
+  "heard": "One of those jokes was the letters O and K, short for all correct, meaning, you know, all correct.",
+  "heard_num": "One of those jokes was the letters O and K, short for all correct, meaning, you know, all correct.",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ },
+ {
+  "name": "real ok others",
+  "vo": "Other ones were N.G. for no go, and K.Y. for know yuse. Those died out. O.K. somehow did not.",
+  "pronounce": {},
+  "heard": "Other ones were NG for no go, and KY for no use. Those died out. OK somehow did not.",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ },
+ {
+  "name": "real ok vanburen",
+  "vo": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started O.K. Clubs.",
+  "pronounce": {},
+  "heard": "Then came 1840. President Van Buren was from Kinderhook, New York, and his fans started OK Clubs.",
+  "heard_num": "Then came eighteen forty. President Van Buren was from Kinderhook, New York, and his fans started OK Clubs.",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ },
+ {
+  "name": "real ok outro",
+  "vo": "He lost that election. The word hung around anyway, and here we are.",
+  "pronounce": {},
+  "heard": "He lost that election. The word hung around anyway, and here we are.",
+  "issues": [],
+  "source": "content/ok, clean audio"
+ }
+]

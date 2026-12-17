@@ -3,7 +3,8 @@
 
 Per font: units per em, CSS "line-height: normal" as a ratio of the font size, and the advance width of each
 printable ASCII character (plus a few symbols) as a ratio of the font size. Fonts are the Google Fonts sources of
-the faces in src/lib/theme.ts: Anton (display), Oswald 700 (kicker), Special Elite (typewriter). Run it only when a
+the faces in src/lib/theme.ts: Anton (display), Oswald 700 (kicker), Special Elite (typewriter), Playfair Display 900
+(clipping headline). Run it only when a
 font in theme.ts changes. Needs fonttools (pip install fonttools) and network access; downloads to /tmp.
 """
 import json, os, urllib.request
@@ -13,6 +14,7 @@ FONTS = {
     "anton": ("https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf", None),
     "oswald700": ("https://github.com/google/fonts/raw/main/ofl/oswald/Oswald%5Bwght%5D.ttf", 700),
     "specialelite": ("https://github.com/google/fonts/raw/main/apache/specialelite/SpecialElite-Regular.ttf", None),
+    "playfair900": ("https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf", 900),
 }
 CHARS = [chr(c) for c in range(32, 127)] + list("·@’“”")
 out = {}

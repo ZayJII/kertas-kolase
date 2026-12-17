@@ -2,7 +2,7 @@
 
 How to check a reel so a video render rarely has to be redone. One full render takes about 19 minutes, a still takes seconds. So the check before render is strict, and the check after render is short.
 
-Written 17 Dec 2026. The condensed checklists are in AGENTS.md; this file has the detail.
+Written 17 Dec 2026. AGENTS.md says when to run the gate; this file has the checklist, the gate's codes and the detail.
 
 Two facts to keep in mind:
 
@@ -41,38 +41,55 @@ The stamps section of out/<slug>-analysis.txt from npm run analyze -- <slug> lis
 
 If stampAt + 2 is past the end of the scene, the scene ends before the stamp shows. If stampAt + 16 is past the end, the stamp never settles inside its scene, as with at shop.
 
-## Before render: strict checklist
+## Before render: the gate, then the eye
 
-Go in this order. Do not start a video render while any item fails.
+Go in this order. Do not start a video render while an error is left.
 
-1. Topic and sources. The topic passes the fit checks in docs/SCRIPT.md section 2: one question, 4 to 6 beats, each beat has a picture this repo can draw. Each claim has at least two independent sources in docs/SOURCES.md. A disputed fact stays disputed in the narration and on screen (at: the origin of the @ shape). Pass: all of that is written down.
+1. Topic and sources (manual). One question, 4 to 6 beats, each beat a picture this repo can draw (docs/SCRIPT.md section 2). Each claim has two independent sources in docs/SOURCES.md. A disputed fact stays disputed in narration and on screen. When sources disagree on a number or date, say only what they share (the year, a rounded "about") and note it in the storyboard.
+2. Script and storyboard. Only content/<slug>/script.json is edited. content/<slug>/storyboard.md has one row per scene (the gate checks the ids) and matches the script, including sticker and stamp positions and removed chips (FIX-RULES 3).
+3. Voice. npm run tts -- <slug> (Kokoro audio, word timing, reel.json, then the pronunciation check by ear into asr.json). After a vo or pronounce change run it again.
+4. Gate. npm run validate -- <slug>. Fix every ERR line. Fix every WARN line, or explain it in the storyboard when it is a true finding you keep (the kept ones per reel are listed under Reel status in AGENTS.md). Add --pixels (or npm run visual -- <slug>) once the layout is final, for any reel with a cutout stamp, and whenever a stamp or what lies under it moves.
+5. After a change in src/ or scripts/: npx tsc --noEmit and npm run selftest (layout, lint, pronounce, asr); npm run visual:selftest after a change to the pixel pass or the stamp model. A src/ layout change also updates the model in scripts/layout-check.mjs.
+6. Eye, only what the gate cannot judge (npm run keyframes -- <slug>, one sheet of exact frames):
+    - each picture reads at a glance and fits the line it illustrates; no two scenes in a row share a picture idea;
+    - a sticker subject without a "subject" box in assets/cutouts.json (a face, a hand, a key detail) is not covered by a stamp or a chip; add the box so the gate checks it next time;
+    - a pron-asr warning, and any name or number the recogniser cannot know: listen to that scene;
+    - every rule in docs/FIX-RULES.md, including the fixed ones, still holds on the stills.
 
-2. Script and storyboard. Only content/<slug>/script.json is edited. content/<slug>/storyboard.md has one row per scene and matches the script, including sticker and stamp positions and removed chips (FIX-RULES 3). Pass: every scene in the script has a row, and no row describes something the script no longer has.
+Only when all pass, and only when the user asks for the video: node scripts/render.mjs <slug> (it runs the same gate first and refuses on errors).
 
-3. npm run check -- <slug>. Pass: exit code 0, slop under 20 (render refuses at 20), no dash punctuation, no "reel.json is stale" error. Warnings about cue words or stickers hanging off the frame are fixed or explained in the storyboard.
+## The gate: what npm run validate checks
 
-4. npx tsc --noEmit and npm run pronounce:test, plus npm run lint:selftest. Pass: all succeed. Needed after any change in src/ or scripts/, and before a render.
+One line per finding: LEVEL code scene f<scene frame> got <measured> vs <limit> > fix. --json for machines, --verbose for the full message. Exit 1 on any error. A test or archived reel gets warnings instead of errors. Runtime about 0.3 to 0.5 s per reel (the pixel pass adds 5 to 8 s; asr.json is read, never made here). Thresholds and their evidence sit next to each constant in the scripts; the fixtures are in test/layout, test/visual and test/asr.
 
-5. Voice. npm run tts -- <slug>, then npm run check -- <slug> again. Pass: timeline between 55 and 70 s, measured from the real Kokoro voice, not a silent estimate. Leave room under 70 s (at is 69.37 s). Then print the spoken text with python3 scripts/pronounce.py --script <slug> and read it: @ is spoken "at", years, acronyms and names sound right, and anything Kokoro could misread is in the script pronounce map (docs/TTS.md). If vo text changed, run tts again.
+| code | level | what |
+|---|---|---|
+| dup-id, bad-type, no-vo, backdrop, voice | error | script structure, backdrop names, Kokoro as the only voice |
+| dash, humanize, slop | error, warn | humanizer (docs/HUMANIZER.md): dash punctuation, AI phrasing, slop at 20 or more |
+| stale | error | reel.json props or vo differ from script.json |
+| length, silent, no-timing | error, warn | timeline 55 to 70 s after the real voice |
+| cue, clip-label | warn | a cue word the narration never says; a clipping not labelled as a recreation |
+| sticker-file, sticker-licence, sticker-off | error, warn | cut-paper file, licence record (docs/ASSETS.md), inside the frame |
+| storyboard | warn | storyboard.md missing or without a row for a scene |
+| pron-raw | warn | a symbol or letter-digit mix left in the spoken text after pronounce.py |
+| asr-missing, pron-asr | warn | no current asr.json; a script word the recogniser heard as something else (scripts/asr-check.py) |
+| stamp-caption, stamp-subject, stamp-paper, stamp-text, stamp-headline, stamp-frame | error | a stamp under a caption, on a sticker subject, off its paper, on clipping text, under the headline, off the frame |
+| stamp-dark, stamp-busy, stamp-safe | warn | stamp on dark or busy mixed sticker paper; stamp letters in the safe zone |
+| title-caption, title-side, sub-caption, sub-repeat, sticker-title, headline-sticker | error, warn | hook title, sub chip and hook sticker |
+| caption-wide | error | one caption word wider than the 940 px row |
+| sticker-caption, text-caption, card-caption, clip-caption, card-top | error, warn | stickers, text lines, list and chart cards, clipping card against captions and the top safe zone |
+| headline-side, footer-side | warn | a headline row or footer wider than the side safe zones |
+| map-camera, map-clip, map-overlap, map-caption, map-side, tag-side | error, warn | maps: camera range, labels cut by the map edge, labels on each other or under captions, side safe zone, tag width |
+| list-fit, chart-fit | error, warn | list card text and chart title, labels and values that do not fit |
+| empty-stage, static | warn | only the backdrop on screen for over 90 frames; nothing new for over 210 frames |
+| late-cue | warn | a stamp, fate, tag, bar, pin, typed body, highlight, scatter or figure that lands under 20 frames before the cut |
+| stamp-busy-px, stamp-dark-px | warn | --pixels only: real rendered pixels under the stamp letters just before it lands |
 
-6. Storyboard frames. npm run storyboard -- <slug>, then open out/<slug>-storyboard.jpg. Pass, for every scene: the subject is readable, text is inside the safe zone (220 px top, 380 px bottom, 70 px sides), nothing sits in the caption band (about y 1378 to 1500 for one line, more upward when a caption wraps), map labels stay inside the map, no two scenes in a row share the same picture idea.
+What it cannot see: whether a picture fits the line, a sticker subject without a box, stress or a slightly off vowel, a name the recogniser does not know, a year read digit by digit when the recogniser itself writes digits (the number pass helps, it is not proof).
 
-7. Late details. For every stamp, winner card, strike, footer or pin that appears late, take node scripts/render.mjs <slug> --stills=<id>@0.95 and look at out/<slug>-<id>.png.
+### Measuring by hand (rarely needed)
 
-8. Slam peaks. For every stamp, take the slam peak still from the table above (scene frame stampAt + 2), and the settled still at stampAt + 16 if it is inside the scene.
-
-9. Hook with captions. Take a hook still while a caption is on screen, for example node scripts/render.mjs <slug> --stills=hook@0.35 and hook@0.7. Pass: the last line of the title, with its paper backing, ends above y 1378 (FIX-RULES 5).
-
-10. Geometry. `npm run layout -- <slug>` (also run inside npm run check) computes these from reel.json for stamps, the hook title, the sub chip and hook stickers, per frame, with the real slam scale and the caption actually on screen (wrapped rows included), and prints the frame and y values of each finding. Model and limits: the header of scripts/layout-check.mjs. Tested 17 Dec 2026: it finds FIX-RULES 1, 2 and 6 on the fixtures in test/layout/. FIX-RULES 5 (hook title) is now prevented by the hook itself, which shrinks a tall title (src/lib/hookFit.ts), and FIX-RULES 7 (clipping stamp off its paper) by Clipping.tsx. Errors, all blocking: stamp-caption, stamp-subject, title-caption, sub-caption, sticker-title, stamp-paper (clipping stamp, every slam frame from stampAt + 2) and sub-repeat. at and ok2 have no error and no warning. Measure on the stills only what it does not model (maps, lists, cards, footers, unmarked sticker subjects), the same way:
-    - Stamp box at 2.2x stays above the caption band. Measure the settled stamp on the still: top T and bottom B of its outer border, including the tilt. Centre cy = (T + B) / 2, half height h = (B - T) / 2. The box at 2.2x reaches cy + 2.2 * h. Pass: cy + 2.2 * h < 1378. Measure on the still, not from props, because the slow camera push scales the scene a little. Example, before the fix: at typewriter "LATE 1800s" settled at about T 1033, B 1276, so the 2.2x box reached about y 1422, inside the caption band. It now sits above the keycap. at pick "@ = AT" settles at about T 897, B 1085 and reaches about y 1198, clear.
-    - A stamp never covers the subject of the sticker it labels, at the slam peak or settled (FIX-RULES 6). Before the fix, at typewriter "LATE 1800s" covered the bottom of the @ on the keycap.
-    - Nothing hangs off its paper. A clipping stamp stays on the sheet (FIX-RULES 7). Before the fix, at shop "EACH" hung off the ledger. Also look at the slam peak: a clipping stamp must not cover the quote, the note or the source line.
-    - A hook sticker is fully visible and not on the title, and no sub chip repeats a caption (FIX-RULES 2).
-    - Stickers stay inside the frame (npm run check warns).
-
-11. FIX-RULES. Read docs/FIX-RULES.md and check every rule there against the stills, including the issues marked fixed, which must stay fixed.
-
-Only when all 11 pass, and only when the user asks for the video: node scripts/render.mjs <slug>.
+When a finding needs a second look, measure on a still taken at the finding's frame (pos = (f + 0.5) / sceneFrames, see above). Stamp box at the slam peak: settled top T and bottom B with tilt, centre cy = (T + B) / 2, half height h = (B - T) / 2, the 2.2x box reaches cy + 2.2 h; it must end above y 1378 (a wrapped caption reaches about y 1238). Measure on the still, not from props, because the camera push scales the scene a little.
 
 ## After render: short checklist
 
@@ -129,10 +146,10 @@ Tested 17 Dec 2026: npm run analyze -- at passes the technical checks (69.367 s,
 
 | change | redo |
 |---|---|
-| narration text (vo) | check, tts, check again, pronounce script, storyboard, late and slam stills |
-| layout prop only (position, size, text on screen) | check (reel.json must not be stale; rerun tts, unchanged scenes are cached), storyboard.md, storyboard, stills of the changed scene |
-| pronounce map | tts, pronounce script, listen after render |
-| sticker added | licence record in assets/cutouts.json, check, storyboard |
-| engine fix in src/ | tsc, lint selftest, storyboard and stills of every reel that uses the changed part (a Clipping.tsx change also affects ok2) |
+| narration text (vo) | tts, validate, keyframes |
+| layout prop only (position, size, text on screen) | tts (rewrites reel.json, unchanged scenes are cached), storyboard.md, validate (--pixels if a stamp moved), keyframes of the changed scene |
+| pronounce map | tts, validate (pron-raw, pron-asr), listen after render |
+| sticker added | licence record and subject box in assets/cutouts.json, validate --pixels, keyframes |
+| engine fix in src/ | layout model in scripts/layout-check.mjs, tsc, npm run selftest, validate and keyframes of every reel that uses the changed part |
 | after a video render | npm run analyze, contact sheet, listen, FIX-RULES |
 | a problem found after render | fix it, redo the before render steps for the changed part, and render again only when the user asks |

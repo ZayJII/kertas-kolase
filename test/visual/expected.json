@@ -1,0 +1,17 @@
+{
+ "at": [
+  "pick:stamp-busy-px"
+ ],
+ "ok2": [],
+ "hello": [],
+ "hello-before-fix": [
+  "girls:stamp-busy-px"
+ ],
+ "hello-bad": [
+  "girls:stamp-dark-px"
+ ],
+ "checks-bad": [
+  "stamp-busy:stamp-busy-px"
+ ],
+ "checks-good": []
+}
