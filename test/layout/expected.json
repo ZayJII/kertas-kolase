@@ -1,23 +1,20 @@
 {
  "at-bad": [
-  "hook:title-caption",
-  "hook:sub-caption",
   "hook:sub-repeat",
-  "hook:sticker-title",
-  "shop:stamp-paper",
   "typewriter:stamp-caption",
   "typewriter:stamp-subject",
   "pick:stamp-caption",
   "first:stamp-caption"
  ],
- "at-open": [
-  "hook:title-caption",
-  "shop:stamp-paper",
+ "at-before-fix": [
   "typewriter:stamp-caption",
   "typewriter:stamp-subject"
  ],
- "ok2-ref": [
-  "hook:sub-repeat",
-  "clipping:stamp-paper"
- ]
+ "ok2-before-fix": [
+  "hook:sub-repeat"
+ ],
+ "at-fixed": [],
+ "ok2-fixed": [],
+ "at": [],
+ "ok2": []
 }

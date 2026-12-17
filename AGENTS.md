@@ -12,7 +12,7 @@ The only file an agent must read for kertas-kolase: script-driven 9:16 cut-paper
 6. Voice: Kokoro only, `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.0}}`.
 7. Timeline 55 to 70 s, measured from the timeline after the real Kokoro voice, never from word count. Leave room under 70 s.
 8. One look only: the digital cut-paper collage. There is no style or variant setting.
-9. `npm run check` includes the layout check (scripts/layout-check.mjs): stamps, hook title, sub chip and hook stickers against the captions, stamps on a marked sticker subject, clipping stamps off their paper. It does not model maps, lists, cards, footers or plain stickers against captions. A clean check is not a visual pass; look at stills.
+9. `npm run check` includes the layout check (scripts/layout-check.mjs): stamps, hook title, sub chip and hook stickers against the captions, stamps on a marked sticker subject, clipping stamps off their paper. It does not model maps, lists, cards, footers, clipping stamps against the clipping text or note, or plain stickers against captions. A clean check is not a visual pass; look at stills.
 
 ## Files an agent touches
 
@@ -54,8 +54,8 @@ npx tsc --noEmit; npm run lint:selftest; npm run pronounce:test; npm run layout:
 6. Storyboard sheet: subject readable, text in the safe zone (220 px top, 380 px bottom, 70 px sides), nothing in the caption band y 1378 to 1500 (a wrapped caption grows upward), map labels inside the map, no two scenes in a row with the same picture idea.
 7. Late details: a still at `<id>@0.95` for every stamp, winner, strike, footer or pin that appears late.
 8. Stamps: the layout check tests every slam frame from stampAt + 2 (first visible pose, 1.84x cutout, 1.63x clipping) against the caption on screen; no error allowed. Still take the slam peak still (stampAt + 2) and the settled one (stampAt + 16) to look at; frames come from docs/ANALYSIS.md or the finding. A wrapped caption reaches up to about y 1238.
-9. A stamp never covers the subject of the sticker it labels, a face, a note or a source line, and stays on its paper. When one part of a sticker carries the meaning (a glyph, a face, a date), mark it in assets/cutouts.json as `"subject": [x0, y0, x1, y1]` (fractions of the image); the check then flags any stamp on it. Unmarked stickers: judge on the stills. A clipping stamp position is fixed in src/components/Clipping.tsx.
-10. Hook: a still while a caption is on screen (hook@0.35, hook@0.7). The check computes the title bottom (with backing) against every hook caption, a hidden or repeating sub chip and a hook sticker behind the title. Read the script too: a fully hidden sub never shows in a still.
+9. A stamp never covers the subject of the sticker it labels, a face, a note, a source line or the clipping text, and stays on its paper. A cutout stamp stays off every caption, wrapped rows included; if the space under its sticker is taken by captions, put it above the sticker or make it smaller. When one part of a sticker carries the meaning (a glyph, a face, a date), mark it in assets/cutouts.json as `"subject": [x0, y0, x1, y1]` (fractions of the image); the check then flags any stamp on it. Unmarked stickers: judge on the stills. The clipping stamp position is fixed in src/components/Clipping.tsx and must stay inside the sheet at the slam peak too.
+10. Hook: a still while a caption is on screen (hook@0.35, hook@0.7). The hook shrinks its title by itself when the title block would reach the caption band (src/lib/hookFit.ts), so do not hand tune `size` for that. The check computes the title bottom (with backing) against every hook caption, a hidden or repeating sub chip and a hook sticker behind the title. Read the script too: a fully hidden sub never shows in a still.
 11. Every rule and open issue in docs/FIX-RULES.md checked against the stills.
 
 ## After render (short)
@@ -69,14 +69,11 @@ Blocks delivery: wrong format, duration off, clipping, anything covering text or
 
 ## Reel status
 
-- `ok2` reference, "Why do we say OK?", 67.57 s. Local out/ok2.mp4 is outdated (42.87 s, older script).
-- `at` "Why is @ in every email address?", 9 scenes, 69.37 s. out/at.mp4 rendered 16 Dec 2026.
+- `ok2` reference, "Why do we say OK?", 67.57 s. Local out/ok2.mp4 is outdated (42.87 s, older script, and older layout).
+- `at` "Why is @ in every email address?", 9 scenes, 69.37 s. out/at.mp4 rendered 16 Dec 2026, now outdated: the layout changed on 17 Dec 2026 (hook title, typewriter stamp, clipping stamp).
 - `ok` archived v1 (about 38 s). `layout-test` silent layout test. Neither is published.
 
-Open layout issues in the at video (not accepted; `npm run check -- at` fails on them until fixed):
-- Hook captions cover the bottom of the multi-line title "@ IN EVERY / EMAIL?".
-- typewriter stamp "LATE 1800s" covers the bottom of the @ on the keycap.
-- shop clipping stamp "EACH" hangs slightly off the ledger (fix lives in Clipping.tsx and also affects ok2).
+Open layout issues: none. Both videos need a re-render only when the user asks.
 
 ## Where to record
 

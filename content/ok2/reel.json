@@ -17,7 +17,6 @@
     "lines": [
      "O.K.?"
     ],
-    "sub": "a hundred times a day",
     "cutouts": [
      {
       "src": "cutouts/newspaper.png",
@@ -33,7 +32,7 @@
     "accentCue": "okay"
    },
    "timing": {
-    "hash": "b7dd3cf205",
+    "hash": "79e22a41a3",
     "audio": "vo/ok2/hook.mp3",
     "voEnd": 5.14,
     "words": [
@@ -204,7 +203,7 @@
     "scatterCue": "anywhere"
    },
    "timing": {
-    "hash": "ee2d1fd8a6",
+    "hash": "de83443182",
     "audio": "vo/ok2/world.mp3",
     "voEnd": 4.62,
     "words": [
@@ -295,7 +294,7 @@
     "zoom": 5.5
    },
    "timing": {
-    "hash": "b0d9a2678a",
+    "hash": "287e6fa4cd",
     "audio": "vo/ok2/boston.mp3",
     "voEnd": 7.32,
     "words": [
@@ -408,7 +407,7 @@
     "stampCue": "correct"
    },
    "timing": {
-    "hash": "c8ccac3ebe",
+    "hash": "13b7da3cae",
     "audio": "vo/ok2/clipping.mp3",
     "voEnd": 5.72,
     "words": [
@@ -538,7 +537,7 @@
     ]
    },
    "timing": {
-    "hash": "5f9a83dd69",
+    "hash": "9d6114f177",
     "audio": "vo/ok2/others.mp3",
     "voEnd": 6.6,
     "words": [
@@ -661,7 +660,7 @@
     "tag": "\"OLD KINDERHOOK\" = O.K."
    },
    "timing": {
-    "hash": "d48a391df1",
+    "hash": "5455aed88b",
     "audio": "vo/ok2/vanburen.mp3",
     "voEnd": 6.3,
     "words": [
@@ -769,7 +768,7 @@
     "footer": "rival papers, 1840"
    },
    "timing": {
-    "hash": "0734374abd",
+    "hash": "f656aff02e",
     "audio": "vo/ok2/rivals.mp3",
     "voEnd": 7.48,
     "words": [
@@ -970,7 +969,7 @@
     ]
    },
    "timing": {
-    "hash": "525ce861e9",
+    "hash": "70340183d7",
     "audio": "vo/ok2/lost.mp3",
     "voEnd": 3.26,
     "words": [
@@ -1059,7 +1058,7 @@
     "bigSize": 130
    },
    "timing": {
-    "hash": "16366243b9",
+    "hash": "9c2c9ab070",
     "audio": "vo/ok2/guesses.mp3",
     "voEnd": 11.4,
     "words": [
@@ -1250,7 +1249,7 @@
     "footer": "O.K. · since 1839"
    },
    "timing": {
-    "hash": "3e32cbb995",
+    "hash": "2df7aa52e6",
     "audio": "vo/ok2/outro.mp3",
     "voEnd": 5.035,
     "words": [

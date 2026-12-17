@@ -6,9 +6,9 @@ Check with real frames: `npm run storyboard -- at` (out/at-storyboard.jpg).
 | id | type | backdrop | subject (middle) | foreground / stickers | on-screen text | cue word |
 |---|---|---|---|---|---|---|
 | hook | hook | interior | title band "WHY IS THERE AN / @ IN EVERY / EMAIL?" | envelope sticker (own drawing), lower left, below the captions | no sub chip (the caption already says "yours too") | symbol |
-| shop | clipping | desk | recreated shop ledger, "@ 10 cents" marked | | ACCOUNTS, stamp EACH, note "illustration, not a real ledger" | loaves, each |
+| shop | clipping | desk | recreated shop ledger, "@ 10 cents" marked | | ACCOUNTS, stamp EACH inside the lower right of the ledger, note "illustration, not a real ledger" | loaves, each |
 | theories | list | interior | two cards: AD "a monks' shortcut", 1536 "jars of wine"; nobody wins or loses (contested) | | card text | monks, letter |
-| typewriter | cutout | desk (set) | @ keycap sticker | stamp LATE 1800s on the key | "Its own / key." | late, own, typewriters |
+| typewriter | cutout | desk (set) | @ keycap sticker | stamp LATE 1800s on the lined paper at the top left, above the headline, clear of the headline, the @ and the captions | "Its own / key." | late, own, typewriters |
 | bbn | map | city | US map, pin on Cambridge MA, 1971 | | label CAMBRIDGE 1971, tag "BBN · ARPANET" | cambridge |
 | pick | cutout | interior | terminal + @ keycap | stamp "@ = AT" under the terminal | "Never in / a name." | never, name, meant |
 | first | cutout | desk | two terminals side by side | stamp SIDE BY SIDE under them | "Entirely / forgettable." | entirely, forgettable, sitting |

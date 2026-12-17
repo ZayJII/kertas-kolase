@@ -107,9 +107,9 @@
         "stamp": {
           "text": "LATE 1800s",
           "cue": "typewriters",
-          "x": 430,
-          "y": 1060,
-          "size": 90,
+          "x": 260,
+          "y": 160,
+          "size": 52,
           "rot": -8
         },
         "backdrop": "desk"

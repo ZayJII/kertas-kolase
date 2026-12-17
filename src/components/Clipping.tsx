@@ -11,7 +11,7 @@ import { CP } from "../cutpaper/CutPaper";
  * Archival newspaper clipping: falls in, body text is typed out (typewriter + key sounds), one phrase gets a marker
  * highlight once it has been typed, and an optional red stamp slams down with a thud and a small shake.
  * Use real quotes verbatim or label the piece as a recreation. The note sits in the left part of the bottom line so the stamp,
- * which hangs over the lower right edge of the sheet, never covers it.
+ * which sits inside the lower right of the sheet, never covers it.
  */
 export const Clipping: React.FC<{
   source: string; date: string; headline: string; body: string; highlight?: string; highlightAt: number; stamp?: string; stampAt?: number;
@@ -51,8 +51,8 @@ export const Clipping: React.FC<{
       {stamp && (
         <div
           style={{
-            position: "absolute", right: 6, bottom: -34, fontFamily: fonts.display, fontSize: 64, color: stampCol, border: `10px solid ${stampCol}`, padding: "6px 24px", borderRadius: 10,
-            transform: `rotate(-9deg) scale(${1.9 - 0.9 * st})`, opacity: st > 0.02 ? 0.92 : 0, mixBlendMode: "multiply", textTransform: "uppercase",
+            position: "absolute", right: 84, bottom: 24, fontFamily: fonts.display, fontSize: 52, color: stampCol, border: `10px solid ${stampCol}`, padding: "6px 24px", borderRadius: 10,
+            transform: `rotate(-9deg) scale(${1.9 - 0.9 * st})`, transformOrigin: "50% 100%", opacity: st > 0.02 ? 0.92 : 0, mixBlendMode: "multiply", textTransform: "uppercase",
           }}
         >
           {stamp}

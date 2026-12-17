@@ -17,6 +17,7 @@ import { Sfx } from "../components/Sfx";
 import { CP, CP_SHADOW_SMALL, CpTitleBacking } from "../cutpaper/CutPaper";
 import { Backdrop, BASE } from "../cutpaper/Backdrops";
 import type { BackdropName } from "../lib/backdrop";
+import { hookTitleSize } from "../lib/hookFit";
 
 type Ctx = { p: Record<string, any>; timing: SceneTiming; dur: number; fps: number };
 const Region: React.FC<{ children: React.ReactNode; top?: number; bottom?: number; align?: string }> = ({ children, top = SAFE.top, bottom = 560, align = "center" }) => (
@@ -33,12 +34,14 @@ const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
   const kick = fall(frame, fps, 2);
   const w = wobble(frame, fps, 3, 1, 3);
   const lines: string[] = p.lines ?? [];
+  // shrink the title only when the block would reach the caption band (src/lib/hookFit.ts)
+  const titleSize = hookTitleSize(lines, p.kicker, p.sub, p.size ?? 330);
   const cue = cueFrame(timing.words, p.accentCue, fps, 2);
   return (
     <Region top={SAFE.top + 40} bottom={640}>
       <div style={{ background: CP.coral, color: C.white, fontFamily: fonts.condensed, fontWeight: 700, fontSize: 64, letterSpacing: 6, padding: "10px 34px", transform: `translateY(${(1 - kick) * -500}px) rotate(${-3 + w.rotate}deg)`, marginBottom: 40, boxShadow: CP_SHADOW_SMALL }}>{p.kicker}</div>
       {lines.map((l, i) => (
-        <div key={i} style={{ position: "relative", isolation: "isolate", fontFamily: fonts.display, fontSize: (p.size ?? 330) * 1.12, lineHeight: 1, color: CP.creamLight, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
+        <div key={i} style={{ position: "relative", isolation: "isolate", fontFamily: fonts.display, fontSize: titleSize * 1.12, lineHeight: 1, color: CP.creamLight, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
           <CpTitleBacking seed={i + 3} />
           <span style={{ display: "inline-block", padding: "0 20px" }}>{l}</span>
         </div>

@@ -20,7 +20,7 @@ render.mjs takes a still by position inside the scene: node scripts/render.mjs <
 
 ### Stamp slam frame
 
-A cutout stamp slams with scale(2.2 - 1.2 * st) (src/scenes/index.tsx). A clipping stamp slams with scale(1.9 - 0.9 * st) (src/components/Clipping.tsx). st is a spring that starts at 0 when the stamp is cued.
+A cutout stamp slams with scale(2.2 - 1.2 * st) (src/scenes/index.tsx). A clipping stamp slams with scale(1.9 - 0.9 * st) around its bottom centre (src/components/Clipping.tsx, since 17 Dec 2026). st is a spring that starts at 0 when the stamp is cued.
 
 - The stamp is invisible on the first two frames (it shows only once st > 0.02). The first visible pose is scene frame stampAt + 2, at about 1.84x for a cutout stamp and about 1.63x for a clipping stamp. That is the largest size you can see, so that is the slam peak frame to check.
 - The stamp has settled by about stampAt + 16.
@@ -63,14 +63,14 @@ Go in this order. Do not start a video render while any item fails.
 
 9. Hook with captions. Take a hook still while a caption is on screen, for example node scripts/render.mjs <slug> --stills=hook@0.35 and hook@0.7. Pass: the last line of the title, with its paper backing, ends above y 1378 (FIX-RULES 5).
 
-10. Geometry. `npm run layout -- <slug>` (also run inside npm run check) computes these from reel.json for stamps, the hook title, the sub chip and hook stickers, per frame, with the real slam scale and the caption actually on screen (wrapped rows included), and prints the frame and y values of each finding. Model and limits: the header of scripts/layout-check.mjs. Tested 17 Dec 2026: it finds FIX-RULES 1, 2, 5, 6 and 7 on the fixtures in test/layout/ and no error on ok2. Measure on the stills only what it does not model (maps, lists, cards, footers, unmarked sticker subjects), the same way:
-    - Stamp box at 2.2x stays above the caption band. Measure the settled stamp on the still: top T and bottom B of its outer border, including the tilt. Centre cy = (T + B) / 2, half height h = (B - T) / 2. The box at 2.2x reaches cy + 2.2 * h. Pass: cy + 2.2 * h < 1378. Measure on the still, not from props, because the slow camera push scales the scene a little. Example: at typewriter "LATE 1800s" settles at about T 1033, B 1276, so the 2.2x box reaches about y 1422, inside the caption band. at pick "@ = AT" settles at about T 897, B 1085 and reaches about y 1198, clear.
-    - A stamp never covers the subject of the sticker it labels, at the slam peak or settled (FIX-RULES 6). at typewriter: "LATE 1800s" covers the bottom of the @ on the keycap.
-    - Nothing hangs off its paper. A clipping stamp stays on the sheet (FIX-RULES 7). at shop: "EACH" hangs slightly off the ledger.
+10. Geometry. `npm run layout -- <slug>` (also run inside npm run check) computes these from reel.json for stamps, the hook title, the sub chip and hook stickers, per frame, with the real slam scale and the caption actually on screen (wrapped rows included), and prints the frame and y values of each finding. Model and limits: the header of scripts/layout-check.mjs. Tested 17 Dec 2026: it finds FIX-RULES 1, 2 and 6 on the fixtures in test/layout/. FIX-RULES 5 (hook title) is now prevented by the hook itself, which shrinks a tall title (src/lib/hookFit.ts), and FIX-RULES 7 (clipping stamp off its paper) by Clipping.tsx. Errors, all blocking: stamp-caption, stamp-subject, title-caption, sub-caption, sticker-title, stamp-paper (clipping stamp, every slam frame from stampAt + 2) and sub-repeat. at and ok2 have no error and no warning. Measure on the stills only what it does not model (maps, lists, cards, footers, unmarked sticker subjects), the same way:
+    - Stamp box at 2.2x stays above the caption band. Measure the settled stamp on the still: top T and bottom B of its outer border, including the tilt. Centre cy = (T + B) / 2, half height h = (B - T) / 2. The box at 2.2x reaches cy + 2.2 * h. Pass: cy + 2.2 * h < 1378. Measure on the still, not from props, because the slow camera push scales the scene a little. Example, before the fix: at typewriter "LATE 1800s" settled at about T 1033, B 1276, so the 2.2x box reached about y 1422, inside the caption band. It now sits above the keycap. at pick "@ = AT" settles at about T 897, B 1085 and reaches about y 1198, clear.
+    - A stamp never covers the subject of the sticker it labels, at the slam peak or settled (FIX-RULES 6). Before the fix, at typewriter "LATE 1800s" covered the bottom of the @ on the keycap.
+    - Nothing hangs off its paper. A clipping stamp stays on the sheet (FIX-RULES 7). Before the fix, at shop "EACH" hung off the ledger. Also look at the slam peak: a clipping stamp must not cover the quote, the note or the source line.
     - A hook sticker is fully visible and not on the title, and no sub chip repeats a caption (FIX-RULES 2).
     - Stickers stay inside the frame (npm run check warns).
 
-11. FIX-RULES. Read docs/FIX-RULES.md and check every rule there against the stills, including the issues still open.
+11. FIX-RULES. Read docs/FIX-RULES.md and check every rule there against the stills, including the issues marked fixed, which must stay fixed.
 
 Only when all 11 pass, and only when the user asks for the video: node scripts/render.mjs <slug>.
 

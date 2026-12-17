@@ -8,8 +8,9 @@
 //             bottom edge y 1500, so one row is about y 1378 to 1500 and a wrapped row grows upward. Not in the camera.
 //  camera     src/scenes/index.tsx Scene: push-in scale(1 + 0.07k) rotate translate around a seeded origin.
 //  stamp      cutout stamp (CutoutScene): Anton, border size/8.4, padding 4/30, rotate, scale(2.2 - 1.2 st).
-//             clipping stamp (Clipping.tsx): Anton 64 px, right 6, bottom -34, rotate -9, scale(1.9 - 0.9 st).
+//             clipping stamp (Clipping.tsx): Anton 52 px, right 84, bottom 24, rotate -9, scale(1.9 - 0.9 st) around its bottom centre.
 //             st is the same spring as fall(); the stamp is drawn once st > 0.02 (first visible frame stampAt + 2).
+//             The hook title size is fitted by src/lib/hookFit.ts so the title block ends above the caption band.
 //  hook       Hook: kicker (Oswald 700 64 px) + title lines (Anton size * 1.12, wrapped at 1040 px) + sub chip, centred
 //             in y 260 to 1280; each title line has a full width backing from -4% to +9% of its height (coral strip).
 //  stickers   Cutout.tsx: PNG aspect from the file header, seeded x jitter, depth drift, rotation.
@@ -17,14 +18,15 @@
 //             never cover (for example the @ glyph of at_keycap). Without it only a stamp hiding half the sticker counts.
 // Text widths come from scripts/font-metrics.json (python3 scripts/make-font-metrics.py). Accuracy is a few px.
 //
-// Findings: "error" = a stamp or title under a caption, a stamp on a sticker subject, a hidden hook sticker or sub chip
-// (npm run check and render.mjs refuse). "warn" = a clipping stamp off its paper (the position lives in Clipping.tsx and
-// hits ok2 too, docs/FIX-RULES.md 7) or a sub chip that repeats the narration. "note" = a stamp border that tucks under a
+// Findings: "error" = a stamp or title under a caption, a stamp on a sticker subject, a hidden hook sticker or sub chip,
+// a clipping stamp off its paper, or a sub chip that repeats the narration (npm run check and render.mjs refuse).
+// "note" = a stamp border that tucks under a
 // caption for the first slam pose only (2 frames), tolerated.
 import fs from "node:fs";
 import path from "node:path";
 import { spring } from "remotion";
 import { sceneFrames, SCENE_LEAD } from "../src/lib/durations.ts";
+import { hookTitleSize } from "../src/lib/hookFit.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const FM = JSON.parse(fs.readFileSync(path.join(root, "scripts", "font-metrics.json"), "utf8"));
@@ -182,22 +184,28 @@ export function layoutCheck(reel, { registry } = {}) {
     }
 
     if (sc.type === "clipping" && p.stamp) {
-      // in the clipping's own box: card width 940 rotated -3 deg (height barely matters near the bottom edge, 640 assumed)
+      // in the clipping's own box: card width 940 rotated -3 deg (height barely matters near the bottom edge, 640 assumed).
+      // stamp: Anton 52 px, right 84, bottom 24, rotate -9, scale(1.9 - 0.9 st) around its bottom centre (transformOrigin 50% 100%).
       const cw = 940, ch = 640, text = String(p.stamp).toUpperCase();
-      const sw = textW("anton", 64, text) + 48 + 20, sh = lineH("anton", 64) + 12 + 20;
+      const sw = textW("anton", 52, text) + 48 + 20, sh = lineH("anton", 52) + 12 + 20;
       const stampAt = cueFrame(sc.timing.words, p.stampCue ?? String(p.stamp).split(" ").pop(), fps, 5);
-      const f = Math.min(stampAt + 16, dur - 1), st = fall(f, fps, stampAt, 20), scale = 1.9 - 0.9 * st;
-      const x = cw - 6 - sw, y = ch + 34 - sh;
-      const stamp = rotScale(rectPoly(x, y, sw, sh), x + sw / 2, y + sh / 2, -9, scale);
+      const x = cw - 84 - sw, y = ch - 24 - sh;
       const paper = rotScale(rectPoly(0, 0, cw, ch), cw / 2, ch / 2, -3);
-      const off = 1 - overlap(stamp, paper) / area(stamp);
-      // how far the lowest stamp corner sits below the paper's bottom edge
-      const [a, b] = [paper[2], paper[3]], below = Math.max(...stamp.map(([px, py]) => ((b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]))) * -1;
-      if (off > 0.02) add("warn", sc.id, "stamp-paper", "clipping stamp \"" + text + "\" hangs off its paper: " + Math.round(off * 100) + "% of the stamp is outside, up to " + r0(-below) + " px below the bottom edge (scene frame " + f + ", scale " + scale.toFixed(2) + "). Fix in src/components/Clipping.tsx");
+      let worstOff = null;
+      for (let f = stampAt + 2; f <= Math.min(stampAt + 20, dur - 1); f++) {
+        const st = fall(f, fps, stampAt, 20); if (st <= 0.02) continue;
+        const scale = 1.9 - 0.9 * st;
+        const stamp = rotScale(rectPoly(x, y, sw, sh), x + sw / 2, y + sh, -9, scale);
+        const off = 1 - overlap(stamp, paper) / area(stamp);
+        // how far the lowest stamp corner sits below the paper's bottom edge
+        const [a, b] = [paper[2], paper[3]], below = Math.max(...stamp.map(([px, py]) => ((b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]))) * -1;
+        if (off > 0.02 && (!worstOff || off > worstOff.off)) worstOff = { off, f, scale, below };
+      }
+      if (worstOff) add("error", sc.id, "stamp-paper", "clipping stamp \"" + text + "\" hangs off its paper: " + Math.round(worstOff.off * 100) + "% of the stamp is outside, up to " + r0(-worstOff.below) + " px below the bottom edge (scene frame " + worstOff.f + ", scale " + worstOff.scale.toFixed(2) + "). Fix in src/components/Clipping.tsx");
     }
 
     if (sc.type === "hook") {
-      const F = (p.size ?? 330) * 1.12, lines = p.lines ?? [];
+      const F = hookTitleSize(p.lines ?? [], p.kicker, p.sub, p.size ?? 330) * 1.12, lines = p.lines ?? [];
       const kh = p.kicker ? lineH("oswald700", 64) + 20 : 0, kw = p.kicker ? textW("oswald700", 64, p.kicker, 6) + 68 : 0;
       const wrapped = lines.map((l) => { const rows = []; let cur = ""; for (const w of l.split(" ")) { const t = cur ? cur + " " + w : w; if (cur && textW("anton", F, t) > W - 40) { rows.push(cur); cur = w; } else cur = t; } if (cur) rows.push(cur); return rows; });
       const subH = p.sub ? 50 + lineH("specialelite", 52) + 16 : 0;
@@ -225,7 +233,7 @@ export function layoutCheck(reel, { registry } = {}) {
         const sy = ys(subPoly);
         if (subHits.length) add("error", sc.id, "sub-caption", "sub chip \"" + p.sub + "\" (y " + r0(Math.min(...sy)) + " to " + r0(Math.max(...sy)) + ") sits under the captions (" + subHits.join(" / ") + ")");
         const said = (sc.vo ?? "").split(/\s+/).map(norm).filter(Boolean).join(" "), sub = String(p.sub).split(/\s+/).map(norm).filter(Boolean).join(" ");
-        if (sub && (" " + said + " ").includes(" " + sub + " ")) add("warn", sc.id, "sub-repeat", "sub chip \"" + p.sub + "\" repeats the narration, so it repeats a caption. Leave it out");
+        if (sub && (" " + said + " ").includes(" " + sub + " ")) add("error", sc.id, "sub-repeat", "sub chip \"" + p.sub + "\" repeats the narration, so it repeats a caption. Leave it out");
       }
       // 2. hook sticker hidden by (or lying on) the title, kicker or sub
       (p.cutouts ?? []).forEach((c, i) => {

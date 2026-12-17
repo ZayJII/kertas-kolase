@@ -18,7 +18,7 @@ Caption band: captions sit with `bottom = SAFE.bottom + 40` (SAFE.bottom is 380)
 - Where: hook, envelope sticker at `x: 640, y: 70`, plus `sub: "yours too"`.
 - Problem: the sticker sat up in the title area and was not readable as a sticker. The sub line "yours too" was always covered, and the caption already says "yours too".
 - Fix: moved the envelope to `x: 40, y: 1530`, lower left, below the captions, and removed the sub (commit `175303b`).
-- Rule: a hook sticker must be fully visible and must not sit on the title. Do not add a sub chip that repeats the caption or that the title covers. If the caption already says those words, leave the sub out. Checked by `npm run layout` (errors sticker-title and sub-caption, warning sub-repeat).
+- Rule: a hook sticker must be fully visible and must not sit on the title. Do not add a sub chip that repeats the caption or that the title covers. If the caption already says those words, leave the sub out. Checked by `npm run layout` (errors sticker-title, sub-caption and sub-repeat).
 
 ### 3. Storyboard no longer matched the script
 
@@ -32,29 +32,38 @@ Caption band: captions sit with `bottom = SAFE.bottom + 40` (SAFE.bottom is 380)
 - Fix: `scripts/pronounce.py` speaks `@` as "at", including `@name` and `name@host.net`. Captions keep the written `@`. Rules VERSION 2. The script `pronounce` map still wins for years and acronyms: `1536` "fifteen thirty six", `1971` "nineteen seventy one", `BBN` "bee bee en", `ARPANET` "arpa net".
 - Rule: already in `docs/TTS.md`. Captions show the written symbol. Only the spoken text changes.
 
-## Found in the `at` video and not fixed yet
+## Found in the `at` video, fixed 17 Dec 2026
 
-These are still in `out/at.mp4`. Do not treat them as accepted.
+These were in `out/at.mp4`. The layout is fixed now; the videos `out/at.mp4` and `out/ok2.mp4` still show the old layout until the user asks for a new render.
 
-### 5. Hook captions cover the title when the title has several lines
+### 5. Hook captions cover the title when the title has several lines (fixed)
 
-- Where: hook, title lines "@ IN EVERY" and "EMAIL?" under the kicker. Frames around 1.0 s and 2.2 s.
-- Problem: the caption chips ("EVERY EMAIL ADDRESS", then "@ IN IT.") sit on the bottom of "EMAIL?" and cover the lower part of those letters. The gaps between chips also show the coral strip of the title.
-- Why it showed up here: `at` has two title lines. The ok2 hook has one short line, "O.K.?", so its captions sit below the title with space.
-- Rule: a hook title must end above the caption band. If the title needs two or more lines, shrink the title or use fewer lines so the last line stays above the captions. Check a hook frame while a caption is on screen. Do not assume the ok2 hook layout is safe for a longer title. Checked by `npm run layout` (error title-caption).
+- Where: hook, title lines "@ IN EVERY" and "EMAIL?" under the kicker. "@ IN EVERY" also wrapped, so the title had three rows.
+- Problem: the caption chips sat on the bottom of "EMAIL?" and covered the lower part of those letters. Title bottom y 1475, caption top y 1378.
+- Why it showed up here: `at` has two title lines, and the first one wrapped. The ok2 hook has one short line, "O.K.?", so its captions sit below the title with space.
+- Fix: the hook now picks its title size itself (`src/lib/hookFit.ts`, used by `Hook` in `src/scenes/index.tsx`). It starts from `props.size` (default 330) and steps down by 2 until the bottom of the last title line, with its paper backing and the sub chip, is at or above y 1362 in the layout model, which leaves room for the camera push. `at` gets size 278 instead of 330 and keeps its three rows. ok2 and layout-test stay at 330.
+- Rule: a hook title, with its backing, must end above the caption band, whatever the number of lines. Do not set a smaller `size` by hand for this; the hook shrinks the title only when needed. Checked by `npm run layout` (error title-caption), which uses the same fitted size.
 
-### 6. Stamp covers the sticker it is meant to label
+### 6. Stamp covers the sticker it is meant to label (fixed)
 
-- Where: `typewriter`, stamp "LATE 1800s" at `x: 430, y: 1060`.
-- Problem: the stamp covers the bottom of the @ keycap. The stamp text and the caption stay readable.
-- Rule: a stamp may sit near a sticker, but it must not cover the sticker's subject (here the @ on the key). Check the slam frame too, because the stamp is 2.2x at the start. Checked by `npm run layout` for stickers with a `subject` box in assets/cutouts.json (error stamp-subject); at_keycap has one. At the slam peak "LATE 1800s" also covers the caption "SOME TYPEWRITERS GAVE" (error stamp-caption).
+- Where: `typewriter`, stamp "LATE 1800s" at `x: 430, y: 1060`, size 90.
+- Problem: the stamp covered the bottom of the @ keycap (32% of the @ at the slam peak). At the slam peak it also covered the wrapped caption "SOME TYPEWRITERS GAVE" (two caption rows reach up to about y 1238).
+- Fix: in `content/at/script.json` the stamp moved to `x: 260, y: 160`, size 52. It sits on the lined paper at the top left, above the headline. A first try put it between the headline and the keycap (`x: 360, y: 640`, size 64): that cleared the @ and the captions, but the second headline line "KEY." drops in later and landed on the stamp. The stills at every caption showed it, the layout check does not model headlines. reel.json regenerated with `npm run tts -- at` (voice cached, unchanged).
+- Rule: a stamp may sit near a sticker, but it must not cover the sticker's subject (here the @ on the key), at the slam peak or settled. It must also clear every caption, including a wrapped second row. Check the slam frame too, because the stamp is about 1.84x at the first visible pose. When the space under a sticker is taken by the captions, put the stamp above the sticker or make it smaller, and check the late still too, because a headline line can arrive after the stamp. Checked by `npm run layout` (errors stamp-subject for stickers with a `subject` box in assets/cutouts.json, and stamp-caption).
 
-### 7. Clipping stamp hangs off the paper
+### 7. Clipping stamp hangs off the paper (fixed)
 
-- Where: `shop`, stamp "EACH".
-- Problem: the stamp sits on the bottom-right corner of the ledger and hangs slightly off the paper. "EACH" is still readable.
-- Why it was left: the position is fixed in `src/components/Clipping.tsx` (`right: 6, bottom: -34`). `script.json` cannot move it. Changing that file also changes ok2.
-- Rule: a clipping stamp must stay on its paper. If it hangs off, the fix is in `Clipping.tsx`, and every reel that uses a clipping stamp must be checked afterwards, including ok2. Do not change it for one reel alone. Checked by `npm run layout` (warning stamp-paper). The ok2 stamp "ALL CORRECT" hangs off the same way.
+- Where: `at` `shop`, stamp "EACH"; ok2 `clipping`, stamp "ALL CORRECT".
+- Problem: the stamp sat on the bottom-right corner of the sheet and hung off the paper: 41% of EACH and 38% of ALL CORRECT were outside.
+- Fix: in `src/components/Clipping.tsx` the stamp moved from `right: 6, bottom: -34` to `right: 84, bottom: 24`, its font went from 64 to 52 px, and it scales around its bottom centre (`transformOrigin: "50% 100%"`), so the slam grows upward and sideways, not down past the paper edge. Both stamps now stay inside the sheet at the slam peak and settled. The smaller stamp also keeps the ok2 peak clear of the quote line "like sparks, upward." and the note.
+- Rule: a clipping stamp must stay on its paper at every slam frame, peak included. The position is fixed in `Clipping.tsx`, so a change there must be checked on every reel with a clipping stamp (at, ok2, layout-test, ok). Do not change it for one reel alone. Checked by `npm run layout` (error stamp-paper, checked on every slam frame from stampAt + 2).
+
+### 8. ok2 hook sub chip repeated the narration (fixed)
+
+- Where: ok2 hook, `sub: "a hundred times a day"`.
+- Problem: the narration says "You say it like a hundred times a day", so the sub chip repeated a caption (rule 2).
+- Fix: removed the sub from `content/ok2/script.json`. The hook still has the kicker, the big "O.K.?" and the newspaper sticker, so it does not look empty. reel.json regenerated with `npm run tts -- ok2`; only cache hashes changed, the voice and word timing are the same.
+- Rule: no sub chip that repeats the narration or a caption. Leave it out. Checked by `npm run layout` (error sub-repeat).
 
 ## Also kept from making `at`
 
