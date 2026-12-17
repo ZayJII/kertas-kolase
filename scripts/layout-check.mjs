@@ -23,10 +23,11 @@
 // "note" = a stamp border that tucks under a
 // caption for the first slam pose only (2 frames), tolerated.
 import fs from "node:fs";
+import zlib from "node:zlib";
 import path from "node:path";
 import { spring } from "remotion";
 import { sceneFrames, SCENE_LEAD } from "../src/lib/durations.ts";
-import { hookTitleSize } from "../src/lib/hookFit.ts";
+import { hookTitleSize, HOOK_WRAP } from "../src/lib/hookFit.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const FM = JSON.parse(fs.readFileSync(path.join(root, "scripts", "font-metrics.json"), "utf8"));
@@ -114,6 +115,40 @@ export const captionRows = (chunk) => {
   });
 };
 const capText = (chunk) => chunk.map((w) => w.w).join(" ").toUpperCase();
+// first and last frame each chunk is on screen (Captions.tsx: from start - 0.05 s until the next chunk, hidden after end + 0.6 s)
+export const captionMoments = (chunks, dur, fps) => {
+  const out = [];
+  chunks.forEach((c, k) => {
+    let first = -1, last = -1;
+    for (let f = 0; f < dur; f++) { if (captionAt(chunks, f, fps) === c) { if (first < 0) first = f; last = f; } else if (first >= 0) break; }
+    if (first >= 0) { out.push({ cap: c, f: first }); if (last !== first) out.push({ cap: c, f: last }); }
+  });
+  return out;
+};
+
+// ---- headlines (KineticText chips, src/components/KineticText.tsx) ----
+// chips: Anton <size>, line height 1, padding 0.06 size / 0.14 size, gap 0.1 size, wrapped at the frame width.
+// Each line sits in a wrapper with margin-bottom <mb>; the block is centred in the region [top, bottom].
+const headlineBoxes = (lines, size, mb, top, bottom, extra = []) => {
+  const chipH = size * 1.12, gap = size * 0.1, rowsOf = (l) => {
+    const ws = l.split(" ").map((w) => textW("anton", size, w.toUpperCase()) + size * 0.28), rows = [[]]; let sum = 0;
+    for (const cw of ws) { if (rows[rows.length - 1].length && sum + gap + cw > W) { rows.push([]); sum = 0; } sum += (rows[rows.length - 1].length ? gap : 0) + cw; rows[rows.length - 1].push(cw); }
+    return rows.map((r) => r.reduce((a, b) => a + b, 0) + gap * (r.length - 1));
+  };
+  const blocks = lines.map(rowsOf), H = blocks.reduce((a, r) => a + r.length * chipH + (r.length - 1) * gap + mb, 0) + extra.reduce((a, e) => a + e.h + e.mt, 0);
+  let y = (top + bottom) / 2 - H / 2; const out = [];
+  blocks.forEach((rows, i) => { rows.forEach((wd) => { out.push({ what: "headline \"" + lines[i] + "\"", poly: rectPoly(W / 2 - wd / 2, y, wd, chipH) }); y += chipH + gap; }); y += mb - gap; });
+  for (const e of extra) { y += e.mt; out.push({ what: e.what, poly: rotScale(rectPoly(W / 2 - e.w / 2, y, e.w, e.h), W / 2, y + e.h / 2, e.rot ?? 0) }); y += e.h; }
+  return out;
+};
+// a cue-driven visual that lands less than LATE_MIN frames before the scene ends is barely seen
+const LATE_MIN = 20;
+// share of a sticker that the cutout headline may cover before it counts as hiding it
+const HEADLINE_COVER = 0.04;
+// share of a sticker (its image box) that a caption may cover before it is reported
+const STICKER_UNDER_CAPTION = 0.15;
+// mean luminance of sticker paper below which a multiply stamp is hard to read (slate teal is about 0.36, khaki 0.57)
+const STAMP_DARK = 0.45;
 
 // ---- stickers ----
 const stickerInfo = (src) => {
@@ -129,6 +164,54 @@ const stickerPoly = (c, seed, f, fps, sub = [0, 0, 1, 1]) => {
   const x = c.x + dx + drift, y = c.y + drift * 0.5, w = c.w, h = c.w * info.aspect;
   let [s0, t0, s1, t1] = sub; if (c.flip) [s0, s1] = [1 - s1, 1 - s0];
   return rotScale(rectPoly(x + s0 * w, y + t0 * h, (s1 - s0) * w, (t1 - t0) * h), x + w / 2, y + h / 2, c.rot ?? 0);
+};
+
+
+// ---- sticker pixels (minimal PNG reader: 8 bit RGB or RGBA, not interlaced), for stamp contrast ----
+const pngCache = new Map();
+export const readPng = (file) => {
+  if (pngCache.has(file)) return pngCache.get(file);
+  const buf = fs.readFileSync(file); let off = 8, w = 0, h = 0, ct = 0, bd = 0, il = 0; const idat = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off), type = buf.toString("ascii", off + 4, off + 8), d = buf.subarray(off + 8, off + 8 + len);
+    if (type === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); bd = d[8]; ct = d[9]; il = d[12]; }
+    if (type === "IDAT") idat.push(d);
+    if (type === "IEND") break;
+    off += 12 + len;
+  }
+  const ch = ct === 6 ? 4 : ct === 2 ? 3 : 0;
+  if (!ch || bd !== 8 || il) { pngCache.set(file, null); return null; }
+  const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * ch, px = Buffer.alloc(h * stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)), row = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= ch ? px[row + x - ch] : 0, b = y ? px[row - stride + x] : 0, c = x >= ch && y ? px[row - stride + x - ch] : 0;
+      let v = src[x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      px[row + x] = v & 255;
+    }
+  }
+  const out = { w, h, ch, px }; pngCache.set(file, out); return out;
+};
+// mean luminance (0 to 1) of the sticker paper under a polygon, and the share of the polygon that lies on the sticker
+const stickerLuma = (c, seed, f, fps, poly) => {
+  const info = stickerInfo(c.src); if (!info) return null;
+  const img = readPng(path.join(root, "public", "cutouts-cutpaper-art", info.name + ".png")); if (!img) return null;
+  const depth = c.depth ?? 1, dx = (rng(seed)() - 0.5) * 20 * depth, drift = (stepFrame(f, fps, 12) / fps) * 10 * (depth - 1);
+  const x0 = c.x + dx + drift, y0 = c.y + drift * 0.5, sw = c.w, sh = c.w * info.aspect, cx = x0 + sw / 2, cy = y0 + sh / 2, a = rad(-(c.rot ?? 0));
+  const xs = poly.map((q) => q[0]), yv = poly.map((q) => q[1]), inside = (x, y) => { let s = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) s = !s; } return s; };
+  let n = 0, on = 0, sum = 0, dark = 0;
+  for (let y = Math.min(...yv); y <= Math.max(...yv); y += 6) for (let x = Math.min(...xs); x <= Math.max(...xs); x += 6) {
+    if (!inside(x, y)) continue; n++;
+    const u = cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), v = cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a);
+    let ix = Math.floor(((u - x0) / sw) * img.w); const iy = Math.floor(((v - y0) / sh) * img.h);
+    if (c.flip) ix = img.w - 1 - ix;
+    if (ix < 0 || iy < 0 || ix >= img.w || iy >= img.h) continue;
+    const k = (iy * img.w + ix) * img.ch; if (img.ch === 4 && img.px[k + 3] < 128) continue;
+    on++; const l = (0.2126 * img.px[k] + 0.7152 * img.px[k + 1] + 0.0722 * img.px[k + 2]) / 255; sum += l; if (l < STAMP_DARK) dark++;
+  }
+  return n ? { share: on / n, luma: on ? sum / on : 1, dark: on ? dark / on : 0 } : null;
 };
 
 // ---- the check ----
@@ -181,6 +264,13 @@ export function layoutCheck(reel, { registry } = {}) {
         if (process.env.LAYOUT_DEBUG) console.log("dbg subject", sc.id, info.name, "peak", peak.cov.toFixed(3), "at", peak.f, "settled", settled.toFixed(3));
         if (subj ? peak.cov > 0.05 : settled > 0.5) add("error", sc.id, "stamp-subject", "stamp \"" + p.stamp.text + "\" covers " + Math.round(peak.cov * 100) + "% of " + (subj ? "the subject of " : "") + "sticker " + info.name + " at scene frame " + peak.f + " (scale " + peak.scale.toFixed(2) + "), " + Math.round(settled * 100) + "% once settled");
       });
+      // 3. stamp contrast: the stamp blends with multiply, so on dark paper (teal, ink, dusty blue) it nearly disappears
+      (p.figures ?? []).forEach((fig, i) => {
+        const s = poly(settleF); if (!s) return;
+        const lu = stickerLuma(fig, fig.seed ?? i + 1, settleF, fps, rotScale(rectPoly(sx, sy, sw, sh), sx + sw / 2, sy + sh / 2, rot, 1));
+        if (process.env.LAYOUT_DEBUG && lu) console.log("dbg stamp-luma", sc.id, stickerInfo(fig.src)?.name, "share", lu.share.toFixed(2), "luma", lu.luma.toFixed(2), "dark", lu.dark.toFixed(2));
+        if (lu && lu.share > 0.3 && lu.luma < STAMP_DARK) add("warn", sc.id, "stamp-dark", "stamp \"" + p.stamp.text + "\" sits on dark paper of sticker " + stickerInfo(fig.src).name + " (mean luminance " + lu.luma.toFixed(2) + " under " + Math.round(lu.share * 100) + "% of the stamp). It blends with multiply and is hard to read there; put it on light paper (cream, khaki) or on the backdrop");
+      });
     }
 
     if (sc.type === "clipping" && p.stamp) {
@@ -202,12 +292,122 @@ export function layoutCheck(reel, { registry } = {}) {
         if (off > 0.02 && (!worstOff || off > worstOff.off)) worstOff = { off, f, scale, below };
       }
       if (worstOff) add("error", sc.id, "stamp-paper", "clipping stamp \"" + text + "\" hangs off its paper: " + Math.round(worstOff.off * 100) + "% of the stamp is outside, up to " + r0(-worstOff.below) + " px below the bottom edge (scene frame " + worstOff.f + ", scale " + worstOff.scale.toFixed(2) + "). Fix in src/components/Clipping.tsx");
+      // stamp over the note or the last body line (card content x 46 to 894; the note is the last block, its bottom at
+      // ch - 46, max width 56% when there is a stamp; the body above it is Special Elite 56 px, line height 1.36). From the
+      // second slam pose on (first pose tolerated, like the cutout stamp border).
+      const wrapW = (font, size, text, maxW) => { const out = []; let cur = ""; for (const w of String(text).split(/\s+/)) { const t = cur ? cur + " " + w : w; if (cur && textW(font, size, t) > maxW) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
+      const texts = [];
+      let bottomY = ch - 46;
+      if (p.note) {
+        const nl = wrapW("specialelite", 28, p.note, 848 * 0.56), nh = nl.length * 28 * 1.3;
+        texts.push({ what: "note", poly: rotScale(rectPoly(46, bottomY - nh, Math.max(...nl.map((l) => textW("specialelite", 28, l))), nh), cw / 2, ch / 2, -3) });
+        bottomY -= nh + 18;
+      }
+      // the caret span (▌) always takes room after the last word, so it can push that word to a new line
+      const bl = wrapW("specialelite", 56, (p.body ?? "") + "▌", 848).map((l) => l.replace("▌", "")), lastW = textW("specialelite", 56, bl[bl.length - 1] ?? "");
+      texts.push({ what: "last body line \"" + (bl[bl.length - 1] ?? "") + "\"", poly: rotScale(rectPoly(46, bottomY - 56 * 1.36 + 10, lastW, 56 * 1.36 - 14), cw / 2, ch / 2, -3) });
+      for (const tx of texts) {
+        let worst = null;
+        for (let f = stampAt + 4; f <= Math.min(stampAt + 20, dur - 1); f++) {
+          const st = fall(f, fps, stampAt, 20); if (st <= 0.02) continue;
+          const ov = overlap(rotScale(rectPoly(x, y, sw, sh), x + sw / 2, y + sh, -9, 1.9 - 0.9 * st), tx.poly);
+          if (ov > TOL && (!worst || ov > worst.ov)) worst = { ov, f };
+        }
+        if (worst) add("error", sc.id, "stamp-text", "clipping stamp \"" + text + "\" covers the " + tx.what + " (scene frame " + worst.f + ", overlap " + r0(worst.ov) + " px²). Use a shorter stamp, a shorter last line or a note");
+      }
+    }
+
+
+
+    // ---- stickers under the captions (captions are drawn over everything): figures of a cutout scene and scene cutouts ----
+    {
+      const stickers = [...(sc.type === "cutout" ? (p.figures ?? []).map((c, i) => ({ c, seed: c.seed ?? i + 1, at: c.at ?? 4 + i * 6 })) : []), ...(p.cutouts ?? []).map((c, i) => ({ c, seed: c.seed ?? i + 20, at: c.at ?? 6 + i * 5 }))];
+      for (const { c, seed, at } of stickers) {
+        const info = stickerInfo(c.src); if (!info) continue;
+        const subj = reg[info.name]?.subject;
+        let worst = null;
+        for (const { cap, f } of captionMoments(chunks, dur, fps)) {
+          if (f < at + 10) continue;
+          const cm = cam(f), sp = cm(stickerPoly(c, seed, f, fps)), rows = captionRows(cap);
+          const cov = rows.reduce((a, r) => a + overlap(sp, r), 0) / area(sp);
+          const sj = subj ? cm(stickerPoly(c, seed, f, fps, subj)) : null, covS = sj ? rows.reduce((a, r) => a + overlap(sj, r), 0) / area(sj) : 0;
+          if (!worst || covS * 10 + cov > worst.covS * 10 + worst.cov) worst = { cov, covS, f, cap, top: Math.min(...ys(sp)), bottom: Math.max(...ys(sp)) };
+        }
+        if (!worst) continue;
+        if (process.env.LAYOUT_DEBUG) console.log("dbg sticker-caption", sc.id, info.name, "cov", worst.cov.toFixed(3), "subject", worst.covS.toFixed(3));
+        if (worst.covS > 0.02) add("error", sc.id, "sticker-caption", "the caption \"" + capText(worst.cap) + "\" covers " + Math.round(worst.covS * 100) + "% of the subject of sticker " + info.name + " at scene frame " + worst.f + " (sticker y " + r0(worst.top) + " to " + r0(worst.bottom) + "). Keep the sticker subject above y 1238 or below the captions");
+        else if (worst.cov > STICKER_UNDER_CAPTION) add("warn", sc.id, "sticker-caption", "the caption \"" + capText(worst.cap) + "\" covers " + Math.round(worst.cov * 100) + "% of sticker " + info.name + " at scene frame " + worst.f + " (sticker y " + r0(worst.top) + " to " + r0(worst.bottom) + "; a wrapped caption reaches y 1238)");
+      }
+    }
+
+    // ---- late cue-driven visuals: barely on screen when they land just before the scene ends ----
+    const late = (what, land) => { if (dur - land < LATE_MIN) add("warn", sc.id, "late-cue", what + " lands at scene frame " + land + ", " + (land > dur ? "after the scene ends at " + dur + " (never settles on screen)." : (dur - land) + " frame(s) before the scene ends at " + dur + ".") + " Cue it on an earlier word, or let the narration run on after it, so it stays up at least " + LATE_MIN + " frames"); };
+    const words = sc.timing.words;
+    if (sc.type === "cutout" && p.stamp) late("stamp \"" + p.stamp.text + "\" (settled)", cueFrame(words, p.stamp.cue, fps, 3) + 16);
+    if (sc.type === "clipping" && p.stamp) late("clipping stamp \"" + p.stamp + "\" (settled)", cueFrame(words, p.stampCue ?? String(p.stamp).split(" ").pop(), fps, 5) + 16);
+    if (sc.type === "list") (p.items ?? []).forEach((it, i) => { if (it.fate) late("fate \"" + it.fate + "\" of card " + it.big, cueFrame(words, it.fateCue, fps, 3) + (it.winner ? 0 : i * 5) + 6); });
+    if (sc.type === "map") late("map tag", cueFrame(words, p.pinCue ?? String(p.focus?.label ?? "").split(",")[0].toLowerCase().replace(/\s/g, ""), fps, 2.2) + 20 + 10);
+    if (sc.type === "chart") (p.bars ?? []).forEach((b, i) => late("bar " + b.label, Math.round(cueFrame(words, p.barCues?.[i] ?? b.label, fps, 1 + i * 1.2) / 2) * 2 - 8 + 16 + (b.highlight ? 14 : 0)));
+    // headline words are left out on purpose: they land on their spoken word, and the last one often closes the scene
+
+    // ---- cutout headline over its stickers (the headline chips are drawn on top of the figures) ----
+    if (sc.type === "cutout" && (p.lines ?? []).length) {
+      const boxes = headlineBoxes(p.lines, p.size ?? 140, 18, 240, 920), f = dur - 1, cm = cam(f);
+      (p.figures ?? []).forEach((fig, i) => {
+        const info = stickerInfo(fig.src); if (!info) return;
+        const seed = fig.seed ?? i + 1, sp = cm(stickerPoly(fig, seed, f, fps)), subj = reg[info.name]?.subject;
+        const cov = boxes.reduce((acc, b) => acc + overlap(cm(b.poly), sp), 0) / area(sp);
+        const sj = subj ? cm(stickerPoly(fig, seed, f, fps, subj)) : null, covS = sj ? boxes.reduce((acc, b) => acc + overlap(cm(b.poly), sj), 0) / area(sj) : 0;
+        const bottom = r0(Math.max(...boxes.flatMap((b) => ys(cm(b.poly))))), top = r0(Math.min(...ys(sp)));
+        if (process.env.LAYOUT_DEBUG) console.log("dbg headline", sc.id, info.name, "cov", cov.toFixed(3), "subject", covS.toFixed(3), "headline bottom", bottom, "sticker top", top);
+        if (covS > 0.02 || cov > HEADLINE_COVER) add("error", sc.id, "headline-sticker", "the headline covers " + Math.round((covS > 0.02 ? covS : cov) * 100) + "% of " + (covS > 0.02 ? "the subject of " : "") + "sticker " + info.name + ": headline bottom y " + bottom + ", sticker top y " + top + ". Move the sticker down (headline block is centred in y 240 to 920), or use a smaller size or fewer words");
+      });
+    }
+
+    // ---- text scene headline and footer against the captions ----
+    if (sc.type === "text" && (p.lines ?? []).length) {
+      const extra = p.footer ? [{ what: "footer \"" + p.footer + "\"", w: textW("specialelite", 46, p.footer) + 52, h: lineH("specialelite", 46) + 16, mt: 40, rot: -2 }] : [];
+      const boxes = headlineBoxes(p.lines, 170, 30, 280, 1320, extra);
+      // when each box shows: line i on its cue word (TextScene), the footer once the last headline word has landed
+      const starts = p.lines.map((l, i) => cueFrame(words, p.cues?.[i] ?? l.split(" ")[0].replace(/[^a-z0-9]/gi, ""), fps, 0.5 + i * 1.5));
+      const lastWord = starts[starts.length - 1] + (p.lines[p.lines.length - 1].split(" ").length - 1) * 6, footerAt = Math.max(12, Math.min(lastWord + 10, dur - 30));
+      let li = 0; boxes.forEach((b) => { b.from = b.what.startsWith("footer") ? footerAt : starts[Math.min(li, starts.length - 1)]; if (!b.what.startsWith("footer")) { const next = boxes[boxes.indexOf(b) + 1]; if (!next || next.what !== b.what) li++; } });
+      for (const { cap, f } of captionMoments(chunks, dur, fps)) {
+        const rows = captionRows(cap), cm = cam(f), hit = boxes.find((b) => f >= b.from && rows.reduce((a, r) => a + overlap(cm(b.poly), r), 0) > TOL);
+        if (hit) { add("error", sc.id, "text-caption", "the caption \"" + capText(cap) + "\" covers the " + hit.what + " at scene frame " + f + " (bottom y " + r0(Math.max(...ys(cm(hit.poly)))) + ", caption top y " + r0(Math.min(...rows.flatMap(ys))) + "). Use fewer or shorter lines"); break; }
+      }
+    }
+
+    // ---- chart card and list stack against the captions (both centred in y 220 to 1260, CAPTION_CLEAR in src/scenes/index.tsx) ----
+    if (sc.type === "chart" || sc.type === "list") {
+      let card;
+      if (sc.type === "chart") {
+        // BarChart.tsx: CutCard padding 44, title Anton 56 + 20, bars 640 + 8 px axis, labels 16 + Oswald 38, note 16 + Special Elite 28; rotate -1.2
+        const h = 88 + lineH("anton", 56) + 20 + 640 + 8 + 16 + lineH("oswald700", 38) + (p.note ? 16 + lineH("specialelite", 28) : 0);
+        card = { what: "chart card", poly: rotScale(rectPoly(W / 2 - 450, 740 - h / 2, 900, h), W / 2, 740, -1.2) };
+      } else {
+        // ListScene: cards 900 wide, CutCard padding 30, big Anton bigSize, fate line 4 + Oswald 40 once shown, gap; tilted up to 2.5 deg
+        const items = p.items ?? [], gap = p.gap ?? 28;
+        const h = items.reduce((a, it) => a + 60 + lineH("anton", p.bigSize ?? 150) + (it.fate ? 4 + lineH("oswald700", 40) : 0), 0) + gap * Math.max(0, items.length - 1);
+        card = { what: "list stack", poly: rectPoly(W / 2 - 450, 740 - h / 2, 900, h + 450 * Math.sin(rad(2.5))) };
+      }
+      // the list stack is complete once its last card has fallen in (about 12 frames after its cue)
+      const ready = sc.type === "list" ? Math.max(0, ...(p.items ?? []).map((it, i) => cueFrame(words, it.cue ?? it.big, fps, 0.6 + i * 1.5))) + 12 : 6;
+      for (const { cap, f } of captionMoments(chunks, dur, fps).filter((m) => m.f >= ready)) {
+        const rows = captionRows(cap), cm = cam(f), cp = cm(card.poly), hit = rows.map((r) => clip(cp, r)).filter((c) => c.length > 2);
+        const ov = hit.reduce((a, c) => a + area(c), 0), depth = Math.max(0, ...hit.map((c) => Math.max(...ys(c)) - Math.min(...ys(c))));
+        if (ov > TOL && depth >= 6) { add("error", sc.id, "card-caption", "the caption \"" + capText(cap) + "\" overlaps the " + card.what + " at scene frame " + f + ": card bottom y " + r0(Math.max(...ys(cp))) + ", caption top y " + r0(Math.min(...rows.flatMap(ys))) + ". Make it shorter (fewer bars or items, smaller bigSize) or keep that caption on one row"); break; }
+      }
     }
 
     if (sc.type === "hook") {
-      const F = hookTitleSize(p.lines ?? [], p.kicker, p.sub, p.size ?? 330) * 1.12, lines = p.lines ?? [];
+      const F = hookTitleSize(p.lines ?? [], p.kicker, p.sub, p.size ?? 330, { index, dur, fps, words: sc.timing.words }) * 1.12, lines = p.lines ?? [];
       const kh = p.kicker ? lineH("oswald700", 64) + 20 : 0, kw = p.kicker ? textW("oswald700", 64, p.kicker, 6) + 68 : 0;
-      const wrapped = lines.map((l) => { const rows = []; let cur = ""; for (const w of l.split(" ")) { const t = cur ? cur + " " + w : w; if (cur && textW("anton", F, t) > W - 40) { rows.push(cur); cur = w; } else cur = t; } if (cur) rows.push(cur); return rows; });
+      const wrapped = lines.map((l) => { const rows = []; let cur = ""; for (const w of l.split(" ")) { const t = cur ? cur + " " + w : w; if (cur && textW("anton", F, t) > HOOK_WRAP) { rows.push(cur); cur = w; } else cur = t; } if (cur) rows.push(cur); return rows; });
+      // 0. a title row (with its 20 px padding each side) inside the 70 px side safe zone
+      const wide = wrapped.flat().map((r) => ({ r, w: textW("anton", F, r) + 40 })).filter((x) => x.w > W - 2 * CAP_SIDE + 4);
+      if (kw > W - 2 * CAP_SIDE + 4) wide.unshift({ r: p.kicker, w: kw, kicker: true });
+      if (wide.length) add("error", sc.id, "title-side", (wide[0].kicker ? "kicker" : "title row") + " \"" + wide[0].r + "\" is " + r0(wide[0].w) + " px wide with its padding, more than the " + (W - 2 * CAP_SIDE) + " px inside the side safe zone (src/lib/hookFit.ts)");
       const subH = p.sub ? 50 + lineH("specialelite", 52) + 16 : 0;
       const total = (p.kicker ? kh + 40 : 0) + wrapped.reduce((a, r) => a + r.length * F, 0) + subH;
       let y = 260 + (1020 - total) / 2;
@@ -221,10 +421,11 @@ export function layoutCheck(reel, { registry } = {}) {
       });
       let subPoly = null;
       if (p.sub) { const sw = textW("specialelite", 52, p.sub) + 48, shh = lineH("specialelite", 52) + 16; subPoly = rotScale(rectPoly(W / 2 - sw / 2, y + 50, sw, shh), W / 2, y + 50 + shh / 2, 2); }
-      // 1. title (with backing) or sub chip under a caption: every caption chunk of the hook, at its first frame
+      // 1. title (with backing) or sub chip under a caption: every caption chunk of the hook, at its first and its last
+      // frame on screen (the camera keeps pushing in while a caption stays up)
       const titleHits = [], subHits = [];
-      for (const cap of chunks) {
-        const f = Math.max(0, Math.round((cap[0].start - 0.05 + SCENE_LEAD) * fps)), rows = captionRows(cap), c = cam(f);
+      for (const { cap, f } of captionMoments(chunks, dur, fps)) {
+        const rows = captionRows(cap), c = cam(f);
         for (const part of parts.filter((x) => x.title)) { const tp = c(part.poly), ov = rows.reduce((a, r) => a + overlap(tp, r), 0); if (ov > TOL) titleHits.push({ cap, part, ov, bottom: Math.max(...ys(tp)), top: Math.min(...rows.flatMap(ys)) }); }
         if (subPoly) { const sp = c(subPoly), ov = rows.reduce((a, r) => a + overlap(sp, r), 0); if (ov > TOL) subHits.push(capText(cap)); }
       }

@@ -64,6 +64,24 @@
   "made": "scripts/make-cutouts.py + chromakey.py, hand-tuned cut-paper pieces in scripts/make-cutpaper-stickers.py",
   "added": "2026-12-16"
  },
+ "hello_phone": {
+  "license": "ai-generated",
+  "source": "AI generated, assets/green/hello_phone.png",
+  "author": "Grok Bot GenerateImage",
+  "note": "tool: Grok Bot GenerateImage, 2026-12-17, prompt: assets/prompts/hello_phone.txt",
+  "made": "scripts/cutout-photo.py (green, generic cut k=14)",
+  "original": "assets/green/hello_phone.png",
+  "added": "2026-12-17"
+ },
+ "hello_switchboard": {
+  "license": "ai-generated",
+  "source": "AI generated, assets/green/hello_switchboard.png",
+  "author": "Grok Bot GenerateImage",
+  "note": "tool: Grok Bot GenerateImage, 2026-12-17, prompt: assets/prompts/hello_switchboard.txt",
+  "made": "scripts/cutout-photo.py (green, generic cut k=14)",
+  "original": "assets/green/hello_switchboard.png",
+  "added": "2026-12-17"
+ },
  "magazine": {
   "license": "own",
   "source": "scripts/make-cutouts.py (assets/green/magazine.png)",

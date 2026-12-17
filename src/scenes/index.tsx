@@ -17,9 +17,9 @@ import { Sfx } from "../components/Sfx";
 import { CP, CP_SHADOW_SMALL, CpTitleBacking } from "../cutpaper/CutPaper";
 import { Backdrop, BASE } from "../cutpaper/Backdrops";
 import type { BackdropName } from "../lib/backdrop";
-import { hookTitleSize } from "../lib/hookFit";
+import { hookTitleSize, HOOK_WRAP } from "../lib/hookFit";
 
-type Ctx = { p: Record<string, any>; timing: SceneTiming; dur: number; fps: number };
+type Ctx = { p: Record<string, any>; timing: SceneTiming; dur: number; fps: number; index: number };
 const Region: React.FC<{ children: React.ReactNode; top?: number; bottom?: number; align?: string }> = ({ children, top = SAFE.top, bottom = 560, align = "center" }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top, bottom, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: align }}>{children}</div>
 );
@@ -29,19 +29,20 @@ const CAPTION_CLEAR = 660;
 /** Cue word for line i: props.cues[i] if given, else the first word of the line. */
 const lineCue = (p: Record<string, any>, l: string, i: number) => p.cues?.[i] ?? l.split(" ")[0].replace(/[^a-z0-9]/gi, "");
 
-const Hook: React.FC<Ctx> = ({ p, timing, fps }) => {
+const Hook: React.FC<Ctx> = ({ p, timing, dur, fps, index }) => {
   const frame = useCurrentFrame();
   const kick = fall(frame, fps, 2);
   const w = wobble(frame, fps, 3, 1, 3);
   const lines: string[] = p.lines ?? [];
-  // shrink the title only when the block would reach the caption band (src/lib/hookFit.ts)
-  const titleSize = hookTitleSize(lines, p.kicker, p.sub, p.size ?? 330);
+  // shrink the title only when a word would leave the side safe zone or the block would reach a hook caption, also while
+  // the camera pushes in (src/lib/hookFit.ts)
+  const titleSize = hookTitleSize(lines, p.kicker, p.sub, p.size ?? 330, { index, dur, fps, words: timing.words ?? [] });
   const cue = cueFrame(timing.words, p.accentCue, fps, 2);
   return (
     <Region top={SAFE.top + 40} bottom={640}>
       <div style={{ background: CP.coral, color: C.white, fontFamily: fonts.condensed, fontWeight: 700, fontSize: 64, letterSpacing: 6, padding: "10px 34px", transform: `translateY(${(1 - kick) * -500}px) rotate(${-3 + w.rotate}deg)`, marginBottom: 40, boxShadow: CP_SHADOW_SMALL }}>{p.kicker}</div>
       {lines.map((l, i) => (
-        <div key={i} style={{ position: "relative", isolation: "isolate", fontFamily: fonts.display, fontSize: titleSize * 1.12, lineHeight: 1, color: CP.creamLight, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
+        <div key={i} style={{ position: "relative", isolation: "isolate", maxWidth: HOOK_WRAP + 40, fontFamily: fonts.display, fontSize: titleSize * 1.12, lineHeight: 1, color: CP.creamLight, transform: `translateY(${(1 - fall(frame, fps, 8 + i * 6)) * -1400}px) rotate(${-2 + w.rotate}deg)`, filter: "drop-shadow(0 4px 0 rgba(72,52,28,.5)) drop-shadow(0 12px 10px rgba(0,0,0,.28))" }}>
           <CpTitleBacking seed={i + 3} />
           <span style={{ display: "inline-block", padding: "0 20px" }}>{l}</span>
         </div>
@@ -128,7 +129,7 @@ const ListScene: React.FC<Ctx> = ({ p, timing, fps }) => {
 const ChartScene: React.FC<Ctx> = ({ p, timing, fps }) => {
   // bars grow on the spoken cue word of each bar (props.barCues), default evenly spaced
   const starts = (p.bars as any[]).map((b, i) => Math.round(cueFrame(timing.words, p.barCues?.[i] ?? b.label, fps, 1 + i * 1.2) / 2) * 2 - 8);
-  return <Region top={SAFE.top} bottom={560}><BarChart title={p.title} bars={p.bars} max={p.max} unit={p.unit} note={p.note} starts={starts} /></Region>;
+  return <Region top={SAFE.top} bottom={CAPTION_CLEAR}><BarChart title={p.title} bars={p.bars} max={p.max} unit={p.unit} note={p.note} starts={starts} /></Region>;
 };
 
 const TextScene: React.FC<Ctx> = ({ p, timing, dur, fps }) => {
@@ -207,7 +208,7 @@ export const Scene: React.FC<{ def: SceneDef; timing: SceneTiming; dur: number; 
       <AbsoluteFill style={{ transform: cam, transformOrigin: origin }}>
         <Backdrop name={backdrop} seed={index + 1} progress={k} />
         {cutouts.filter((c) => (c.depth ?? 1) <= 1).map(renderCut)}
-        <Content p={def.props} timing={timing} dur={dur} fps={fps} />
+        <Content p={def.props} timing={timing} dur={dur} fps={fps} index={index} />
         {cutouts.filter((c) => (c.depth ?? 1) > 1).map(renderCut)}
       </AbsoluteFill>
       <Vignette />

@@ -17,3 +17,5 @@ Timeline 67.57 s (rule 55 to 70 s), 10 scenes, 186 words, Kokoro af_heart at spe
 | 10 | outro | text | interior | kinetic words | footer chip | A JOKE / FROM 1839. / O.K. · since 1839 | repeating, newspaper |
 
 Facts and sources: docs/SOURCES.md. Scene 8 uses `cutouts/vanburen_brady.png` (licence record in assets/cutouts.json).
+
+Open late-cue warning (17 Dec 2026, layout check): the clipping stamp ALL CORRECT settles only 2 frames before the cut. Left as is in this pass; before the next ok2 render, cue it earlier or lengthen the line.

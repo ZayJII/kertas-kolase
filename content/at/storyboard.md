@@ -20,3 +20,4 @@ Notes
 - No real face: Tomlinson is named, not shown. Stickers are own drawings (scripts/make-at-stickers.py).
 - "@" is spoken "at" by the general pronunciation rule; captions keep "@".
 - Stamps blend with multiply, so they sit on light paper (key face, empty desk), not on the dark keyboards.
+- Open late-cue warnings (17 Dec 2026, layout check): shop stamp EACH settles after the scene ends (still in its slam at the last frame) and pick stamp "@ = AT" settles 12 frames before the cut. Left as is because this pass only validated hello; before the next at render, cue them earlier or lengthen the line.

@@ -1,0 +1,249 @@
+{
+  "slug": "hello",
+  "title": "Why do we say hello on the phone?",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "provider": "kokoro",
+    "kokoro": {
+      "voice": "af_heart",
+      "speed": 1
+    }
+  },
+  "topic": "origin of a word",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "vo": "You pick up the phone and say hello. Everybody does. But why that word, and not ahoy?",
+      "props": {
+        "kicker": "WHY DO WE SAY",
+        "lines": [
+          "HELLO?"
+        ],
+        "accentCue": "ahoy",
+        "cutouts": [
+          {
+            "src": "cutouts/hello_phone.png",
+            "x": 730,
+            "y": 1530,
+            "w": 290,
+            "rot": 8,
+            "depth": 0.7,
+            "blur": 2,
+            "at": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "older",
+      "type": "text",
+      "vo": "The word is older than the phone, though. A Connecticut paper printed hello back in 1826, and mostly people shouted it to get someone's attention.",
+      "props": {
+        "lines": [
+          "Older than",
+          "the phone."
+        ],
+        "cues": [
+          "older",
+          "phone"
+        ],
+        "accent": [
+          "phone."
+        ],
+        "footer": "in print since 1826"
+      }
+    },
+    {
+      "id": "bell",
+      "type": "cutout",
+      "vo": "When the telephone showed up, Alexander Graham Bell had his own idea for answering it. Ahoy. Like you're calling out to a ship.",
+      "props": {
+        "lines": [
+          "Bell's",
+          "pick."
+        ],
+        "cues": [
+          "alexander",
+          "idea"
+        ],
+        "accent": [
+          "pick."
+        ],
+        "size": 135,
+        "figures": [
+          {
+            "src": "cutouts/hello_phone.png",
+            "x": 370,
+            "y": 770,
+            "w": 340,
+            "rot": -4,
+            "at": 8,
+            "depth": 1
+          }
+        ],
+        "stamp": {
+          "text": "AHOY!",
+          "cue": "ahoy",
+          "x": 425,
+          "y": 1075,
+          "size": 80,
+          "rot": -8
+        }
+      }
+    },
+    {
+      "id": "pittsburgh",
+      "type": "map",
+      "vo": "In August 1877, Thomas Edison wrote to a telegraph boss in Pittsburgh, who was about to bring phones to the city.",
+      "props": {
+        "focus": {
+          "label": "PITTSBURGH",
+          "year": "1877",
+          "lat": 40.44,
+          "lon": -80
+        },
+        "zoom": 5,
+        "tag": "LETTER TO T.B.A. DAVID",
+        "pinCue": "pittsburgh"
+      }
+    },
+    {
+      "id": "letter",
+      "type": "clipping",
+      "vo": "Phones back then had no bell. Edison figured they didn't need one. Hello, he wrote, can be heard ten to twenty feet away.",
+      "props": {
+        "source": "RECREATION",
+        "date": "15 AUG 1877",
+        "headline": "EDISON TO DAVID",
+        "body": "\"Friend David, I don't think we shall need a call bell as Hello! can be heard 10 to 20 feet away. What do you think?\"",
+        "highlight": "Hello!",
+        "highlightCue": "wrote",
+        "stamp": "NO BELL",
+        "stampCue": "heard",
+        "note": "illustration: wording as quoted by the New York Times, 1992"
+      }
+    },
+    {
+      "id": "rivals",
+      "type": "list",
+      "vo": "So it was ahoy against hello. Then an 1878 phone book in New Haven told people to start every call with hulloa. Ahoy lost. Hello stuck.",
+      "props": {
+        "items": [
+          {
+            "big": "AHOY!",
+            "small": "\"Bell's pick\"",
+            "fate": "lost",
+            "cue": "ahoy",
+            "fateCue": "lost"
+          },
+          {
+            "big": "HELLO!",
+            "small": "\"Edison's pick\"",
+            "fate": "stuck",
+            "winner": true,
+            "cue": "hello",
+            "fateCue": "lost"
+          }
+        ],
+        "bigSize": 130
+      }
+    },
+    {
+      "id": "spread",
+      "type": "chart",
+      "vo": "Then phones took off. The US had about fifty thousand in 1880. By 1900 it was around 1.4 million.",
+      "props": {
+        "title": "US PHONES (THOUSANDS)",
+        "bars": [
+          {
+            "label": "1880",
+            "value": 50
+          },
+          {
+            "label": "1900",
+            "value": 1400,
+            "highlight": true
+          }
+        ],
+        "max": 1500,
+        "unit": "",
+        "barCues": [
+          "fifty",
+          "1900"
+        ],
+        "note": "rounded, from US Census counts"
+      }
+    },
+    {
+      "id": "girls",
+      "type": "cutout",
+      "vo": "By the 1880s, operators said it so often that people called them hello girls. The name stuck around for decades.",
+      "props": {
+        "lines": [
+          "A new",
+          "nickname."
+        ],
+        "cues": [
+          "operators",
+          "called"
+        ],
+        "accent": [
+          "nickname."
+        ],
+        "size": 130,
+        "figures": [
+          {
+            "src": "cutouts/hello_switchboard.png",
+            "x": 330,
+            "y": 780,
+            "w": 420,
+            "rot": 3,
+            "at": 8,
+            "depth": 1
+          }
+        ],
+        "stamp": {
+          "text": "HELLO GIRLS",
+          "cue": "girls",
+          "x": 345,
+          "y": 850,
+          "size": 66,
+          "rot": -6
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "type": "text",
+      "vo": "Phones got their bells soon enough. Nobody ever went back to ahoy.",
+      "props": {
+        "lines": [
+          "Still",
+          "hello."
+        ],
+        "cues": [
+          "bells",
+          "nobody"
+        ],
+        "accent": [
+          "hello."
+        ],
+        "footer": "hello · on the phone since 1877"
+      }
+    }
+  ],
+  "pronounce": {
+    "1826": "eighteen twenty six",
+    "1877": "eighteen seventy seven",
+    "1878": "eighteen seventy eight",
+    "1880": "eighteen eighty",
+    "1900": "nineteen hundred",
+    "1880s": "eighteen eighties",
+    "1.4": "one point four"
+  }
+}

@@ -65,7 +65,64 @@ These were in `out/at.mp4`. The layout is fixed now; the videos `out/at.mp4` and
 - Fix: removed the sub from `content/ok2/script.json`. The hook still has the kicker, the big "O.K.?" and the newspaper sticker, so it does not look empty. reel.json regenerated with `npm run tts -- ok2`; only cache hashes changed, the voice and word timing are the same.
 - Rule: no sub chip that repeats the narration or a caption. Leave it out. Checked by `npm run layout` (error sub-repeat).
 
-## Also kept from making `at`
+## Found on `hello` (17 Dec 2026, stills only, no video)
+
+### 9. Hook title ran into the captions under the camera push-in
+
+- Where: hello hook, first title "HELLO ON / THE PHONE?".
+- Problem: hookFit measured the title at rest. The scene camera scales up to 1.07x, so at the late hook captions the backing bottom reached y 1405, below the caption top at 1378. The first title also ran past the 70 px side safe zone and wrapped as "THE / PHONE?".
+- Fix: src/lib/hookFit.ts now wraps title rows at 900 px (HOOK_WRAP) and shrinks the title until the backing clears every hook caption at its first and last frame under the camera. The title row div has `maxWidth: HOOK_WRAP + 40`. hello also uses the shorter title "HELLO?". at keeps size 278 and ok2 330; at's wrapped rows "@ IN / EVERY" now start inside the side safe zone instead of at x 20.
+- Rule: a hook fit or check must include the scene camera and the side safe zone. Checked by `npm run layout` (hook-caption at caption first and last frames, title-side).
+
+### 10. Cutout headline covered the top of its sticker
+
+- Where: hello bell and girls, figures at y 640.
+- Problem: the headline is centred in y 240 to 920 and the stickers sat inside it.
+- Fix: moved the figures to y 770 and 780.
+- Rule: a cutout figure starts below its headline block. Checked by `npm run layout` (headline-sticker: more than 4% of the figure or 2% of its subject).
+
+### 11. Stamps and list fates landed at the very end of the scene
+
+- Where: hello girls stamp (0 frames before the cut), letter stamp (4), rivals fates (8).
+- Problem: the detail appears and the scene cuts before anyone can read it.
+- Fix: earlier cues (letter stampCue "heard", rivals fateCue "lost") and a longer girls line ("The name stuck around for decades.").
+- Rule: a stamp, fate, map tag or chart bar must be settled at least 20 frames before the scene ends. Checked by `npm run layout` (late-cue warning: stamp settled at +16, fate +6, tag pin+30, bar at its cue). at shop and pick and ok2 clipping still warn; see their storyboards.
+
+### 12. Wrapped caption touched the chart card
+
+- Where: hello spread, caption "ABOUT FIFTY / THOUSAND".
+- Problem: the chart region ended at bottom 560 while every other card region uses CAPTION_CLEAR (660), so the card reached y 1265 and a wrapped caption (top about 1238) touched it.
+- Fix: ChartScene region bottom is CAPTION_CLEAR in src/scenes/index.tsx; the card now ends at about y 1218.
+- Rule: every card region ends at CAPTION_CLEAR. Checked by `npm run layout` (card-caption for chart and list, text-caption for text lines and footer).
+
+### 13. Chart sat empty for 3.5 s
+
+- Where: hello spread, first bar cued on "1880".
+- Problem: the empty axes waited for the year while the narration had already said the number.
+- Fix: barCues[0] is "fifty".
+- Rule: cue a bar on its number or the first word about it, not on a later label. Eye only: look at the scene's key frames.
+
+### 14. Stamp on dark sticker paper was hard to read
+
+- Where: hello girls stamp over the switchboard cords, bell stamp over the handset.
+- Problem: stamps blend with multiply, so red on dark blue nearly vanishes.
+- Fix: moved the girls stamp onto the cream panel (y 850) and the bell stamp onto the tan body (x 425).
+- Rule: a stamp sits on light paper. Checked by `npm run layout` only for clearly dark paper (stamp-dark: mean luminance under 0.45 on more than 30% of the stamp). Mixed or busy paper stays an eye check on the settled key frame.
+
+### 15. Clipping stamp can cover the last body line or the note
+
+- Where: hello-bad fixture, a long body and a long stamp.
+- Problem: the clipping stamp position is fixed, so a longer body or note runs under it.
+- Fix: keep the body short and the stamp short ("NO BELL").
+- Rule: the stamp stays off the clipping text and note. Checked by `npm run layout` (stamp-text, from stampAt + 4, body wrapped at 848 px including the caret).
+
+### 16. Sticker under the captions
+
+- Rule: a caption covering more than 15% of a figure warns, covering its marked subject is an error (sticker-caption).
+
+## Also kept from making `at` and `hello`
 
 - A disputed origin stays disputed. The narration says people still argue, and the list has no winner and no struck card. Do not state one origin of `@` as fact. Sources: `docs/SOURCES.md`.
 - `at` is 69.37 s, only 0.63 s under the 70 s limit. Leave room under 70 s when adding a beat.
+- Use a fact the sources share. hello's first print of "hello" is dated 18 Oct 1826 by some and 18 Jan 1826 by others, so only the year is said. Phone counts differ by source, so the narration rounds ("about fifty thousand", "around 1.4 million") and skips 1910.
+- AI stickers drift to modern objects (rotary dials, USB plugs, headphones). Check era details on every try and keep failed tries in assets/prompts/<name>.txt.

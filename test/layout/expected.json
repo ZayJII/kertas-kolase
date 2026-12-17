@@ -4,17 +4,49 @@
   "typewriter:stamp-caption",
   "typewriter:stamp-subject",
   "pick:stamp-caption",
-  "first:stamp-caption"
+  "first:stamp-caption",
+  "shop:late-cue",
+  "pick:late-cue"
  ],
  "at-before-fix": [
   "typewriter:stamp-caption",
-  "typewriter:stamp-subject"
+  "typewriter:stamp-subject",
+  "shop:late-cue",
+  "pick:late-cue"
  ],
  "ok2-before-fix": [
-  "hook:sub-repeat"
+  "hook:sub-repeat",
+  "clipping:late-cue"
  ],
- "at-fixed": [],
- "ok2-fixed": [],
- "at": [],
- "ok2": []
+ "at-fixed": [
+  "shop:late-cue",
+  "pick:late-cue"
+ ],
+ "ok2-fixed": [
+  "clipping:late-cue"
+ ],
+ "at": [
+  "shop:late-cue",
+  "pick:late-cue"
+ ],
+ "ok2": [
+  "clipping:late-cue"
+ ],
+ "hello-before-fix": [
+  "bell:headline-sticker",
+  "girls:headline-sticker",
+  "letter:late-cue",
+  "rivals:late-cue",
+  "rivals:late-cue",
+  "girls:late-cue"
+ ],
+ "hello-bad": [
+  "hook:title-side",
+  "bell:sticker-caption",
+  "letter:stamp-text",
+  "rivals:card-caption",
+  "girls:stamp-dark",
+  "outro:text-caption"
+ ],
+ "hello": []
 }
