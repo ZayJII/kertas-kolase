@@ -12,7 +12,7 @@ The only file an agent must read for kertas-kolase: script-driven 9:16 cut-paper
 6. Voice: Kokoro only, `"voice": {"provider": "kokoro", "kokoro": {"voice": "af_heart", "speed": 1.0}}`.
 7. Timeline 55 to 70 s, measured from the timeline after the real Kokoro voice, never from word count. Leave room under 70 s.
 8. One look only: the digital cut-paper collage. There is no style or variant setting.
-9. `npm run check` does not see overlaps. A clean check is not a visual pass; look at stills.
+9. `npm run check` includes the layout check (scripts/layout-check.mjs): stamps, hook title, sub chip and hook stickers against the captions, stamps on a marked sticker subject, clipping stamps off their paper. It does not model maps, lists, cards, footers or plain stickers against captions. A clean check is not a visual pass; look at stills.
 
 ## Files an agent touches
 
@@ -32,29 +32,30 @@ The only file an agent must read for kertas-kolase: script-driven 9:16 cut-paper
 
 ```bash
 # new reel: create content/<slug>/script.json (copy ok2 as a template), edit slug, title, scenes; add storyboard.md
-npm run check -- <slug>                          # structure, slop, dashes, timeline, cues, sticker licences, backdrops
+npm run check -- <slug>                          # structure, slop, dashes, timeline, cues, sticker licences, backdrops, layout
+npm run layout -- <slug>                         # layout only: boxes from reel.json, frame and y values per finding
 node scripts/humanize.mjs <slug> --fix           # mechanical slop cleanup, then rewrite leftovers
 npm run tts -- <slug>                            # Kokoro VO + word timings, writes timing.json and reel.json; then check again
 python3 scripts/pronounce.py --script <slug>     # read the spoken text
 npm run storyboard -- <slug>                     # one still per scene at 68%, out/<slug>-storyboard.jpg
-node scripts/render.mjs <slug> --stills=<id>@0.95   # one still, out/<slug>-<id>.png (late details, slam, hook)
+node scripts/render.mjs <slug> --stills=<id>@0.95   # one still, out/<slug>-<id>.png; scene frame k: pos (k + 0.5) / sceneFrames. One pos per scene per run (same file, rename between runs)
 node scripts/render.mjs <slug>                   # final 1080x1920 video, out/<slug>.mp4. Only when the user asks
 npm run analyze -- <slug>                        # after a video: ffprobe, volume, key frames, out/<slug>-analysis.jpg
-npx tsc --noEmit; npm run lint:selftest; npm run pronounce:test   # after any change in src/ or scripts/
+npx tsc --noEmit; npm run lint:selftest; npm run pronounce:test; npm run layout:selftest   # after any change in src/ or scripts/
 ```
 
 ## Before render (all must pass)
 
 1. Topic: one question, 4 to 6 beats, each with a picture this repo can draw. Each claim has two independent sources in docs/SOURCES.md. A disputed fact stays disputed on screen and in narration.
 2. Storyboard has one row per scene and matches the script, including sticker and stamp positions.
-3. `npm run check`: exit 0, slop under 20, no dash, no "reel.json is stale". Cue or sticker warnings fixed or explained in the storyboard.
-4. tsc, lint:selftest, pronounce:test pass (required after src/ or scripts/ changes).
+3. `npm run check`: exit 0, slop under 20, no dash, no "reel.json is stale", no layout error (fix the props; render refuses too). Cue, sticker and layout warnings fixed or explained in the storyboard.
+4. tsc, lint:selftest, pronounce:test, layout:selftest pass (required after src/ or scripts/ changes; a src/ layout change also needs the model in scripts/layout-check.mjs updated).
 5. Timeline 55 to 70 s after the real voice (not `--silent`). Spoken text reads right: @ is spoken "at", years, acronyms and names correct, else add to the `pronounce` map.
 6. Storyboard sheet: subject readable, text in the safe zone (220 px top, 380 px bottom, 70 px sides), nothing in the caption band y 1378 to 1500 (a wrapped caption grows upward), map labels inside the map, no two scenes in a row with the same picture idea.
 7. Late details: a still at `<id>@0.95` for every stamp, winner, strike, footer or pin that appears late.
-8. Stamps: check the slam peak, scene frame stampAt + 2 (first visible pose; starts at 2.2x for a cutout stamp, 1.9x for a clipping stamp), and the settled pose at stampAt + 16. The stamp box at 2.2x must stay above y 1378: centre cy + 2.2 * half height < 1378, measured on the still. Default stamp y 1100 is too low. Computing stampAt: docs/ANALYSIS.md.
-9. A stamp never covers the subject of the sticker it labels, a face, a note or a source line, and stays on its paper. A clipping stamp position is fixed in src/components/Clipping.tsx.
-10. Hook: a still while a caption is on screen (hook@0.35, hook@0.7). The last title line ends above y 1378. A hook sticker is fully visible and not on the title; no sub chip that repeats a caption.
+8. Stamps: the layout check tests every slam frame from stampAt + 2 (first visible pose, 1.84x cutout, 1.63x clipping) against the caption on screen; no error allowed. Still take the slam peak still (stampAt + 2) and the settled one (stampAt + 16) to look at; frames come from docs/ANALYSIS.md or the finding. A wrapped caption reaches up to about y 1238.
+9. A stamp never covers the subject of the sticker it labels, a face, a note or a source line, and stays on its paper. When one part of a sticker carries the meaning (a glyph, a face, a date), mark it in assets/cutouts.json as `"subject": [x0, y0, x1, y1]` (fractions of the image); the check then flags any stamp on it. Unmarked stickers: judge on the stills. A clipping stamp position is fixed in src/components/Clipping.tsx.
+10. Hook: a still while a caption is on screen (hook@0.35, hook@0.7). The check computes the title bottom (with backing) against every hook caption, a hidden or repeating sub chip and a hook sticker behind the title. Read the script too: a fully hidden sub never shows in a still.
 11. Every rule and open issue in docs/FIX-RULES.md checked against the stills.
 
 ## After render (short)
@@ -72,7 +73,7 @@ Blocks delivery: wrong format, duration off, clipping, anything covering text or
 - `at` "Why is @ in every email address?", 9 scenes, 69.37 s. out/at.mp4 rendered 16 Dec 2026.
 - `ok` archived v1 (about 38 s). `layout-test` silent layout test. Neither is published.
 
-Open layout issues in the at video (not accepted):
+Open layout issues in the at video (not accepted; `npm run check -- at` fails on them until fixed):
 - Hook captions cover the bottom of the multi-line title "@ IN EVERY / EMAIL?".
 - typewriter stamp "LATE 1800s" covers the bottom of the @ on the keycap.
 - shop clipping stamp "EACH" hangs slightly off the ledger (fix lives in Clipping.tsx and also affects ok2).
@@ -88,6 +89,7 @@ A new hard rule goes here. A layout finding from a reel goes in docs/FIX-RULES.m
 | docs/SCRIPT.md | picking a topic, writing a script or storyboard |
 | docs/WORKFLOW.md | looking up scene types, props, sfx, music |
 | docs/ANALYSIS.md | computing slam frames, full geometry checks, redo table |
+| test/layout/README.md | changing the layout check or its fixtures |
 | docs/FIX-RULES.md | fixing or recording a layout problem |
 | docs/HUMANIZER.md | a slop finding needs a rewrite |
 | docs/TTS.md | pronunciation, voice setup, TTS cache |

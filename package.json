@@ -7,6 +7,8 @@
     "studio": "remotion studio src/index.ts",
     "tts": "node scripts/tts.mjs",
     "check": "node scripts/validate-script.mjs",
+    "layout": "node scripts/layout-check.mjs",
+    "layout:selftest": "node scripts/layout-check.mjs --self-test",
     "textures": "python3 scripts/make-textures.py && python3 scripts/make-sfx.py && python3 scripts/make-cutouts.py && python3 scripts/make-music.py",
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",

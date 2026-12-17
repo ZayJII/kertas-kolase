@@ -15,7 +15,13 @@
   "note": "drawn for the at reel",
   "made": "scripts/cutout-photo.py (green, generic cut k=9)",
   "original": "assets/green/at_keycap.png",
-  "added": "2026-12-16"
+  "added": "2026-12-16",
+  "subject": [
+   0.23,
+   0.13,
+   0.77,
+   0.66
+  ]
  },
  "at_terminal": {
   "license": "own",

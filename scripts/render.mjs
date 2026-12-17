@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node scripts/render.mjs <slug> [--draft] [--stills=hook,clipping] [--allow-slop] [--allow-duration] [--allow-archived] [--allow-silent] [--allow-stale]
+// Usage: node scripts/render.mjs <slug> [--draft] [--stills=hook,clipping] [--allow-slop] [--allow-duration] [--allow-archived] [--allow-silent] [--allow-stale] [--allow-layout]
 //  One look only: the cut-paper collage. Rendering uses 1 worker by default (KK_CONCURRENCY=n to raise it
 //  on a bigger machine). Do not run it at the same time as scripts/tts.mjs.
 //  video:  out/<slug>.mp4 (full quality 1080x1920; --draft = half-res, crf 30)
@@ -11,7 +11,7 @@ import { analyzeScript, formatReport, loadReelFor, REFUSE_AT } from "./humanize.
 import { sceneFrames, reelSeconds, REEL_MIN, REEL_MAX } from "../src/lib/durations.ts";
 
 const slug = process.argv[2];
-if (!slug) { console.error("usage: render.mjs <slug> [--draft] [--stills=a,b|all] [--allow-slop] [--allow-duration] [--allow-archived] [--allow-silent] [--allow-stale]"); process.exit(1); }
+if (!slug) { console.error("usage: render.mjs <slug> [--draft] [--stills=a,b|all] [--allow-slop] [--allow-duration] [--allow-archived] [--allow-silent] [--allow-stale] [--allow-layout]"); process.exit(1); }
 const root = path.resolve(import.meta.dirname, "..");
 const scriptPath = path.join(root, "content", slug, "script.json");
 if (fs.existsSync(scriptPath)) {
@@ -62,6 +62,11 @@ if (stillsArg) {
   if ((reel.status === "archived" || reel.status === "test") && !process.argv.includes("--allow-archived")) { console.error("refusing to render: content/" + slug + " is " + reel.status + " (" + (reel.statusNote ?? "see content/README.md") + "). Pass --allow-archived to render it anyway."); process.exit(1); }
   if ((secs < REEL_MIN || secs > REEL_MAX) && !process.argv.includes("--allow-duration")) { console.error("refusing to render: timeline is " + secs.toFixed(2) + " s, the rule is " + REEL_MIN + " to " + REEL_MAX + " s (docs/SCRIPT.md). Pass --allow-duration for a test render."); process.exit(1); }
   if (reel.scenes.some((s) => !s.timing.audio) && !process.argv.includes("--allow-silent")) { console.error("refusing to render: timing is a silent estimate (npm run tts -- " + slug + " --silent). Run npm run tts -- " + slug + " for the Kokoro voice, or pass --allow-silent for a layout test."); process.exit(1); }
+  // layout errors (stamp or title under a caption, stamp on a sticker subject, hidden hook sticker or sub) block a video
+  const { layoutCheck, formatLayout } = await import("./layout-check.mjs");
+  const lay = layoutCheck(reel), layErr = lay.filter((x) => x.level === "error");
+  if (lay.length) console.log("layout\n" + formatLayout(lay));
+  if (layErr.length && !process.argv.includes("--allow-layout")) { console.error("refusing to render: " + layErr.length + " layout error(s) above (npm run layout -- " + slug + "). Fix the props, or pass --allow-layout for a test render."); process.exit(1); }
   console.log("timeline " + secs.toFixed(2) + " s");
   const draft = process.argv.includes("--draft");
   run(["render", "src/index.ts", "Reel", path.join("out", `${slug}${draft ? "-draft" : ""}.mp4`), `--props=${props}`, `--concurrency=${process.env.KK_CONCURRENCY ?? 1}`, ...(draft ? ["--scale=0.5", "--crf=30"] : ["--crf=20"])]);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lints a script JSON: structure, humanizer slop score and dashes, reel.json freshness, timeline length (55 to 70 s),
+// Lints a script JSON: structure, layout collisions (scripts/layout-check.mjs), humanizer slop score and dashes, reel.json freshness, timeline length (55 to 70 s),
 // cue words that the narration never says, and sticker files, their licence record and their place inside the frame (docs/SCRIPT.md, docs/ASSETS.md).
 import fs from "node:fs";
 import path from "node:path";
@@ -90,6 +90,15 @@ for (const sc of s.scenes) for (const c of [...(sc.props?.cutouts ?? []), ...(sc
     const h = c.w * hd.readUInt32BE(4) / hd.readUInt32BE(0);
     if (c.x < -10 || c.y < -10 || c.x + c.w > 1090 || c.y + h > 1930) warns.push(sc.id + ": sticker " + name + " at x " + c.x + ", y " + c.y + ", w " + c.w + " hangs off the 1080x1920 frame (keep stickers inside, docs/ASSETS.md)");
   }
+}
+
+// ---- layout: stamps, hook title, sub chip and hook stickers against the captions (scripts/layout-check.mjs) ----
+if (reel && reel.scenes?.length === s.scenes.length && !errs.some((e) => e.includes("reel.json is stale"))) {
+  const { layoutCheck, formatLayout } = await import("./layout-check.mjs");
+  const lay = layoutCheck(reel);
+  console.log("layout " + lay.filter((x) => x.level === "error").length + " error(s), " + lay.filter((x) => x.level === "warn").length + " warning(s)" + (lay.length ? "\n" + formatLayout(lay) : ""));
+  // a test or archived reel gets warnings, like the length rule
+  for (const x of lay) if (x.level === "error") (archived ? warns : errs).push(x.scene + ": layout: " + x.msg); else if (x.level === "warn") warns.push(x.scene + ": layout: " + x.msg);
 }
 
 if (report.dashErrors.length) errs.push("dash punctuation left in narration or on-screen text. Use a comma or a period (docs/HUMANIZER.md).");
